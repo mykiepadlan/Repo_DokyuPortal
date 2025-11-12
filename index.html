@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="LandingPg_style.css" />
+    <script src="LandingPg_script.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barangay E-Services</title>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="logo-section">
+          <div class="logo">
+            <img
+              src="LandingPg Assets\Barangay Malasin Logo.png"
+              alt=" Brgy. Malaasin Logo"
+            />
+          </div>
+          <div class="barangay-name">DOKYUPORTAL</div>
+          <div class="barangay-subtitle">
+            Online Community & Document Request System
+          </div>
+        </div>
+        <nav class="nav-menu">
+          <div class="nav-item active" onclick="showPage('home')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Home</span>
+          </div>
+          <div class="nav-item" onclick="showPage('document-request')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34ZM168,216H56V72h76.69L168,107.31v84.53c0,.06,0,.11,0,.16s0,.1,0,.16V216Zm32-32H184V104a8,8,0,0,0-2.34-5.66l-40-40A8,8,0,0,0,136,56H88V40h76.69L200,75.31Zm-56-32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,152Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,184Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Document Request</span>
+          </div>
+          <div class="nav-item" onclick="showPage('announcements')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Announcements</span>
+          </div>
+          <div class="nav-item" onclick="showPage('status-tracking')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M128,24a8,8,0,0,0-8,8V88a8,8,0,0,0,8,8,32,32,0,1,1-27.72,16,8,8,0,0,0-2.93-10.93l-48.5-28A8,8,0,0,0,37.92,76,104,104,0,1,0,128,24ZM48.09,91.1,83,111.26A48.09,48.09,0,0,0,80,128c0,1.53.08,3,.22,4.52L41.28,143A88.16,88.16,0,0,1,48.09,91.1Zm-2.67,67.31,39-10.44A48.1,48.1,0,0,0,120,175.32v40.31A88.2,88.2,0,0,1,45.42,158.41ZM136,215.63V175.32a48,48,0,0,0,0-94.65V40.36a88,88,0,0,1,0,175.27Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Status & History Tracking</span>
+          </div>
+          <div class="nav-item" onclick="showPage('forum')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M88,104a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,104Zm8,40h64a8,8,0,0,0,0-16H96a8,8,0,0,0,0,16ZM232,56V184a16,16,0,0,1-16,16H155.57l-13.68,23.94a16,16,0,0,1-27.78,0L100.43,200H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V184h65.07a8,8,0,0,1,7,4l16,28,16-28a8,8,0,0,1,7-4H216Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Discussion Forum</span>
+          </div>
+          <div class="nav-item" onclick="showPage('settings')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Account Settings</span>
+          </div>
+          <div class="nav-item" onclick="logout()">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Logout</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+          <h1>Dashboard</h1>
+          <div class="user-info">
+            <div>
+              <div style="font-weight: 600; color: #2c3e50">Juan Dela Cruz</div>
+              <div style="font-size: 12px; color: #7f8c8d">Resident</div>
+            </div>
+            <div class="user-avatar">JD</div>
+          </div>
+        </div>
+
+        <!-- Home Page Content -->
+        <div id="home-page">
+          <!-- Announcements and Calendar Grid -->
+          <div class="grid-container">
+            <!-- Announcements -->
+            <div class="card">
+              <div class="card-title">
+                <span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    fill="#2c3e50"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M228.54,86.66l-176.06-54A16,16,0,0,0,32,48V192a16,16,0,0,0,16,16,16,16,0,0,0,4.52-.65L136,181.73V192a16,16,0,0,0,16,16h32a16,16,0,0,0,16-16v-29.9l28.54-8.75A16.09,16.09,0,0,0,240,138V102A16.09,16.09,0,0,0,228.54,86.66ZM136,165,48,192V48l88,27Zm48,27H152V176.82L184,167Zm40-54-.11,0L152,160.08V79.92l71.89,22,.11,0v36Z"
+                    ></path>
+                  </svg>
+                </span>
+                Latest Announcements
+              </div>
+              <div class="announcement-item">
+                <h3>Community Clean-Up Drive</h3>
+                <p>
+                  Join us this Saturday for a community-wide cleaning activity.
+                  Let's keep our barangay clean and green!
+                </p>
+                <div class="announcement-date">Posted: November 1, 2025</div>
+              </div>
+              <div class="announcement-item">
+                <h3>Free Medical Check-up</h3>
+                <p>
+                  Free medical consultation and basic health screening will be
+                  available at the barangay hall this Friday.
+                </p>
+                <div class="announcement-date">Posted: October 30, 2025</div>
+              </div>
+              <div class="announcement-item">
+                <h3>New Operating Hours</h3>
+                <p>
+                  Barangay hall will now be open from 8:00 AM to 5:00 PM, Monday
+                  to Friday. No lunch break closure.
+                </p>
+                <div class="announcement-date">Posted: October 28, 2025</div>
+              </div>
+            </div>
+
+            <!-- Calendar -->
+            <div class="card">
+              <div class="card-title">
+                <span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    fill="#000000"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-96-88v64a8,8,0,0,1-16,0V132.94l-4.42,2.22a8,8,0,0,1-7.16-14.32l16-8A8,8,0,0,1,112,120Zm59.16,30.45L152,176h16a8,8,0,0,1,0,16H136a8,8,0,0,1-6.4-12.8l28.78-38.37A8,8,0,1,0,145.07,132a8,8,0,1,1-13.85-8A24,24,0,0,1,176,136,23.76,23.76,0,0,1,171.16,150.45Z"
+                    ></path>
+                  </svg>
+                </span>
+                Calendar
+              </div>
+              <div class="calendar-header">
+                <button
+                  class="btn btn-primary"
+                  style="padding: 5px 10px; font-size: 12px"
+                >
+                  ◀
+                </button>
+                <strong>November 2025</strong>
+                <button
+                  class="btn btn-primary"
+                  style="padding: 5px 10px; font-size: 12px"
+                >
+                  ▶
+                </button>
+              </div>
+              <div class="calendar-grid">
+                <div class="calendar-day header">Sun</div>
+                <div class="calendar-day header">Mon</div>
+                <div class="calendar-day header">Tue</div>
+                <div class="calendar-day header">Wed</div>
+                <div class="calendar-day header">Thu</div>
+                <div class="calendar-day header">Fri</div>
+                <div class="calendar-day header">Sat</div>
+                <div class="calendar-day"></div>
+                <div class="calendar-day"></div>
+                <div class="calendar-day"></div>
+                <div class="calendar-day"></div>
+                <div class="calendar-day"></div>
+                <div class="calendar-day">1</div>
+                <div class="calendar-day">2</div>
+                <div class="calendar-day">3</div>
+                <div class="calendar-day today">4</div>
+                <div class="calendar-day">5</div>
+                <div class="calendar-day">6</div>
+                <div class="calendar-day">7</div>
+                <div class="calendar-day">8</div>
+                <div class="calendar-day">9</div>
+                <div class="calendar-day">10</div>
+                <div class="calendar-day">11</div>
+                <div class="calendar-day">12</div>
+                <div class="calendar-day">13</div>
+                <div class="calendar-day">14</div>
+                <div class="calendar-day">15</div>
+                <div class="calendar-day">16</div>
+                <div class="calendar-day">17</div>
+                <div class="calendar-day">18</div>
+                <div class="calendar-day">19</div>
+                <div class="calendar-day">20</div>
+                <div class="calendar-day">21</div>
+                <div class="calendar-day">22</div>
+                <div class="calendar-day">23</div>
+                <div class="calendar-day">24</div>
+                <div class="calendar-day">25</div>
+                <div class="calendar-day">26</div>
+                <div class="calendar-day">27</div>
+                <div class="calendar-day">28</div>
+                <div class="calendar-day">29</div>
+                <div class="calendar-day">30</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Easy Access Document Request -->
+          <div class="card" style="margin-bottom: 30px">
+            <div class="card-title">
+              <span>📄</span>
+              Quick Document Request
+            </div>
+            <div class="document-grid">
+              <div
+                class="document-card"
+                onclick="openRequestModal('Barangay Clearance')"
+              >
+                <div class="icon">📋</div>
+                <h3>Barangay Clearance</h3>
+                <p>Request clearance certificate</p>
+              </div>
+              <div
+                class="document-card"
+                onclick="openRequestModal('Certificate of Residency')"
+              >
+                <div class="icon">🏠</div>
+                <h3>Certificate of Residency</h3>
+                <p>Proof of residence</p>
+              </div>
+              <div
+                class="document-card"
+                onclick="openRequestModal('Business Permit')"
+              >
+                <div class="icon">💼</div>
+                <h3>Business Permit</h3>
+                <p>Business registration</p>
+              </div>
+              <div
+                class="document-card"
+                onclick="openRequestModal('Indigency Certificate')"
+              >
+                <div class="icon">📜</div>
+                <h3>Indigency Certificate</h3>
+                <p>Certificate of indigency</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Tracking -->
+          <div class="card">
+            <div class="card-title">
+              <span>📊</span>
+              Recent Document Requests
+            </div>
+            <div id="tracking-list">
+              <div class="tracking-item">
+                <div class="tracking-info">
+                  <h4>Barangay Clearance</h4>
+                  <p>Request ID: BC-2025-001 • Submitted: Nov 1, 2025</p>
+                </div>
+                <span class="status-badge status-processing">Processing</span>
+              </div>
+              <div class="tracking-item">
+                <div class="tracking-info">
+                  <h4>Certificate of Residency</h4>
+                  <p>Request ID: CR-2025-045 • Submitted: Oct 28, 2025</p>
+                </div>
+                <span class="status-badge status-ready">Ready for Pickup</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Document Request Modal -->
+    <div id="requestModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Request Document</h2>
+          <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <form id="requestForm" onsubmit="submitRequest(event)">
+          <div class="form-group">
+            <label>Document Type</label>
+            <input type="text" id="docType" readonly />
+          </div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" required placeholder="Enter your full name" />
+          </div>
+          <div class="form-group">
+            <label>Purpose</label>
+            <textarea
+              rows="3"
+              required
+              placeholder="State the purpose of your request"
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label>Contact Number</label>
+            <input
+              type="tel"
+              required
+              placeholder="Enter your contact number"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Submit Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
