@@ -1,1746 +1,1568 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <link rel="stylesheet" href="LandingPg_style.css" />
+    <script src="LandingPg_script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document Request - Barangay E-Services</title>
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: #f5f7fa;
-      }
-
-      /* Document Request Page Styles */
-      .document-list {
-        display: grid;
-        gap: 25px;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 20px;
-      }
-
-      .document-item {
-        background: white;
-        border-radius: 10px;
-        padding: 30px;
-        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
-        border-left: 5px solid #7cb28f;
-        transition: transform 0.3s;
-      }
-
-      .document-item:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
-      }
-
-      .document-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: start;
-        margin-bottom: 20px;
-        padding-bottom: 15px;
-        border-bottom: 2px solid #f0f0f0;
-      }
-
-      .document-title {
-        font-size: 24px;
-        color: #2c3e50;
-        font-weight: 600;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .document-icon {
-        font-size: 32px;
-      }
-
-      .document-description {
-        color: #555;
-        line-height: 1.8;
-        margin-bottom: 25px;
-        font-size: 15px;
-      }
-
-      .requirements-section {
-        background: #f8f9fa;
-        padding: 25px;
-        border-radius: 8px;
-        margin-bottom: 25px;
-        border: 1px solid #e9ecef;
-      }
-
-      .requirements-section h4 {
-        color: #2c3e50;
-        margin-bottom: 15px;
-        font-size: 17px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .requirements-section ul {
-        margin-left: 25px;
-        color: #555;
-        line-height: 2;
-      }
-
-      .requirements-section ul li {
-        margin-bottom: 8px;
-      }
-
-      .requirements-section ul ul {
-        margin-top: 8px;
-        margin-left: 20px;
-      }
-
-      .requirements-section ul ul li {
-        color: #666;
-        font-size: 14px;
-      }
-
-      .action-buttons {
-        display: flex;
-        gap: 15px;
-        flex-wrap: wrap;
-      }
-
-      .btn {
-        padding: 14px 28px;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        font-size: 15px;
-        font-weight: 600;
-        transition: all 0.3s;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .btn-primary {
-        background: #7cb28f;
-        color: white;
-      }
-
-      .btn-primary:hover {
-        background: #6a9d7d;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(124, 178, 143, 0.3);
-      }
-
-      .btn-secondary {
-        background: #3498db;
-        color: white;
-      }
-
-      .btn-secondary:hover {
-        background: #2980b9;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
-      }
-
-      /* Modal Styles */
-      .modal {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.6);
-        z-index: 3000;
-        overflow-y: auto;
-      }
-
-      .modal.active {
-        display: block;
-      }
-
-      /* Application Form Modal */
-      .form-modal-content {
-        background: white;
-        margin: 20px auto;
-        max-width: 95%;
-        width: 1400px;
-        border-radius: 10px;
-        display: flex;
-        min-height: calc(100vh - 40px);
-      }
-
-      .form-panel {
-        flex: 1;
-        padding: 40px;
-        overflow-y: auto;
-        border-right: 1px solid #ddd;
-      }
-
-      .preview-panel {
-        flex: 1;
-        padding: 40px;
-        background: #f8f9fa;
-        overflow-y: auto;
-      }
-
-      .panel-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 30px;
-        padding-bottom: 20px;
-        border-bottom: 2px solid #e0e0e0;
-      }
-
-      .panel-title {
-        font-size: 22px;
-        color: #2c3e50;
-        font-weight: 900;
-      }
-
-      .close-btn {
-        background: none;
-        border: none;
-        font-size: 32px;
-        cursor: pointer;
-        color: #7f8c8d;
-        transition: color 0.3s;
-      }
-
-      .close-btn:hover {
-        color: #e74c3c;
-      }
-
-      .form-group {
-        margin-bottom: 25px;
-      }
-
-      .form-group label {
-        display: block;
-        margin-bottom: 8px;
-        color: #2c3e50;
-        font-weight: 600;
-        font-size: 14px;
-      }
-
-      .form-group label .required {
-        color: #e74c3c;
-      }
-
-      .form-group input,
-      .form-group select,
-      .form-group textarea {
-        width: 100%;
-        padding: 12px 15px;
-        border: 2px solid #ddd;
-        border-radius: 6px;
-        font-size: 14px;
-        transition: border-color 0.3s;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      }
-
-      .form-group input:focus,
-      .form-group select:focus,
-      .form-group textarea:focus {
-        outline: none;
-        border-color: #7cb28f;
-      }
-
-      .form-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-      }
-
-      /* Official Document Preview */
-      .official-document {
-        background: white;
-        padding: 50px;
-        border: 2px solid #333;
-        font-family: "Times New Roman", Times, serif;
-        min-height: 800px;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-      }
-
-      .doc-header {
-        text-align: center;
-        margin-bottom: 30px;
-        border-bottom: 3px double #333;
-        padding-bottom: 20px;
-      }
-
-      .doc-logo {
-        width: 80px;
-        height: 80px;
-        margin: 0 auto 15px;
-      }
-
-      .doc-header h1 {
-        font-size: 18px;
-        margin: 5px 0;
-        font-weight: normal;
-      }
-
-      .doc-header h2 {
-        font-size: 24px;
-        font-weight: bold;
-        margin: 10px 0;
-        text-transform: uppercase;
-      }
-
-      .doc-header h3 {
-        font-size: 16px;
-        margin: 5px 0;
-        font-weight: normal;
-      }
-
-      .doc-title {
-        text-align: center;
-        margin: 30px 0;
-        font-size: 20px;
-        font-weight: bold;
-        text-transform: uppercase;
-        text-decoration: underline;
-      }
-
-      .doc-meta {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 30px;
-        font-size: 14px;
-      }
-
-      .doc-field {
-        margin: 15px 0;
-        font-size: 15px;
-        line-height: 1.8;
-      }
-
-      .doc-field strong {
-        display: inline-block;
-        min-width: 180px;
-      }
-
-      .doc-field .value {
-        border-bottom: 1px solid #333;
-        display: inline-block;
-        min-width: 300px;
-        padding: 0 10px;
-      }
-
-      .doc-certification {
-        margin-top: 40px;
-        text-align: justify;
-        line-height: 2;
-        font-size: 15px;
-      }
-
-      .doc-footer {
-        margin-top: 60px;
-      }
-
-      .signature-section {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 80px;
-      }
-
-      .signature-box {
-        text-align: center;
-        width: 45%;
-      }
-
-      .signature-line {
-        border-top: 2px solid #333;
-        margin-bottom: 5px;
-        padding-top: 5px;
-      }
-
-      .form-actions {
-        display: flex;
-        gap: 15px;
-        margin-top: 30px;
-        padding-top: 20px;
-        border-top: 2px solid #e0e0e0;
-      }
-
-      .btn-print {
-        background: #27ae60;
-        color: white;
-      }
-
-      .btn-print:hover {
-        background: #229954;
-      }
-
-      .btn-download {
-        background: #2980b9;
-        color: white;
-      }
-
-      .btn-download:hover {
-        background: #21618c;
-      }
-
-      /* Submit Request Modal */
-      .submit-modal-content {
-        background: white;
-        padding: 40px;
-        border-radius: 10px;
-        max-width: 600px;
-        margin: 50px auto;
-        max-height: 90vh;
-        overflow-y: auto;
-      }
-
-      .file-upload-area {
-        border: 2px dashed #7cb28f;
-        border-radius: 8px;
-        padding: 30px;
-        text-align: center;
-        margin-bottom: 20px;
-        transition: all 0.3s;
-        cursor: pointer;
-      }
-
-      .file-upload-area:hover {
-        background: #f8f9fa;
-        border-color: #6a9d7d;
-      }
-
-      .file-upload-area.dragover {
-        background: #e8f5e9;
-        border-color: #4caf50;
-      }
-
-      .uploaded-files {
-        margin-top: 20px;
-      }
-
-      .file-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px;
-        background: #f8f9fa;
-        border-radius: 6px;
-        margin-bottom: 10px;
-      }
-
-      .file-item-name {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: #2c3e50;
-      }
-
-      .remove-file {
-        background: #e74c3c;
-        color: white;
-        border: none;
-        padding: 5px 12px;
-        border-radius: 4px;
-        cursor: pointer;
-        font-size: 12px;
-      }
-
-      .remove-file:hover {
-        background: #c0392b;
-      }
-
-      .dynamic-fields {
-        background: #fff9e6;
-        padding: 20px;
-        border-radius: 8px;
-        margin: 20px 0;
-        border-left: 4px solid #f39c12;
-      }
-
-      .dynamic-fields h4 {
-        color: #e67e22;
-        margin-bottom: 15px;
-      }
-
-      @media print {
-        body * {
-          visibility: hidden;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .official-document,
-        .official-document * {
-          visibility: visible;
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
         }
+
+        /* Document Request Page Styles */
+        .document-list {
+            display: grid;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .document-item {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #7cb28f;
+            transition: transform 0.3s;
+        }
+
+        .document-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        .document-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .document-title {
+            font-size: 24px;
+            color: #2c3e50;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .document-icon {
+            font-size: 32px;
+        }
+
+        .document-description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .requirements-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+        }
+
+        .requirements-section h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .requirements-section ul {
+            margin-left: 25px;
+            color: #555;
+            line-height: 2;
+        }
+
+        .requirements-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .requirements-section ul ul {
+            margin-top: 8px;
+            margin-left: 20px;
+        }
+
+        .requirements-section ul ul li {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #629a78;
+            color: rgb(37, 33, 33);
+        }
+
+        .btn-primary:hover {
+            background: #7cb28f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 178, 143, 0.3);
+        }
+
+        .btn-secondary {
+            background: #629A78;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7cb28f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 3000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        /* Application Form Modal */
+        .form-modal-content {
+            background: white;
+            margin: 20px auto;
+            max-width: 95%;
+            width: 1400px;
+            border-radius: 10px;
+            display: flex;
+            min-height: calc(100vh - 40px);
+        }
+
+        .form-panel {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            border-right: 1px solid #ddd;
+        }
+
+        .preview-panel {
+            flex: 1;
+            padding: 40px;
+            background: #f8f9fa;
+            overflow-y: auto;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .panel-title {
+            font-size: 22px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #e74c3c;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #7cb28f;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Official Document Preview */
         .official-document {
-          position: absolute;
-          left: 0;
-          top: 0;
-          border: none;
+            background: white;
+            padding: 50px;
+            border: 2px solid #333;
+            font-family: 'Times New Roman', Times, serif;
+            min-height: 800px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
         }
-      }
 
-      .info-badge {
-        display: inline-block;
-        background: #e8f5e9;
-        color: #2e7d32;
-        padding: 4px 12px;
-        border-radius: 12px;
-        font-size: 12px;
-        font-weight: 600;
-        margin-left: 10px;
-      }
+        .doc-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px double #333;
+            padding-bottom: 20px;
+        }
+
+        .doc-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+        }
+
+        .doc-header h1 {
+            font-size: 18px;
+            margin: 5px 0;
+            font-weight: normal;
+        }
+
+        .doc-header h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+            text-transform: uppercase;
+        }
+
+        .doc-header h3 {
+            font-size: 16px;
+            margin: 5px 0;
+            font-weight: normal;
+        }
+
+        .doc-title {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: underline;
+        }
+
+        .doc-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .doc-field {
+            margin: 15px 0;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .doc-field strong {
+            display: inline-block;
+            min-width: 180px;
+        }
+
+        .doc-field .value {
+            border-bottom: 1px solid #333;
+            display: inline-block;
+            min-width: 300px;
+            padding: 0 10px;
+        }
+
+        .doc-certification {
+            margin-top: 40px;
+            text-align: justify;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        .doc-footer {
+            margin-top: 60px;
+        }
+
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 80px;
+        }
+
+        .signature-box {
+            text-align: center;
+            width: 45%;
+        }
+
+        .signature-line {
+            border-top: 2px solid #333;
+            margin-bottom: 5px;
+            padding-top: 5px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .btn-print {
+            background: #629a78;
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: #7cb28f;
+        }
+
+        .btn-download {
+            background: #629a78;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #7cb28f;
+        }
+
+        /* Submit Request Modal */
+        .submit-modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 50px auto;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #7cb28f;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+            background: #f8f9fa;
+            border-color: #6a9d7d;
+        }
+
+        .file-upload-area.dragover {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+
+        .uploaded-files {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .file-item-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2c3e50;
+        }
+
+        .remove-file {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .remove-file:hover {
+            background: #c0392b;
+        }
+
+        .dynamic-fields {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #f39c12;
+        }
+
+        .dynamic-fields h4 {
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .official-document, .official-document * {
+                visibility: visible;
+            }
+            .official-document {
+                position: absolute;
+                left: 0;
+                top: 0;
+                border: none;
+            }
+        }
+
+        .info-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
     </style>
-  </head>
-  <body>
-    <div class="document-list">
-      <!-- Barangay Clearance -->
-      <div class="document-item">
-        <div class="document-header">
-          <div class="document-title">
-            <span class="document-icon">📋</span>
-            Barangay Clearance
-            <span class="info-badge">Processing Time: 3-5 days</span>
+</head>
+<body>
+
+
+    <div class="container">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="logo-section">
+          <div class="logo">
+            <img
+              src="LandingPg Assets\Barangay Malasin Logo.png"
+              alt=" Brgy. Malaasin Logo"
+            />
+          </div>
+          <div class="barangay-name">DOKYUPORTAL</div>
+          <div class="barangay-subtitle">
+            Online Community & Document Request System
           </div>
         </div>
-
-        <div class="document-description">
-          A Barangay Clearance is an official document certifying that the
-          applicant is a resident of the barangay with no derogatory records. It
-          is commonly required for employment, business permits, travel, and
-          other official transactions.
-        </div>
-
-        <div class="requirements-section">
-          <h4>📌 Basic Requirements:</h4>
-          <ul>
-            <li>Valid ID (Government-issued)</li>
-            <li>
-              Proof of Residency (utility bill, barangay certificate, or lease
-              contract)
-            </li>
-            <li>Community Tax Certificate (Cedula)</li>
-            <li>Completed Application Form</li>
-          </ul>
-        </div>
-
-        <div class="requirements-section">
-          <h4>📌 Additional Requirements (based on purpose):</h4>
-          <ul>
-            <li>
-              <strong>Employment:</strong>
-              <ul>
-                <li>Company name and address</li>
-                <li>Employer's business permit (if available)</li>
-                <li>DTI/SEC registration proof</li>
-              </ul>
-            </li>
-            <li>
-              <strong>Police/NBI Clearance, Travel, ID Application:</strong> No
-              additional documents required
-            </li>
-            <li>
-              <strong>School/Scholarship:</strong>
-              <ul>
-                <li>School ID or Enrollment Certificate</li>
-                <li>Purpose letter from school</li>
-              </ul>
-            </li>
-            <li>
-              <strong>Building Permit:</strong>
-              <ul>
-                <li>Property ownership documents</li>
-                <li>Location sketch of property</li>
-              </ul>
-            </li>
-            <li>
-              <strong>Legal/Affidavit Use:</strong>
-              <ul>
-                <li>Affidavit or letter stating the legal purpose</li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-
-        <div class="action-buttons">
-          <button
-            class="btn btn-primary"
-            onclick="openApplicationForm('Barangay Clearance')"
-          >
-            📝 Fill Application Form
-          </button>
-          <button
-            class="btn btn-secondary"
-            onclick="openSubmitModal('Barangay Clearance')"
-          >
-            📤 Submit Request & Requirements
+        <nav class="nav-menu">
+          <div class="nav-item" onclick="showPage('home')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Home</span>
+          </div>
+          <div class="nav-item active" onclick="showPage('document-request')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34ZM168,216H56V72h76.69L168,107.31v84.53c0,.06,0,.11,0,.16s0,.1,0,.16V216Zm32-32H184V104a8,8,0,0,0-2.34-5.66l-40-40A8,8,0,0,0,136,56H88V40h76.69L200,75.31Zm-56-32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,152Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,184Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Document Request</span>
+          </div>
+          <div class="nav-item" onclick="showPage('announcements')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Announcements</span>
+          </div>
+          <div class="nav-item" onclick="showPage('status-tracking')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M128,24a8,8,0,0,0-8,8V88a8,8,0,0,0,8,8,32,32,0,1,1-27.72,16,8,8,0,0,0-2.93-10.93l-48.5-28A8,8,0,0,0,37.92,76,104,104,0,1,0,128,24ZM48.09,91.1,83,111.26A48.09,48.09,0,0,0,80,128c0,1.53.08,3,.22,4.52L41.28,143A88.16,88.16,0,0,1,48.09,91.1Zm-2.67,67.31,39-10.44A48.1,48.1,0,0,0,120,175.32v40.31A88.2,88.2,0,0,1,45.42,158.41ZM136,215.63V175.32a48,48,0,0,0,0-94.65V40.36a88,88,0,0,1,0,175.27Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Status & History Tracking</span>
+          </div>
+          <div class="nav-item" onclick="showPage('forum')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M88,104a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,104Zm8,40h64a8,8,0,0,0,0-16H96a8,8,0,0,0,0,16ZM232,56V184a16,16,0,0,1-16,16H155.57l-13.68,23.94a16,16,0,0,1-27.78,0L100.43,200H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V184h65.07a8,8,0,0,1,7,4l16,28,16-28a8,8,0,0,1,7-4H216Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Discussion Forum</span>
+          </div>
+          <div class="nav-item" onclick="showPage('settings')">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Account Settings</span>
+          </div>
+          <div class="nav-item" onclick="logout()">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Logout</span>
+          </div>
+        </nav>
+        
+        <!-- Sidebar Toggle Button -->
+        <div class="sidebar-toggle-container">
+          <button class="sidebar-toggle" onclick="toggleSidebar()">
+            <span class="icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path>
+              </svg>
+            </span>
+            <span class="toggle-text">Collapse Sidebar</span>
           </button>
         </div>
       </div>
 
-      <!-- Certificate of Residency -->
-      <div class="document-item">
-        <div class="document-header">
-          <div class="document-title">
-            <span class="document-icon">🏠</span>
-            Certificate of Residency
-            <span class="info-badge">Processing Time: 2-3 days</span>
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+          <h1>Document Request</h1>
+          <div class="user-info">
+            <div>
+              <div style="font-weight: 600; color: #2c3e50">Juan Dela Cruz</div>
+              <div style="font-size: 12px; color: #7f8c8d">Resident</div>
+            </div>
+            <div class="user-avatar">JD</div>
           </div>
         </div>
 
-        <div class="document-description">
-          A Certificate of Residency is an official document that certifies that
-          you are a resident of the barangay. This is often required for school
-          enrollment, employment, and various government transactions.
+        <!-- Document Request Page Content -->
+        <div class="document-list">
+        <!-- Barangay Clearance -->
+        <div class="document-item">
+            <div class="document-header">
+                <div class="document-title">
+                    <span class="document-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256">
+                        <path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"></path></svg>
+                    </span>
+                    Barangay Clearance
+                    <span class="info-badge">Processing Time: 3-5 days</span>
+                </div>
+            </div>
+
+            <div class="document-description">
+                A Barangay Clearance is an official document certifying that the applicant is a resident of the barangay 
+                with no derogatory records. It is commonly required for employment, business permits, travel, and other official transactions.
+            </div>
+
+            <div class="requirements-section">
+                <h4><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M216,168h-9.29L185.54,48H192a8,8,0,0,0,0-16H64a8,8,0,0,0,0,16h6.46L49.29,168H40a8,8,0,0,0,0,16h80v56a8,8,0,0,0,16,0V184h80a8,8,0,0,0,0-16ZM86.71,48h82.58l21.17,120H65.54Z"></path></svg>Basic Requirements:</h4>
+                <ul>
+                    <li>Valid ID (Government-issued)</li>
+                    <li>Proof of Residency (utility bill, barangay certificate, or lease contract)</li>
+                    <li>Community Tax Certificate (Cedula)</li>
+                    <li>Completed Application Form</li>
+                </ul>
+            </div>
+
+            <div class="requirements-section">
+                <h4>📌 Additional Requirements (based on purpose):</h4>
+                <ul>
+                    <li><strong>Employment:</strong>
+                        <ul>
+                            <li>Company name and address</li>
+                            <li>Employer's business permit (if available)</li>
+                            <li>DTI/SEC registration proof</li>
+                        </ul>
+                    </li>
+                    <li><strong>Police/NBI Clearance, Travel, ID Application:</strong> No additional documents required</li>
+                    <li><strong>School/Scholarship:</strong>
+                        <ul>
+                            <li>School ID or Enrollment Certificate</li>
+                            <li>Purpose letter from school</li>
+                        </ul>
+                    </li>
+                    <li><strong>Building Permit:</strong>
+                        <ul>
+                            <li>Property ownership documents</li>
+                            <li>Location sketch of property</li>
+                        </ul>
+                    </li>
+                    <li><strong>Legal/Affidavit Use:</strong>
+                        <ul>
+                            <li>Affidavit or letter stating the legal purpose</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="openApplicationForm('Barangay Clearance')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z"></path></svg> Fill Application Form
+                </button>
+                <button class="btn btn-secondary" onclick="openSubmitModal('Barangay Clearance')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"></path></svg> Submit Request & Requirements
+                </button>
+            </div>
         </div>
 
-        <div class="requirements-section">
-          <h4>📌 Basic Requirements:</h4>
-          <ul>
-            <li>Valid ID (Government-issued)</li>
-            <li>
-              Proof of Residency (utility bill, lease contract, or barangay
-              certification)
-            </li>
-            <li>Completed Application Form</li>
-          </ul>
+        <!-- Certificate of Residency -->
+        <div class="document-item">
+            <div class="document-header">
+                <div class="document-title">
+                    <span class="document-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"></path></svg>
+                    </span>
+                    Certificate of Residency
+                    <span class="info-badge">Processing Time: 2-3 days</span>
+                </div>
+            </div>
+
+            <div class="document-description">
+                A Certificate of Residency is an official document that certifies that you are a resident of the barangay. 
+                This is often required for school enrollment, employment, and various government transactions.
+            </div>
+
+            <div class="requirements-section">
+                <h4>📌 Basic Requirements:</h4>
+                <ul>
+                    <li>Valid ID (Government-issued)</li>
+                    <li>Proof of Residency (utility bill, lease contract, or barangay certification)</li>
+                    <li>Completed Application Form</li>
+                </ul>
+            </div>
+
+            <div class="requirements-section">
+                <h4>📌 Additional Requirements (based on purpose):</h4>
+                <ul>
+                    <li><strong>School Enrollment:</strong> School registration form or admission letter</li>
+                    <li><strong>Employment:</strong> Job offer letter or company requirement letter</li>
+                    <li><strong>Government Transactions:</strong> Specific requirements from the requesting agency</li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="openApplicationForm('Certificate of Residency')">
+                    📝 Fill Application Form
+                </button>
+                <button class="btn btn-secondary" onclick="openSubmitModal('Certificate of Residency')">
+                    📤 Submit Request & Requirements
+                </button>
+            </div>
         </div>
 
-        <div class="requirements-section">
-          <h4>📌 Additional Requirements (based on purpose):</h4>
-          <ul>
-            <li>
-              <strong>School Enrollment:</strong> School registration form or
-              admission letter
-            </li>
-            <li>
-              <strong>Employment:</strong> Job offer letter or company
-              requirement letter
-            </li>
-            <li>
-              <strong>Government Transactions:</strong> Specific requirements
-              from the requesting agency
-            </li>
-          </ul>
+        <!-- Business Permit -->
+        <div class="document-item">
+            <div class="document-header">
+                <div class="document-title">
+                    <span class="document-icon">💼</span>
+                    Barangay Business Permit
+                    <span class="info-badge">Processing Time: 5-7 days</span>
+                </div>
+            </div>
+
+            <div class="document-description">
+                A Barangay Business Permit is required for operating any business within the barangay jurisdiction. 
+                This permit ensures compliance with local regulations and community standards.
+            </div>
+
+            <div class="requirements-section">
+                <h4>📌 Basic Requirements:</h4>
+                <ul>
+                    <li>Valid ID of Business Owner</li>
+                    <li>Proof of Business Address (lease contract or property title)</li>
+                    <li>DTI/SEC/CDA Registration Certificate</li>
+                    <li>Business Name Registration</li>
+                    <li>Completed Application Form</li>
+                </ul>
+            </div>
+
+            <div class="requirements-section">
+                <h4>📌 Additional Requirements:</h4>
+                <ul>
+                    <li>Location Sketch/Map of business establishment</li>
+                    <li>Barangay Clearance of the owner</li>
+                    <li>Contract of Lease (if renting)</li>
+                    <li>Occupancy Permit (for physical stores)</li>
+                    <li>Fire Safety Inspection Certificate</li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="openApplicationForm('Business Permit')">
+                    📝 Fill Application Form
+                </button>
+                <button class="btn btn-secondary" onclick="openSubmitModal('Business Permit')">
+                    📤 Submit Request & Requirements
+                </button>
+            </div>
         </div>
 
-        <div class="action-buttons">
-          <button
-            class="btn btn-primary"
-            onclick="openApplicationForm('Certificate of Residency')"
-          >
-            📝 Fill Application Form
-          </button>
-          <button
-            class="btn btn-secondary"
-            onclick="openSubmitModal('Certificate of Residency')"
-          >
-            📤 Submit Request & Requirements
-          </button>
-        </div>
-      </div>
+        <!-- Indigency Certificate -->
+        <div class="document-item">
+            <div class="document-header">
+                <div class="document-title">
+                    <span class="document-icon">📜</span>
+                    Certificate of Indigency
+                    <span class="info-badge">Processing Time: 3-5 days</span>
+                </div>
+            </div>
 
-      <!-- Business Permit -->
-      <div class="document-item">
-        <div class="document-header">
-          <div class="document-title">
-            <span class="document-icon">💼</span>
-            Barangay Business Permit
-            <span class="info-badge">Processing Time: 5-7 days</span>
-          </div>
-        </div>
+            <div class="document-description">
+                A Certificate of Indigency certifies that the individual or family belongs to the indigent or low-income sector. 
+                This is commonly required for medical assistance, scholarship applications, and legal aid services.
+            </div>
 
-        <div class="document-description">
-          A Barangay Business Permit is required for operating any business
-          within the barangay jurisdiction. This permit ensures compliance with
-          local regulations and community standards.
-        </div>
+            <div class="requirements-section">
+                <h4>📌 Basic Requirements:</h4>
+                <ul>
+                    <li>Valid ID (Government-issued)</li>
+                    <li>Proof of Residency</li>
+                    <li>Voter's Certification or Voter's ID</li>
+                    <li>Completed Application Form</li>
+                </ul>
+            </div>
 
-        <div class="requirements-section">
-          <h4>📌 Basic Requirements:</h4>
-          <ul>
-            <li>Valid ID of Business Owner</li>
-            <li>
-              Proof of Business Address (lease contract or property title)
-            </li>
-            <li>DTI/SEC/CDA Registration Certificate</li>
-            <li>Business Name Registration</li>
-            <li>Completed Application Form</li>
-          </ul>
-        </div>
+            <div class="requirements-section">
+                <h4>📌 Additional Requirements (based on purpose):</h4>
+                <ul>
+                    <li><strong>Medical Assistance:</strong> Medical Certificate, Prescription, or Hospital Bill</li>
+                    <li><strong>Educational Assistance:</strong> Certificate of Enrollment, School ID</li>
+                    <li><strong>Legal Assistance:</strong> Case documents or lawyer's requirement letter</li>
+                    <li><strong>Burial Assistance:</strong> Death Certificate of the deceased</li>
+                </ul>
+            </div>
 
-        <div class="requirements-section">
-          <h4>📌 Additional Requirements:</h4>
-          <ul>
-            <li>Location Sketch/Map of business establishment</li>
-            <li>Barangay Clearance of the owner</li>
-            <li>Contract of Lease (if renting)</li>
-            <li>Occupancy Permit (for physical stores)</li>
-            <li>Fire Safety Inspection Certificate</li>
-          </ul>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="openApplicationForm('Indigency Certificate')">
+                    📝 Fill Application Form
+                </button>
+                <button class="btn btn-secondary" onclick="openSubmitModal('Indigency Certificate')">
+                    📤 Submit Request & Requirements
+                </button>
+            </div>
         </div>
-
-        <div class="action-buttons">
-          <button
-            class="btn btn-primary"
-            onclick="openApplicationForm('Business Permit')"
-          >
-            📝 Fill Application Form
-          </button>
-          <button
-            class="btn btn-secondary"
-            onclick="openSubmitModal('Business Permit')"
-          >
-            📤 Submit Request & Requirements
-          </button>
-        </div>
-      </div>
-
-      <!-- Indigency Certificate -->
-      <div class="document-item">
-        <div class="document-header">
-          <div class="document-title">
-            <span class="document-icon">📜</span>
-            Certificate of Indigency
-            <span class="info-badge">Processing Time: 3-5 days</span>
-          </div>
-        </div>
-
-        <div class="document-description">
-          A Certificate of Indigency certifies that the individual or family
-          belongs to the indigent or low-income sector. This is commonly
-          required for medical assistance, scholarship applications, and legal
-          aid services.
-        </div>
-
-        <div class="requirements-section">
-          <h4>📌 Basic Requirements:</h4>
-          <ul>
-            <li>Valid ID (Government-issued)</li>
-            <li>Proof of Residency</li>
-            <li>Voter's Certification or Voter's ID</li>
-            <li>Completed Application Form</li>
-          </ul>
-        </div>
-
-        <div class="requirements-section">
-          <h4>📌 Additional Requirements (based on purpose):</h4>
-          <ul>
-            <li>
-              <strong>Medical Assistance:</strong> Medical Certificate,
-              Prescription, or Hospital Bill
-            </li>
-            <li>
-              <strong>Educational Assistance:</strong> Certificate of
-              Enrollment, School ID
-            </li>
-            <li>
-              <strong>Legal Assistance:</strong> Case documents or lawyer's
-              requirement letter
-            </li>
-            <li>
-              <strong>Burial Assistance:</strong> Death Certificate of the
-              deceased
-            </li>
-          </ul>
-        </div>
-
-        <div class="action-buttons">
-          <button
-            class="btn btn-primary"
-            onclick="openApplicationForm('Indigency Certificate')"
-          >
-            📝 Fill Application Form
-          </button>
-          <button
-            class="btn btn-secondary"
-            onclick="openSubmitModal('Indigency Certificate')"
-          >
-            📤 Submit Request & Requirements
-          </button>
-        </div>
-      </div>
     </div>
 
     <!-- Application Form Modal -->
     <div id="applicationFormModal" class="modal">
-      <div class="form-modal-content">
-        <!-- Left Panel: Input Form -->
-        <div class="form-panel">
-          <div class="panel-header">
-            <h2 class="panel-title" id="formTitle">Application Form</h2>
-            <button class="close-btn" onclick="closeApplicationForm()">
-              &times;
-            </button>
-          </div>
-
-          <form id="applicationForm">
-            <!-- Purpose Selection -->
-            <div class="form-group">
-              <label>Purpose of Request <span class="required">*</span></label>
-              <select
-                id="purposeSelect"
-                required
-                onchange="updateDynamicFields()"
-              >
-                <option value="">Select Purpose</option>
-              </select>
-            </div>
-
-            <!-- Static Fields -->
-            <div class="form-row">
-              <div class="form-group">
-                <label>Date <span class="required">*</span></label>
-                <input type="date" id="appDate" required />
-              </div>
-              <div class="form-group">
-                <label>Certificate No.</label>
-                <input
-                  type="text"
-                  id="certNo"
-                  readonly
-                  value="AUTO-GENERATED"
-                />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Full Name <span class="required">*</span></label>
-              <input
-                type="text"
-                id="fullName"
-                placeholder="Last Name, First Name, Middle Name"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label>Complete Address <span class="required">*</span></label>
-              <textarea
-                id="address"
-                rows="2"
-                placeholder="House No., Street, Barangay, City"
-                required
-              ></textarea>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label>Date of Birth <span class="required">*</span></label>
-                <input type="date" id="birthDate" required />
-              </div>
-              <div class="form-group">
-                <label>Sex <span class="required">*</span></label>
-                <select id="sex" required>
-                  <option value="">Select</option>
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label>Occupation <span class="required">*</span></label>
-                <input type="text" id="occupation" required />
-              </div>
-              <div class="form-group">
-                <label>Civil Status <span class="required">*</span></label>
-                <select id="civilStatus" required>
-                  <option value="">Select</option>
-                  <option value="Single">Single</option>
-                  <option value="Married">Married</option>
-                  <option value="Widowed">Widowed</option>
-                  <option value="Separated">Separated</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label>Contact Number <span class="required">*</span></label>
-                <input
-                  type="tel"
-                  id="contactNo"
-                  placeholder="09XX-XXX-XXXX"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label>Email Address</label>
-                <input
-                  type="email"
-                  id="email"
-                  placeholder="your.email@example.com"
-                />
-              </div>
-            </div>
-
-            <!-- Dynamic Fields Container -->
-            <div id="dynamicFieldsContainer"></div>
-
-            <div class="form-actions">
-              <button
-                type="button"
-                class="btn btn-primary"
-                onclick="updatePreview()"
-              >
-                🔄 Update Preview
-              </button>
-              <button
-                type="button"
-                class="btn btn-print"
-                onclick="printDocument()"
-              >
-                🖨️ Print Document
-              </button>
-              <button
-                type="button"
-                class="btn btn-download"
-                onclick="downloadPDF()"
-              >
-                💾 Save as PDF
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Right Panel: Document Preview -->
-        <div class="preview-panel">
-          <div class="panel-header">
-            <h2 class="panel-title">Document Preview</h2>
-          </div>
-
-          <div class="official-document" id="documentPreview">
-            <div class="doc-header">
-              <div class="doc-logo">
-                <img
-                  src="LandingPg Assets\Barangay Malasin Logo.png"
-                  alt="Barangay Logo"
-                />
-              </div>
-              <h1>Republic of the Philippines</h1>
-              <h2>BARANGAY SAN ANTONIO</h2>
-              <h3>Pasig City, Metro Manila</h3>
-            </div>
-
-            <div class="doc-title" id="docTitlePreview">BARANGAY CLEARANCE</div>
-
-            <div class="doc-meta">
-              <div>
-                <strong>Date:</strong> <span id="prevDate">__________</span>
-              </div>
-              <div>
-                <strong>Cert. No.:</strong>
-                <span id="prevCertNo">__________</span>
-              </div>
-            </div>
-
-            <div style="margin: 30px 0">
-              <div class="doc-field">
-                <strong>Name:</strong>
-                <span class="value" id="prevName"
-                  >_________________________________</span
-                >
-              </div>
-              <div class="doc-field">
-                <strong>Address:</strong>
-                <span class="value" id="prevAddress"
-                  >_________________________________</span
-                >
-              </div>
-              <div class="doc-field">
-                <strong>Date of Birth:</strong>
-                <span class="value" id="prevBirthDate">_________________</span>
-                <strong style="margin-left: 20px">Sex:</strong>
-                <span class="value" id="prevSex">_________</span>
-              </div>
-              <div class="doc-field">
-                <strong>Occupation:</strong>
-                <span class="value" id="prevOccupation"
-                  >_________________________________</span
-                >
-              </div>
-              <div class="doc-field">
-                <strong>Civil Status:</strong>
-                <span class="value" id="prevCivilStatus"
-                  >_________________</span
-                >
-              </div>
-              <div class="doc-field">
-                <strong>Contact Number:</strong>
-                <span class="value" id="prevContact">_________________</span>
-              </div>
-              <div class="doc-field">
-                <strong>Purpose:</strong>
-                <span class="value" id="prevPurpose"
-                  >_________________________________</span
-                >
-              </div>
-
-              <div id="dynamicPreviewFields"></div>
-            </div>
-
-            <div class="doc-certification">
-              <p style="text-indent: 50px">
-                This is to certify that the above-named person is a
-                <strong>bona fide resident</strong> of Barangay San Antonio,
-                Pasig City, Metro Manila, with
-                <strong>no derogatory record</strong>
-                or pending case filed in this Barangay as of this date.
-              </p>
-              <p style="margin-top: 20px; text-indent: 50px">
-                This clearance is issued upon the request of the above-named
-                person for the purpose stated above.
-              </p>
-              <p style="margin-top: 20px; text-indent: 50px">
-                Issued this <span id="issuedDay">___</span> day of
-                <span id="issuedMonth">___________</span>,
-                <span id="issuedYear">20__</span> at Barangay San Antonio, Pasig
-                City, Metro Manila.
-              </p>
-            </div>
-
-            <div class="signature-section">
-              <div class="signature-box">
-                <div style="height: 60px"></div>
-                <div class="signature-line">
-                  <strong>Applicant's Signature</strong>
+        <div class="form-modal-content">
+            <!-- Left Panel: Input Form -->
+            <div class="form-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title" id="formTitle">Application Form</h2>
+                    <button class="close-btn" onclick="closeApplicationForm()">&times;</button>
                 </div>
-              </div>
-              <div class="signature-box">
-                <div style="height: 60px"></div>
-                <div class="signature-line">
-                  <strong>JUAN DELA CRUZ</strong><br />
-                  Punong Barangay
-                </div>
-              </div>
+
+                <form id="applicationForm">
+                    <!-- Purpose Selection -->
+                    <div class="form-group">
+                        <label>Purpose of Request <span class="required">*</span></label>
+                        <select id="purposeSelect" required onchange="updateDynamicFields()">
+                            <option value="">Select Purpose</option>
+                        </select>
+                    </div>
+
+                    <!-- Static Fields -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date <span class="required">*</span></label>
+                            <input type="date" id="appDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Certificate No.</label>
+                            <input type="text" id="certNo" readonly value="AUTO-GENERATED">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" placeholder="Last Name, First Name, Middle Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Complete Address <span class="required">*</span></label>
+                        <textarea id="address" rows="2" placeholder="House No., Street, Barangay, City" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="birthDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Sex <span class="required">*</span></label>
+                            <select id="sex" required>
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Occupation <span class="required">*</span></label>
+                            <input type="text" id="occupation" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Civil Status <span class="required">*</span></label>
+                            <select id="civilStatus" required>
+                                <option value="">Select</option>
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
+                                <option value="Widowed">Widowed</option>
+                                <option value="Separated">Separated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contact Number <span class="required">*</span></label>
+                            <input type="tel" id="contactNo" placeholder="09XX-XXX-XXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="email" placeholder="your.email@example.com">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Fields Container -->
+                    <div id="dynamicFieldsContainer"></div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="updatePreview()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z"></path></svg>
+                            Update Preview
+                        </button>
+                        <button type="button" class="btn btn-print" onclick="printDocument()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"></path></svg>
+                            Print Document
+                        </button>
+                        <button type="button" class="btn btn-download" onclick="downloadPDF()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"></path></svg>                             
+                            Save as PDF
+                        </button>
+                    </div>
+                </form>
             </div>
-          </div>
+
+            <!-- Right Panel: Document Preview -->
+            <div class="preview-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Document Preview</h2>
+                </div>
+
+                <div class="official-document" id="documentPreview">
+                    <div class="doc-header">
+                        <div class="doc-logo"></div>
+                        <h1>Republic of the Philippines</h1>
+                        <h2>BARANGAY SAN ANTONIO</h2>
+                        <h3>Pasig City, Metro Manila</h3>
+                    </div>
+
+                    <div class="doc-title" id="docTitlePreview">BARANGAY CLEARANCE</div>
+
+                    <div class="doc-meta">
+                        <div><strong>Date:</strong> <span id="prevDate">__________</span></div>
+                        <div><strong>Cert. No.:</strong> <span id="prevCertNo">__________</span></div>
+                    </div>
+
+                    <div style="margin: 30px 0;">
+                        <div class="doc-field">
+                            <strong>Name:</strong>
+                            <span class="value" id="prevName">_________________________________</span>
+                        </div>
+                        <div class="doc-field">
+                            <strong>Address:</strong>
+                            <span class="value" id="prevAddress">_________________________________</span>
+                        </div>
+                        <div class="doc-field">
+                            <strong>Date of Birth:</strong>
+                            <span class="value" id="prevBirthDate">_________________</span>
+                            <strong style="margin-left: 20px;">Sex:</strong>
+                            <span class="value" id="prevSex">_________</span>
+                        </div>
+                        <div class="doc-field">
+                            <strong>Occupation:</strong>
+                            <span class="value" id="prevOccupation">_________________________________</span>
+                        </div>
+                        <div class="doc-field">
+                            <strong>Civil Status:</strong>
+                            <span class="value" id="prevCivilStatus">_________________</span>
+                        </div>
+                        <div class="doc-field">
+                            <strong>Contact Number:</strong>
+                            <span class="value" id="prevContact">_________________</span>
+                        </div>
+                        <div class="doc-field">
+                            <strong>Purpose:</strong>
+                            <span class="value" id="prevPurpose">_________________________________</span>
+                        </div>
+
+                        <div id="dynamicPreviewFields"></div>
+                    </div>
+
+                    <div class="doc-certification">
+                        <p style="text-indent: 50px; line-height: 1;">
+                            This is to certify that the above-named person is a <strong>bona fide resident</strong> 
+                            of Barangay Malasin, Manila City, Metro Manila, with <strong>no derogatory record</strong> 
+                            or pending case filed in this Barangay as of this date.
+                        </p>
+                        <p style="margin-top: 20px; text-indent: 50px; line-height: 1;">
+                            This clearance is issued upon the request of the above-named person for the purpose stated above.
+                        </p>
+                        <p style="margin-top: 20px; text-indent: 50px; line-height: 1;">
+                            Issued this <span id="issuedDay">___</span> day of 
+                            <span id="issuedMonth">___________</span>, 
+                            <span id="issuedYear">20__</span> at Barangay Malasin, Manila City, Metro Manila.
+                        </p>
+                    </div>
+
+                    <div class="signature-section">
+                        <div class="signature-box">
+                            <div style="height: 60px;"></div>
+                            <div class="signature-line">
+                                <strong>Applicant's Signature</strong>
+                            </div>
+                        </div>
+                        <div class="signature-box">
+                            <div style="height: 60px;"></div>
+                            <div class="signature-line">
+                                <strong>Ferdinant Revilla</strong><br>
+                                Barangay Chairman
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
 
     <!-- Submit Request Modal -->
     <div id="submitModal" class="modal">
-      <div class="submit-modal-content">
-        <div class="panel-header">
-          <h2 class="panel-title" id="submitTitle">Submit Request</h2>
-          <button class="close-btn" onclick="closeSubmitModal()">
-            &times;
-          </button>
+        <div class="submit-modal-content">
+            <div class="panel-header">
+                <h2 class="panel-title" id="submitTitle">Submit Request</h2>
+                <button class="close-btn" onclick="closeSubmitModal()">&times;</button>
+            </div>
+
+            <form id="submitForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>Document Type</label>
+                    <input type="text" id="submitDocType" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" id="submitName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Number <span class="required">*</span></label>
+                    <input type="tel" id="submitContact" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" id="submitEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Purpose <span class="required">*</span></label>
+                    <textarea id="submitPurpose" rows="3" required></textarea>
+                </div>
+
+                <div class="requirements-section" style="margin: 20px 0;">
+                    <h4>📎 Required Documents to Upload:</h4>
+                    <ul id="requiredDocsList">
+                        <li>Valid ID (Government-issued)</li>
+                        <li>Proof of Residency</li>
+                        <li>Completed Application Form</li>
+                    </ul>
+                </div>
+
+                <div class="file-upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                    <div style="font-size: 48px; margin-bottom: 10px;">📁</div>
+                    <p style="font-size: 16px; color: #2c3e50; font-weight: 600;">Click to upload files or drag and drop</p>
+                    <p style="font-size: 13px; color: #7f8c8d; margin-top: 5px;">Supported formats: PDF, JPG, PNG (Max 5MB per file)</p>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png" style="display: none;" onchange="handleFileSelect(event)">
+                </div>
+
+                <div class="uploaded-files" id="uploadedFiles"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"></path></svg>
+                        Submit Request
+                    </button>
+                </div>
+            </form>
         </div>
+    </div>
 
-        <form id="submitForm" onsubmit="handleSubmit(event)">
-          <div class="form-group">
-            <label>Document Type</label>
-            <input type="text" id="submitDocType" readonly />
-          </div>
-
-          <div class="form-group">
-            <label>Full Name <span class="required">*</span></label>
-            <input type="text" id="submitName" required />
-          </div>
-
-          <div class="form-group">
-            <label>Contact Number <span class="required">*</span></label>
-            <input type="tel" id="submitContact" required />
-          </div>
-
-          <div class="form-group">
-            <label>Email Address <span class="required">*</span></label>
-            <input type="email" id="submitEmail" required />
-          </div>
-
-          <div class="form-group">
-            <label>Purpose <span class="required">*</span></label>
-            <textarea id="submitPurpose" rows="3" required></textarea>
-          </div>
-
-          <div class="requirements-section" style="margin: 20px 0">
-            <h4>📎 Required Documents to Upload:</h4>
-            <ul id="requiredDocsList">
-              <li>Valid ID (Government-issued)</li>
-              <li>Proof of Residency</li>
-              <li>Completed Application Form</li>
-            </ul>
-          </div>
-
-          <div
-            class="file-upload-area"
-            id="dropZone"
-            onclick="document.getElementById('fileInput').click()"
-          >
-            <div style="font-size: 48px; margin-bottom: 10px">📁</div>
-            <p style="font-size: 16px; color: #2c3e50; font-weight: 600">
-              Click to upload files or drag and drop
-            </p>
-            <p style="font-size: 13px; color: #7f8c8d; margin-top: 5px">
-              Supported formats: PDF, JPG, PNG (Max 5MB per file)
-            </p>
-            <input
-              type="file"
-              id="fileInput"
-              multiple
-              accept=".pdf,.jpg,.jpeg,.png"
-              style="display: none"
-              onchange="handleFileSelect(event)"
-            />
-          </div>
-
-          <div class="uploaded-files" id="uploadedFiles"></div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary" style="width: 100%">
-              📤 Submit Request
-            </button>
-          </div>
-        </form>
+        </div>
       </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script>
-      let currentDocType = "";
-      let uploadedFilesData = [];
+        let currentDocType = '';
+        let uploadedFilesData = [];
 
-      // Purpose options for each document type
-      const purposeOptions = {
-        "Barangay Clearance": [
-          "Employment",
-          "Police/NBI Clearance",
-          "Travel",
-          "Residency Transfer",
-          "ID Application",
-          "School/Scholarship",
-          "Building Permit",
-          "Legal/Affidavit Use",
-          "Others",
-        ],
-        "Certificate of Residency": [
-          "School Enrollment",
-          "Employment",
-          "Government Transaction",
-          "Others",
-        ],
-        "Business Permit": ["New Business", "Renewal", "Others"],
-        "Indigency Certificate": [
-          "Medical Assistance",
-          "Educational Assistance",
-          "Legal Assistance",
-          "Burial Assistance",
-          "Others",
-        ],
-      };
-
-      // Dynamic fields based on purpose
-      const dynamicFieldsConfig = {
-        "Barangay Clearance": {
-          Employment: [
-            {
-              label: "Company Name",
-              type: "text",
-              id: "companyName",
-              required: true,
-            },
-            {
-              label: "Company Address",
-              type: "textarea",
-              id: "companyAddress",
-              required: true,
-            },
-            {
-              label: "Position Applied For",
-              type: "text",
-              id: "position",
-              required: false,
-            },
-          ],
-          "School/Scholarship": [
-            {
-              label: "School Name",
-              type: "text",
-              id: "schoolName",
-              required: true,
-            },
-            {
-              label: "School Address",
-              type: "textarea",
-              id: "schoolAddress",
-              required: true,
-            },
-            {
-              label: "Course/Grade Level",
-              type: "text",
-              id: "courseLevel",
-              required: false,
-            },
-          ],
-          "Building Permit": [
-            {
-              label: "Property Location",
-              type: "textarea",
-              id: "propertyLocation",
-              required: true,
-            },
-            {
-              label: "Type of Construction",
-              type: "text",
-              id: "constructionType",
-              required: true,
-            },
-            {
-              label: "Estimated Cost",
-              type: "text",
-              id: "estimatedCost",
-              required: false,
-            },
-          ],
-          "Legal/Affidavit Use": [
-            {
-              label: "Specific Legal Purpose",
-              type: "textarea",
-              id: "legalPurpose",
-              required: true,
-            },
-            {
-              label: "Case Number (if applicable)",
-              type: "text",
-              id: "caseNumber",
-              required: false,
-            },
-          ],
-        },
-        "Certificate of Residency": {
-          "School Enrollment": [
-            {
-              label: "School Name",
-              type: "text",
-              id: "schoolName",
-              required: true,
-            },
-            {
-              label: "Course/Grade Level",
-              type: "text",
-              id: "courseLevel",
-              required: true,
-            },
-          ],
-          Employment: [
-            {
-              label: "Employer Name",
-              type: "text",
-              id: "employerName",
-              required: true,
-            },
-            {
-              label: "Employer Address",
-              type: "textarea",
-              id: "employerAddress",
-              required: true,
-            },
-          ],
-        },
-        "Business Permit": {
-          "New Business": [
-            {
-              label: "Business Name",
-              type: "text",
-              id: "businessName",
-              required: true,
-            },
-            {
-              label: "Business Address",
-              type: "textarea",
-              id: "businessAddress",
-              required: true,
-            },
-            {
-              label: "Type of Business",
-              type: "text",
-              id: "businessType",
-              required: true,
-            },
-            {
-              label: "DTI/SEC Registration No.",
-              type: "text",
-              id: "registrationNo",
-              required: true,
-            },
-          ],
-          Renewal: [
-            {
-              label: "Business Name",
-              type: "text",
-              id: "businessName",
-              required: true,
-            },
-            {
-              label: "Previous Permit No.",
-              type: "text",
-              id: "previousPermit",
-              required: true,
-            },
-          ],
-        },
-        "Indigency Certificate": {
-          "Medical Assistance": [
-            {
-              label: "Hospital/Clinic Name",
-              type: "text",
-              id: "hospitalName",
-              required: true,
-            },
-            {
-              label: "Medical Condition",
-              type: "textarea",
-              id: "medicalCondition",
-              required: true,
-            },
-            {
-              label: "Estimated Medical Expenses",
-              type: "text",
-              id: "medicalExpenses",
-              required: false,
-            },
-          ],
-          "Educational Assistance": [
-            {
-              label: "School Name",
-              type: "text",
-              id: "schoolName",
-              required: true,
-            },
-            {
-              label: "Course/Grade Level",
-              type: "text",
-              id: "courseLevel",
-              required: true,
-            },
-            {
-              label: "Scholarship Program",
-              type: "text",
-              id: "scholarshipProgram",
-              required: false,
-            },
-          ],
-          "Burial Assistance": [
-            {
-              label: "Name of Deceased",
-              type: "text",
-              id: "deceasedName",
-              required: true,
-            },
-            {
-              label: "Date of Death",
-              type: "date",
-              id: "deathDate",
-              required: true,
-            },
-            {
-              label: "Relationship to Deceased",
-              type: "text",
-              id: "relationship",
-              required: true,
-            },
-          ],
-        },
-      };
-
-      // Open Application Form
-      function openApplicationForm(docType) {
-        currentDocType = docType;
-        document.getElementById("formTitle").textContent =
-          docType + " - Application Form";
-        document.getElementById("docTitlePreview").textContent =
-          docType.toUpperCase();
-
-        // Populate purpose dropdown
-        const purposeSelect = document.getElementById("purposeSelect");
-        purposeSelect.innerHTML = '<option value="">Select Purpose</option>';
-        purposeOptions[docType].forEach((purpose) => {
-          const option = document.createElement("option");
-          option.value = purpose;
-          option.textContent = purpose;
-          purposeSelect.appendChild(option);
-        });
-
-        // Set default date
-        document.getElementById("appDate").valueAsDate = new Date();
-
-        // Generate certificate number
-        const certNo = generateCertNo(docType);
-        document.getElementById("certNo").value = certNo;
-
-        document.getElementById("applicationFormModal").classList.add("active");
-        updatePreview();
-      }
-
-      function closeApplicationForm() {
-        document
-          .getElementById("applicationFormModal")
-          .classList.remove("active");
-        document.getElementById("applicationForm").reset();
-        document.getElementById("dynamicFieldsContainer").innerHTML = "";
-      }
-
-      // Generate Certificate Number
-      function generateCertNo(docType) {
-        const prefix = docType
-          .split(" ")
-          .map((word) => word[0])
-          .join("")
-          .toUpperCase();
-        const year = new Date().getFullYear();
-        const random = Math.floor(Math.random() * 10000)
-          .toString()
-          .padStart(4, "0");
-        return `${prefix}-${year}-${random}`;
-      }
-
-      // Update Dynamic Fields
-      function updateDynamicFields() {
-        const purpose = document.getElementById("purposeSelect").value;
-        const container = document.getElementById("dynamicFieldsContainer");
-        container.innerHTML = "";
-
-        if (
-          purpose &&
-          dynamicFieldsConfig[currentDocType] &&
-          dynamicFieldsConfig[currentDocType][purpose]
-        ) {
-          const fields = dynamicFieldsConfig[currentDocType][purpose];
-
-          const dynamicSection = document.createElement("div");
-          dynamicSection.className = "dynamic-fields";
-          dynamicSection.innerHTML =
-            "<h4>📋 Additional Information Required</h4>";
-
-          fields.forEach((field) => {
-            const formGroup = document.createElement("div");
-            formGroup.className = "form-group";
-
-            const label = document.createElement("label");
-            label.textContent = field.label;
-            if (field.required) {
-              label.innerHTML += ' <span class="required">*</span>';
-            }
-
-            let input;
-            if (field.type === "textarea") {
-              input = document.createElement("textarea");
-              input.rows = 2;
-            } else {
-              input = document.createElement("input");
-              input.type = field.type;
-            }
-            input.id = field.id;
-            input.required = field.required;
-            input.placeholder = field.label;
-
-            formGroup.appendChild(label);
-            formGroup.appendChild(input);
-            dynamicSection.appendChild(formGroup);
-          });
-
-          container.appendChild(dynamicSection);
-        }
-
-        updatePreview();
-      }
-
-      // Update Document Preview
-      function updatePreview() {
-        // Update static fields
-        const date = document.getElementById("appDate").value;
-        document.getElementById("prevDate").textContent = date
-          ? new Date(date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })
-          : "__________";
-
-        document.getElementById("prevCertNo").textContent =
-          document.getElementById("certNo").value || "__________";
-        document.getElementById("prevName").textContent =
-          document.getElementById("fullName").value ||
-          "_________________________________";
-        document.getElementById("prevAddress").textContent =
-          document.getElementById("address").value ||
-          "_________________________________";
-
-        const birthDate = document.getElementById("birthDate").value;
-        document.getElementById("prevBirthDate").textContent = birthDate
-          ? new Date(birthDate).toLocaleDateString("en-US")
-          : "_________________";
-
-        document.getElementById("prevSex").textContent =
-          document.getElementById("sex").value || "_________";
-        document.getElementById("prevOccupation").textContent =
-          document.getElementById("occupation").value ||
-          "_________________________________";
-        document.getElementById("prevCivilStatus").textContent =
-          document.getElementById("civilStatus").value || "_________________";
-        document.getElementById("prevContact").textContent =
-          document.getElementById("contactNo").value || "_________________";
-        document.getElementById("prevPurpose").textContent =
-          document.getElementById("purposeSelect").value ||
-          "_________________________________";
-
-        // Update issued date
-        if (date) {
-          const d = new Date(date);
-          document.getElementById("issuedDay").textContent = d.getDate();
-          document.getElementById("issuedMonth").textContent =
-            d.toLocaleDateString("en-US", { month: "long" });
-          document.getElementById("issuedYear").textContent = d.getFullYear();
-        }
-
-        // Update dynamic fields preview
-        const dynamicPreview = document.getElementById("dynamicPreviewFields");
-        dynamicPreview.innerHTML = "";
-
-        const purpose = document.getElementById("purposeSelect").value;
-        if (
-          purpose &&
-          dynamicFieldsConfig[currentDocType] &&
-          dynamicFieldsConfig[currentDocType][purpose]
-        ) {
-          const fields = dynamicFieldsConfig[currentDocType][purpose];
-
-          fields.forEach((field) => {
-            const element = document.getElementById(field.id);
-            if (element && element.value) {
-              const docField = document.createElement("div");
-              docField.className = "doc-field";
-              docField.innerHTML = `<strong>${field.label}:</strong> <span class="value">${element.value}</span>`;
-              dynamicPreview.appendChild(docField);
-            }
-          });
-        }
-      }
-
-      // Print Document
-      function printDocument() {
-        window.print();
-      }
-
-      // Download as PDF
-      function downloadPDF() {
-        const element = document.getElementById("documentPreview");
-        const opt = {
-          margin: 0.5,
-          filename: `${currentDocType.replace(/\s+/g, "_")}_${
-            document.getElementById("certNo").value
-          }.pdf`,
-          image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2 },
-          jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+        // Purpose options for each document type
+        const purposeOptions = {
+            'Barangay Clearance': [
+                'Employment',
+                'Police/NBI Clearance',
+                'Travel',
+                'Residency Transfer',
+                'ID Application',
+                'School/Scholarship',
+                'Building Permit',
+                'Legal/Affidavit Use',
+                'Others'
+            ],
+            'Certificate of Residency': [
+                'School Enrollment',
+                'Employment',
+                'Government Transaction',
+                'Others'
+            ],
+            'Business Permit': [
+                'New Business',
+                'Renewal',
+                'Others'
+            ],
+            'Indigency Certificate': [
+                'Medical Assistance',
+                'Educational Assistance',
+                'Legal Assistance',
+                'Burial Assistance',
+                'Others'
+            ]
         };
-        html2pdf().set(opt).from(element).save();
-      }
 
-      // Open Submit Modal
-      function openSubmitModal(docType) {
-        currentDocType = docType;
-        document.getElementById("submitTitle").textContent =
-          "Submit " + docType + " Request";
-        document.getElementById("submitDocType").value = docType;
+        // Dynamic fields based on purpose
+        const dynamicFieldsConfig = {
+            'Barangay Clearance': {
+                'Employment': [
+                    { label: 'Company Name', type: 'text', id: 'companyName', required: true },
+                    { label: 'Company Address', type: 'textarea', id: 'companyAddress', required: true },
+                    { label: 'Position Applied For', type: 'text', id: 'position', required: false }
+                ],
+                'School/Scholarship': [
+                    { label: 'School Name', type: 'text', id: 'schoolName', required: true },
+                    { label: 'School Address', type: 'textarea', id: 'schoolAddress', required: true },
+                    { label: 'Course/Grade Level', type: 'text', id: 'courseLevel', required: false }
+                ],
+                'Building Permit': [
+                    { label: 'Property Location', type: 'textarea', id: 'propertyLocation', required: true },
+                    { label: 'Type of Construction', type: 'text', id: 'constructionType', required: true },
+                    { label: 'Estimated Cost', type: 'text', id: 'estimatedCost', required: false }
+                ],
+                'Legal/Affidavit Use': [
+                    { label: 'Specific Legal Purpose', type: 'textarea', id: 'legalPurpose', required: true },
+                    { label: 'Case Number (if applicable)', type: 'text', id: 'caseNumber', required: false }
+                ]
+            },
+            'Certificate of Residency': {
+                'School Enrollment': [
+                    { label: 'School Name', type: 'text', id: 'schoolName', required: true },
+                    { label: 'Course/Grade Level', type: 'text', id: 'courseLevel', required: true }
+                ],
+                'Employment': [
+                    { label: 'Employer Name', type: 'text', id: 'employerName', required: true },
+                    { label: 'Employer Address', type: 'textarea', id: 'employerAddress', required: true }
+                ]
+            },
+            'Business Permit': {
+                'New Business': [
+                    { label: 'Business Name', type: 'text', id: 'businessName', required: true },
+                    { label: 'Business Address', type: 'textarea', id: 'businessAddress', required: true },
+                    { label: 'Type of Business', type: 'text', id: 'businessType', required: true },
+                    { label: 'DTI/SEC Registration No.', type: 'text', id: 'registrationNo', required: true }
+                ],
+                'Renewal': [
+                    { label: 'Business Name', type: 'text', id: 'businessName', required: true },
+                    { label: 'Previous Permit No.', type: 'text', id: 'previousPermit', required: true }
+                ]
+            },
+            'Indigency Certificate': {
+                'Medical Assistance': [
+                    { label: 'Hospital/Clinic Name', type: 'text', id: 'hospitalName', required: true },
+                    { label: 'Medical Condition', type: 'textarea', id: 'medicalCondition', required: true },
+                    { label: 'Estimated Medical Expenses', type: 'text', id: 'medicalExpenses', required: false }
+                ],
+                'Educational Assistance': [
+                    { label: 'School Name', type: 'text', id: 'schoolName', required: true },
+                    { label: 'Course/Grade Level', type: 'text', id: 'courseLevel', required: true },
+                    { label: 'Scholarship Program', type: 'text', id: 'scholarshipProgram', required: false }
+                ],
+                'Burial Assistance': [
+                    { label: 'Name of Deceased', type: 'text', id: 'deceasedName', required: true },
+                    { label: 'Date of Death', type: 'date', id: 'deathDate', required: true },
+                    { label: 'Relationship to Deceased', type: 'text', id: 'relationship', required: true }
+                ]
+            }
+        };
 
-        // Update required documents list based on document type
-        updateRequiredDocsList(docType);
-
-        document.getElementById("submitModal").classList.add("active");
-      }
-
-      function closeSubmitModal() {
-        document.getElementById("submitModal").classList.remove("active");
-        document.getElementById("submitForm").reset();
-        uploadedFilesData = [];
-        document.getElementById("uploadedFiles").innerHTML = "";
-      }
-
-      function updateRequiredDocsList(docType) {
-        const docsList = document.getElementById("requiredDocsList");
-        let requirements = [];
-
-        switch (docType) {
-          case "Barangay Clearance":
-            requirements = [
-              "Valid ID (Government-issued)",
-              "Proof of Residency",
-              "Community Tax Certificate (Cedula)",
-              "Completed Application Form (Generated from Application Form button)",
-            ];
-            break;
-          case "Certificate of Residency":
-            requirements = [
-              "Valid ID (Government-issued)",
-              "Proof of Residency",
-              "Completed Application Form",
-            ];
-            break;
-          case "Business Permit":
-            requirements = [
-              "Valid ID of Business Owner",
-              "DTI/SEC/CDA Registration Certificate",
-              "Proof of Business Address",
-              "Location Sketch/Map",
-              "Barangay Clearance of Owner",
-              "Completed Application Form",
-            ];
-            break;
-          case "Indigency Certificate":
-            requirements = [
-              "Valid ID (Government-issued)",
-              "Proof of Residency",
-              "Voter's Certification or ID",
-              "Supporting documents based on purpose",
-              "Completed Application Form",
-            ];
-            break;
+        // Open Application Form
+        function openApplicationForm(docType) {
+            currentDocType = docType;
+            document.getElementById('formTitle').textContent = docType + ' - Application Form';
+            document.getElementById('docTitlePreview').textContent = docType.toUpperCase();
+            
+            // Populate purpose dropdown
+            const purposeSelect = document.getElementById('purposeSelect');
+            purposeSelect.innerHTML = '<option value="">Select Purpose</option>';
+            purposeOptions[docType].forEach(purpose => {
+                const option = document.createElement('option');
+                option.value = purpose;
+                option.textContent = purpose;
+                purposeSelect.appendChild(option);
+            });
+            
+            // Set default date
+            document.getElementById('appDate').valueAsDate = new Date();
+            
+            // Generate certificate number
+            const certNo = generateCertNo(docType);
+            document.getElementById('certNo').value = certNo;
+            
+            document.getElementById('applicationFormModal').classList.add('active');
+            updatePreview();
         }
 
-        docsList.innerHTML = requirements
-          .map((req) => `<li>${req}</li>`)
-          .join("");
-      }
+        function closeApplicationForm() {
+            document.getElementById('applicationFormModal').classList.remove('active');
+            document.getElementById('applicationForm').reset();
+            document.getElementById('dynamicFieldsContainer').innerHTML = '';
+        }
 
-      // File Upload Handling
-      const dropZone = document.getElementById("dropZone");
+        // Generate Certificate Number
+        function generateCertNo(docType) {
+            const prefix = docType.split(' ').map(word => word[0]).join('').toUpperCase();
+            const year = new Date().getFullYear();
+            const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+            return `${prefix}-${year}-${random}`;
+        }
 
-      dropZone.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        dropZone.classList.add("dragover");
-      });
+        // Update Dynamic Fields
+        function updateDynamicFields() {
+            const purpose = document.getElementById('purposeSelect').value;
+            const container = document.getElementById('dynamicFieldsContainer');
+            container.innerHTML = '';
 
-      dropZone.addEventListener("dragleave", () => {
-        dropZone.classList.remove("dragover");
-      });
+            if (purpose && dynamicFieldsConfig[currentDocType] && dynamicFieldsConfig[currentDocType][purpose]) {
+                const fields = dynamicFieldsConfig[currentDocType][purpose];
+                
+                const dynamicSection = document.createElement('div');
+                dynamicSection.className = 'dynamic-fields';
+                dynamicSection.innerHTML = '<h4>📋 Additional Information Required</h4>';
+                
+                fields.forEach(field => {
+                    const formGroup = document.createElement('div');
+                    formGroup.className = 'form-group';
+                    
+                    const label = document.createElement('label');
+                    label.textContent = field.label;
+                    if (field.required) {
+                        label.innerHTML += ' <span class="required">*</span>';
+                    }
+                    
+                    let input;
+                    if (field.type === 'textarea') {
+                        input = document.createElement('textarea');
+                        input.rows = 2;
+                    } else {
+                        input = document.createElement('input');
+                        input.type = field.type;
+                    }
+                    input.id = field.id;
+                    input.required = field.required;
+                    input.placeholder = field.label;
+                    
+                    formGroup.appendChild(label);
+                    formGroup.appendChild(input);
+                    dynamicSection.appendChild(formGroup);
+                });
+                
+                container.appendChild(dynamicSection);
+            }
+            
+            updatePreview();
+        }
 
-      dropZone.addEventListener("drop", (e) => {
-        e.preventDefault();
-        dropZone.classList.remove("dragover");
-        const files = e.dataTransfer.files;
-        handleFiles(files);
-      });
+        // Update Document Preview
+        function updatePreview() {
+            // Update static fields
+            const date = document.getElementById('appDate').value;
+            document.getElementById('prevDate').textContent = date ? new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '__________';
+            
+            document.getElementById('prevCertNo').textContent = document.getElementById('certNo').value || '__________';
+            document.getElementById('prevName').textContent = document.getElementById('fullName').value || '_________________________________';
+            document.getElementById('prevAddress').textContent = document.getElementById('address').value || '_________________________________';
+            
+            const birthDate = document.getElementById('birthDate').value;
+            document.getElementById('prevBirthDate').textContent = birthDate ? new Date(birthDate).toLocaleDateString('en-US') : '_________________';
+            
+            document.getElementById('prevSex').textContent = document.getElementById('sex').value || '_________';
+            document.getElementById('prevOccupation').textContent = document.getElementById('occupation').value || '_________________________________';
+            document.getElementById('prevCivilStatus').textContent = document.getElementById('civilStatus').value || '_________________';
+            document.getElementById('prevContact').textContent = document.getElementById('contactNo').value || '_________________';
+            document.getElementById('prevPurpose').textContent = document.getElementById('purposeSelect').value || '_________________________________';
 
-      function handleFileSelect(event) {
-        const files = event.target.files;
-        handleFiles(files);
-      }
+            // Update issued date
+            if (date) {
+                const d = new Date(date);
+                document.getElementById('issuedDay').textContent = d.getDate();
+                document.getElementById('issuedMonth').textContent = d.toLocaleDateString('en-US', { month: 'long' });
+                document.getElementById('issuedYear').textContent = d.getFullYear();
+            }
 
-      function handleFiles(files) {
-        Array.from(files).forEach((file) => {
-          // Validate file size (5MB max)
-          if (file.size > 5 * 1024 * 1024) {
-            alert(`File ${file.name} exceeds 5MB limit`);
-            return;
-          }
+            // Update dynamic fields preview
+            const dynamicPreview = document.getElementById('dynamicPreviewFields');
+            dynamicPreview.innerHTML = '';
+            
+            const purpose = document.getElementById('purposeSelect').value;
+            if (purpose && dynamicFieldsConfig[currentDocType] && dynamicFieldsConfig[currentDocType][purpose]) {
+                const fields = dynamicFieldsConfig[currentDocType][purpose];
+                
+                fields.forEach(field => {
+                    const element = document.getElementById(field.id);
+                    if (element && element.value) {
+                        const docField = document.createElement('div');
+                        docField.className = 'doc-field';
+                        docField.innerHTML = `<strong>${field.label}:</strong> <span class="value">${element.value}</span>`;
+                        dynamicPreview.appendChild(docField);
+                    }
+                });
+            }
+        }
 
-          // Validate file type
-          const validTypes = [
-            "application/pdf",
-            "image/jpeg",
-            "image/jpg",
-            "image/png",
-          ];
-          if (!validTypes.includes(file.type)) {
-            alert(`File ${file.name} is not a supported format`);
-            return;
-          }
+        // Print Document
+        function printDocument() {
+            window.print();
+        }
 
-          uploadedFilesData.push(file);
-          displayUploadedFile(file);
+        // Download as PDF
+        function downloadPDF() {
+            const element = document.getElementById('documentPreview');
+            const opt = {
+                margin: 0.5,
+                filename: `${currentDocType.replace(/\s+/g, '_')}_${document.getElementById('certNo').value}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        // Open Submit Modal
+        function openSubmitModal(docType) {
+            currentDocType = docType;
+            document.getElementById('submitTitle').textContent = 'Submit ' + docType + ' Request';
+            document.getElementById('submitDocType').value = docType;
+            
+            // Update required documents list based on document type
+            updateRequiredDocsList(docType);
+            
+            document.getElementById('submitModal').classList.add('active');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submitModal').classList.remove('active');
+            document.getElementById('submitForm').reset();
+            uploadedFilesData = [];
+            document.getElementById('uploadedFiles').innerHTML = '';
+        }
+
+        function updateRequiredDocsList(docType) {
+            const docsList = document.getElementById('requiredDocsList');
+            let requirements = [];
+            
+            switch(docType) {
+                case 'Barangay Clearance':
+                    requirements = [
+                        'Valid ID (Government-issued)',
+                        'Proof of Residency',
+                        'Community Tax Certificate (Cedula)',
+                        'Completed Application Form (Generated from Application Form button)'
+                    ];
+                    break;
+                case 'Certificate of Residency':
+                    requirements = [
+                        'Valid ID (Government-issued)',
+                        'Proof of Residency',
+                        'Completed Application Form'
+                    ];
+                    break;
+                case 'Business Permit':
+                    requirements = [
+                        'Valid ID of Business Owner',
+                        'DTI/SEC/CDA Registration Certificate',
+                        'Proof of Business Address',
+                        'Location Sketch/Map',
+                        'Barangay Clearance of Owner',
+                        'Completed Application Form'
+                    ];
+                    break;
+                case 'Indigency Certificate':
+                    requirements = [
+                        'Valid ID (Government-issued)',
+                        'Proof of Residency',
+                        'Voter\'s Certification or ID',
+                        'Supporting documents based on purpose',
+                        'Completed Application Form'
+                    ];
+                    break;
+            }
+            
+            docsList.innerHTML = requirements.map(req => `<li>${req}</li>`).join('');
+        }
+
+        // File Upload Handling
+        const dropZone = document.getElementById('dropZone');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
         });
-      }
 
-      function displayUploadedFile(file) {
-        const container = document.getElementById("uploadedFiles");
-        const fileItem = document.createElement("div");
-        fileItem.className = "file-item";
-        fileItem.innerHTML = `
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        });
+
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                // Validate file size (5MB max)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert(`File ${file.name} exceeds 5MB limit`);
+                    return;
+                }
+                
+                // Validate file type
+                const validTypes = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
+                if (!validTypes.includes(file.type)) {
+                    alert(`File ${file.name} is not a supported format`);
+                    return;
+                }
+                
+                uploadedFilesData.push(file);
+                displayUploadedFile(file);
+            });
+        }
+
+        function displayUploadedFile(file) {
+            const container = document.getElementById('uploadedFiles');
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+            fileItem.innerHTML = `
                 <div class="file-item-name">
                     <span>${getFileIcon(file.type)}</span>
                     <span>${file.name}</span>
-                    <span style="color: #7f8c8d; font-size: 12px;">(${formatFileSize(
-                      file.size
-                    )})</span>
+                    <span style="color: #7f8c8d; font-size: 12px;">(${formatFileSize(file.size)})</span>
                 </div>
-                <button type="button" class="remove-file" onclick="removeFile('${
-                  file.name
-                }')">Remove</button>
+                <button type="button" class="remove-file" onclick="removeFile('${file.name}')">Remove</button>
             `;
-        container.appendChild(fileItem);
-      }
-
-      function getFileIcon(type) {
-        if (type === "application/pdf") return "📄";
-        if (type.startsWith("image/")) return "🖼️";
-        return "📎";
-      }
-
-      function formatFileSize(bytes) {
-        if (bytes < 1024) return bytes + " B";
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-      }
-
-      function removeFile(fileName) {
-        uploadedFilesData = uploadedFilesData.filter(
-          (file) => file.name !== fileName
-        );
-        updateUploadedFilesDisplay();
-      }
-
-      function updateUploadedFilesDisplay() {
-        const container = document.getElementById("uploadedFiles");
-        container.innerHTML = "";
-        uploadedFilesData.forEach((file) => displayUploadedFile(file));
-      }
-
-      // Handle Form Submission
-      function handleSubmit(event) {
-        event.preventDefault();
-
-        if (uploadedFilesData.length === 0) {
-          alert("Please upload at least one required document");
-          return;
+            container.appendChild(fileItem);
         }
 
-        const formData = {
-          documentType: document.getElementById("submitDocType").value,
-          name: document.getElementById("submitName").value,
-          contact: document.getElementById("submitContact").value,
-          email: document.getElementById("submitEmail").value,
-          purpose: document.getElementById("submitPurpose").value,
-          files: uploadedFilesData.map((f) => f.name),
-          submittedDate: new Date().toISOString(),
-        };
-
-        // Generate request ID
-        const requestId = generateCertNo(formData.documentType);
-
-        // Simulate submission
-        console.log("Submitted Request:", formData);
-
-        alert(
-          `Request submitted successfully!\n\nYour Request ID: ${requestId}\n\nYou will receive an email confirmation at ${formData.email}\n\nProcessing time: 3-5 business days`
-        );
-
-        closeSubmitModal();
-      }
-
-      // Auto-update preview on input change
-      document.addEventListener("DOMContentLoaded", function () {
-        const form = document.getElementById("applicationForm");
-        if (form) {
-          form.addEventListener("input", updatePreview);
+        function getFileIcon(type) {
+            if (type === 'application/pdf') return '📄';
+            if (type.startsWith('image/')) return '🖼️';
+            return '📎';
         }
-      });
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function removeFile(fileName) {
+            uploadedFilesData = uploadedFilesData.filter(file => file.name !== fileName);
+            updateUploadedFilesDisplay();
+        }
+
+        function updateUploadedFilesDisplay() {
+            const container = document.getElementById('uploadedFiles');
+            container.innerHTML = '';
+            uploadedFilesData.forEach(file => displayUploadedFile(file));
+        }
+
+        // Handle Form Submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            if (uploadedFilesData.length === 0) {
+                alert('Please upload at least one required document');
+                return;
+            }
+            
+            const formData = {
+                documentType: document.getElementById('submitDocType').value,
+                name: document.getElementById('submitName').value,
+                contact: document.getElementById('submitContact').value,
+                email: document.getElementById('submitEmail').value,
+                purpose: document.getElementById('submitPurpose').value,
+                files: uploadedFilesData.map(f => f.name),
+                submittedDate: new Date().toISOString()
+            };
+            
+            // Generate request ID
+            const requestId = generateCertNo(formData.documentType);
+            
+            // Simulate submission
+            console.log('Submitted Request:', formData);
+            
+            alert(`Request submitted successfully!\n\nYour Request ID: ${requestId}\n\nYou will receive an email confirmation at ${formData.email}\n\nProcessing time: 3-5 business days`);
+            
+            closeSubmitModal();
+        }
+
+        // Auto-update preview on input change
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('applicationForm');
+            if (form) {
+                form.addEventListener('input', updatePreview);
+            }
+        });
     </script>
-  </body>
+</body>
 </html>
+

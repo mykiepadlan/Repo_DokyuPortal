@@ -3,9 +3,14 @@
   <head>
     <link rel="stylesheet" href="LandingPg_style.css" />
     <script src="LandingPg_script.js"></script>
+    <!-- Assets-->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amethysta&family=Faculty+Glyphic&family=Noto+Sans+JP&display=swap"
+      rel="stylesheet"
+    />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Barangay E-Services</title>
+    <title>Barangay Malasin - DokyuPortal</title>
   </head>
   <body>
     <div class="container">
@@ -15,7 +20,7 @@
           <div class="logo">
             <img
               src="LandingPg Assets\Barangay Malasin Logo.png"
-              alt=" Brgy. Malaasin Logo"
+              alt="Brgy. Malasin Logo"
             />
           </div>
           <div class="barangay-name">DOKYUPORTAL</div>
@@ -118,7 +123,7 @@
                 ></path>
               </svg>
             </span>
-            <span>Account Settings</span>
+            <span>Profile</span>
           </div>
           <div class="nav-item" onclick="logout()">
             <span class="icon">
@@ -137,256 +142,525 @@
             <span>Logout</span>
           </div>
         </nav>
+
+        <!-- Sidebar Toggle Button -->
+        <div class="sidebar-toggle-container">
+          <button class="sidebar-toggle" onclick="toggleSidebar()">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"
+                ></path>
+              </svg>
+            </span>
+            <span class="toggle-text">Collapse Sidebar</span>
+          </button>
+        </div>
       </div>
 
       <!-- Main Content -->
       <div class="main-content">
-        <!-- Header -->
+        <!-- Header with Profile and Notifications -->
         <div class="header">
-          <h1>Dashboard</h1>
-          <div class="user-info">
-            <div>
-              <div style="font-weight: 600; color: #2c3e50">Juan Dela Cruz</div>
-              <div style="font-size: 12px; color: #7f8c8d">Resident</div>
+          <h1>DOKYUPORTAL</h1>
+          <div class="user-controls">
+            <!-- Notification Bell -->
+            <div class="notification-bell" onclick="toggleNotifications()">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="29"
+                height="24"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"
+                ></path>
+              </svg>
+              <span class="notification-badge" id="notification-badge">3</span>
             </div>
-            <div class="user-avatar">JD</div>
+
+            <!-- User Profile -->
+            <div class="user-profile" onclick="showPage('settings')">
+              <div class="user-avatar">JD</div>
+              <div class="user-details">
+                <div style="font-weight: 600; color: #2c3e50">
+                  Juan Dela Cruz
+                </div>
+                <div style="font-size: 12px; color: #7f8c8d">Resident</div>
+              </div>
+            </div>
+
+            <!-- Notification Dropdown -->
+            <div class="notification-dropdown" id="notification-dropdown">
+              <div class="notification-header">
+                <h4>Latest Updates</h4>
+                <span class="mark-all-read" onclick="markAllRead()"
+                  >Mark all as read</span
+                >
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Document Ready</strong>
+                  <p>Your Barangay Clearance is ready for pickup</p>
+                  <small>2 minutes ago</small>
+                </div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Community Meeting</strong>
+                  <p>Barangay assembly scheduled for tomorrow</p>
+                  <small>1 hour ago</small>
+                </div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Health Program</strong>
+                  <p>Free medical checkup available this week</p>
+                  <small>3 hours ago</small>
+                </div>
+              </div>
+              <div class="notification-footer">
+                <a href="#" onclick="showPage('announcements')"
+                  >View all notifications</a
+                >
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Home Page Content -->
-        <div id="home-page">
-          <!-- Announcements and Calendar Grid -->
-          <div class="grid-container">
-            <!-- Announcements -->
-            <div class="card">
-              <div class="card-title">
-                <span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="32"
-                    height="32"
-                    fill="#2c3e50"
-                    viewBox="0 0 256 256"
-                  >
-                    <path
-                      d="M228.54,86.66l-176.06-54A16,16,0,0,0,32,48V192a16,16,0,0,0,16,16,16,16,0,0,0,4.52-.65L136,181.73V192a16,16,0,0,0,16,16h32a16,16,0,0,0,16-16v-29.9l28.54-8.75A16.09,16.09,0,0,0,240,138V102A16.09,16.09,0,0,0,228.54,86.66ZM136,165,48,192V48l88,27Zm48,27H152V176.82L184,167Zm40-54-.11,0L152,160.08V79.92l71.89,22,.11,0v36Z"
-                    ></path>
-                  </svg>
-                </span>
-                Latest Announcements
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+          <div class="banner-background">
+            <img
+              src="LandingPg Assets\LandingPg Banner.jpg"
+              alt="Barangay Malasin Banner"
+            />
+          </div>
+          <div class="banner-overlay">
+            <div class="banner-content">
+              <h1 class="banner-title">Welcome to<br />Barangay Malasin</h1>
+              <p class="banner-description">
+                A progressive community, dedicated to genuine service to enrich
+                the lives of its residents through good governance.
+              </p>
+              <div class="banner-buttons">
+                <button class="cta-button primary" onclick="scrollToAbout()">
+                  KNOW MORE
+                </button>
               </div>
-              <div class="announcement-item">
+            </div>
+          </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="about-section" id="about-section">
+          <div class="about-container">
+            <div class="about-image">
+              <img src="LandingPg Assets\About Us Pic.jpg" alt="Barangay" />
+            </div>
+            <div class="about-content">
+              <h2>About Us</h2>
+              <blockquote class="mission-statement">
+                "Lingkod-bayan: Kalinga at serbisyo sa bawat tahanan."
+              </blockquote>
+              <p class="about-description">
+                The community is known for its active participation in local
+                programs, events, and activities that bring people together.
+                Festivals, cultural celebrations, and volunteer programs are
+                regularly held, helping residents connect, celebrate their
+                traditions, and support one another. Barangay Malasin values
+                unity, cooperation, and a sense of belonging, making it a place
+                where everyone feels welcome and included.
+              </p>
+              <div class="contact-info">
+                <div class="contact-no">
+                  <strong>Call To Ask Any Questions</strong>
+                  <div class="contact-phone">(02) 8456-7821</div>
+                </div>
+                <div class="contact-chair">
+                  <strong>Barangay Chairman </strong>
+                  <div class="contact-name">Ferdinant R.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Events & Announcements -->
+        <div class="events-section">
+          <div class="section-header">
+            <h2>Events & Announcement</h2>
+          </div>
+          <div class="announcements-preview">
+            <div class="announcement-card">
+              <div class="announcement-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M228.54,86.66l-176.06-54A16,16,0,0,0,32,48V192a16,16,0,0,0,16,16,16,16,0,0,0,4.52-.65L136,181.73V192a16,16,0,0,0,16,16h32a16,16,0,0,0,16-16v-29.9l28.54-8.75A16.09,16.09,0,0,0,240,138V102A16.09,16.09,0,0,0,228.54,86.66ZM136,165,48,192V48l88,27Zm48,27H152V176.82L184,167Zm40-54-.11,0L152,160.08V79.92l71.89,22,.11,0v36Z"
+                  ></path>
+                </svg>
+              </div>
+              <div class="announcement-content">
                 <h3>Community Clean-Up Drive</h3>
                 <p>
                   Join us this Saturday for a community-wide cleaning activity.
                   Let's keep our barangay clean and green!
                 </p>
-                <div class="announcement-date">Posted: November 1, 2025</div>
+                <span class="announcement-date">Posted: November 1, 2025</span>
               </div>
-              <div class="announcement-item">
+            </div>
+            <div class="announcement-card">
+              <div class="announcement-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M228.54,86.66l-176.06-54A16,16,0,0,0,32,48V192a16,16,0,0,0,16,16,16,16,0,0,0,4.52-.65L136,181.73V192a16,16,0,0,0,16,16h32a16,16,0,0,0,16-16v-29.9l28.54-8.75A16.09,16.09,0,0,0,240,138V102A16.09,16.09,0,0,0,228.54,86.66ZM136,165,48,192V48l88,27Zm48,27H152V176.82L184,167Zm40-54-.11,0L152,160.08V79.92l71.89,22,.11,0v36Z"
+                  ></path>
+                </svg>
+              </div>
+              <div class="announcement-content">
                 <h3>Free Medical Check-up</h3>
                 <p>
                   Free medical consultation and basic health screening will be
                   available at the barangay hall this Friday.
                 </p>
-                <div class="announcement-date">Posted: October 30, 2025</div>
-              </div>
-              <div class="announcement-item">
-                <h3>New Operating Hours</h3>
-                <p>
-                  Barangay hall will now be open from 8:00 AM to 5:00 PM, Monday
-                  to Friday. No lunch break closure.
-                </p>
-                <div class="announcement-date">Posted: October 28, 2025</div>
+                <span class="announcement-date">Posted: October 30, 2025</span>
               </div>
             </div>
+            <div class="view-all-announcements">
+              <a href="#" onclick="showPage('announcements')"
+                >View All Announcements →</a
+              >
+            </div>
+          </div>
+        </div>
 
-            <!-- Calendar -->
-            <div class="card">
-              <div class="card-title">
-                <span>
+        <!-- Emergency Hotlines -->
+        <div class="emergency-section">
+          <div class="section-header">
+            <h2>Emergency Hotline</h2>
+            <p>Quick access to important emergency contacts and services</p>
+          </div>
+          <div class="emergency-grid">
+            <div
+              class="emergency-service"
+              onclick="showEmergencyInfo('barangay')"
+            >
+              <div class="service-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"
+                  ></path>
+                </svg>
+              </div>
+              <h3>Barangay Office</h3>
+              <p>Local government services</p>
+            </div>
+            <div
+              class="emergency-service"
+              onclick="showEmergencyInfo('health')"
+            >
+              <div class="service-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M240,120a16,16,0,0,1-16,16H200v24a16,16,0,0,1-16,16H136a16,16,0,0,1-16-16V136H72a16,16,0,0,1-16-16V104a16,16,0,0,1,16-16h32V64a16,16,0,0,1,16-16h48a16,16,0,0,1,16,16v24h32a16,16,0,0,1,16,16Z"
+                  ></path>
+                </svg>
+              </div>
+              <h3>Health Services</h3>
+              <p>Medical and health support</p>
+            </div>
+            <div
+              class="emergency-service"
+              onclick="showEmergencyInfo('disaster')"
+            >
+              <div class="service-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M152,16a8,8,0,0,0-8,8V56H96a8,8,0,0,0-5.66,13.66L120,99.31,90.34,129A8,8,0,0,0,96,144h48v40a8,8,0,0,0,13.66,5.66L188,160l29.66-29.66A8,8,0,0,0,216,112H168V24A8,8,0,0,0,152,16Z"
+                  ></path>
+                </svg>
+              </div>
+              <h3>Disaster & Response</h3>
+              <p>Emergency and rescue services</p>
+            </div>
+            <div
+              class="emergency-service"
+              onclick="showEmergencyInfo('national')"
+            >
+              <div class="service-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M216,48H40A16,16,0,0,0,24,64V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM56,80h72l-8,32H64Zm0,48h72l-8,32H64Zm0,48h72l-8,32H64Z"
+                  ></path>
+                </svg>
+              </div>
+              <h3>National Emergency</h3>
+              <p>Government emergency lines</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <div class="footer-content">
+            <!-- Logo and Website Name -->
+            <div class="footer-section footer-logo-section">
+              <div class="footer-logo">
+                <img
+                  src="LandingPg Assets\Barangay Malasin Logo.png"
+                  alt="Brgy. Malasin Logo"
+                />
+                <span class="footer-brand-name">DokyuPortal</span>
+              </div>
+              <p class="footer-description">
+                Empowering our community through transparent governance and
+                efficient service delivery.
+              </p>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-section">
+              <h4 class="footer-title">
+                <svg
+                  class="footer-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M240,112a16,16,0,0,0-16-16H32A16,16,0,0,0,16,112a16,16,0,0,0,16,16H224A16,16,0,0,0,240,112Z"
+                  ></path>
+                  <path
+                    d="M223.69,123.31A16,16,0,0,0,208,108H48a16,16,0,0,0-15.69,12.5,208.37,208.37,0,0,0,6.88,33.15,16,16,0,0,0,15.5,11.35H213.23a16,16,0,0,0,15.5-11.35A208.37,208.37,0,0,0,223.69,123.31Z"
+                  ></path>
+                </svg>
+                Contact Us
+              </h4>
+              <div class="contact-list">
+                <div class="contact-item">
                   <svg
+                    class="contact-icon"
                     xmlns="http://www.w3.org/2000/svg"
-                    width="32"
-                    height="32"
-                    fill="#000000"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
                     viewBox="0 0 256 256"
                   >
                     <path
-                      d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-96-88v64a8,8,0,0,1-16,0V132.94l-4.42,2.22a8,8,0,0,1-7.16-14.32l16-8A8,8,0,0,1,112,120Zm59.16,30.45L152,176h16a8,8,0,0,1,0,16H136a8,8,0,0,1-6.4-12.8l28.78-38.37A8,8,0,1,0,145.07,132a8,8,0,1,1-13.85-8A24,24,0,0,1,176,136,23.76,23.76,0,0,1,171.16,150.45Z"
+                      d="M128,16a80,80,0,1,0,56.57,136A80,80,0,0,0,128,16Zm0,136a56,56,0,1,1,56-56A56,56,0,0,1,128,152Zm0-80a24,24,0,1,0-24-24A24,24,0,0,0,128,72Z"
                     ></path>
                   </svg>
-                </span>
-                Calendar
+                  <span>Barangay Malasin, Philippines</span>
+                </div>
+                <div class="contact-item">
+                  <svg
+                    class="contact-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M222.37,158.83l-54.91-54.91L110.74,151.63a22.11,22.11,0,0,0-2.33,2.34l-2.25,3.07a16.06,16.06,0,0,0-1.7,2.33,16.23,16.23,0,0,0-.8,1.86l3.24,3.24a8,8,0,0,0,5.66,2.34,8.38,8.38,0,0,0,1.5-.12,7.94,7.94,0,0,0,1.86-.46l18.21-18.21a7.94,7.94,0,0,0,.46-1.86,8.38,8.38,0,0,0,.12-1.5,8,8,0,0,0-2.34-5.66ZM208,128a80,80,0,1,1-80-80A80,80,0,0,1,208,128Z"
+                    ></path>
+                  </svg>
+                  <span>(02) 8456-7821</span>
+                </div>
+                <div class="contact-item">
+                  <svg
+                    class="contact-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M224,56V168a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0H48l80,56Z"
+                    ></path>
+                  </svg>
+                  <span
+                    ><a
+                      href="/cdn-cgi/l/email-protection"
+                      class="__cf_email__"
+                      data-cfemail="cfadaebdaea1a8aeb6e1a2aea3aebca6a18fa8a2aea6a3e1aca0a2"
+                      >barangay.malasin@gmail.com</a
+                    ></span
+                  >
+                </div>
+                <div class="contact-item">
+                  <svg
+                    class="contact-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192A88,88,0,1,1,216,128,88.1,88.1,0,0,1,128,216Z"
+                    ></path>
+                    <path
+                      d="M128,72a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V80A8,8,0,0,1,128,72Z"
+                    ></path>
+                    <path
+                      d="M96,128a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,128Z"
+                    ></path>
+                  </svg>
+                  <span>Mon-Fri: 8:00 AM - 5:00 PM</span>
+                </div>
               </div>
-              <div class="calendar-header">
-                <button
-                  class="btn btn-primary"
-                  style="padding: 5px 10px; font-size: 12px"
+            </div>
+
+            <!-- Pages -->
+            <div class="footer-section">
+              <h4 class="footer-title">
+                <svg
+                  class="footer-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
                 >
-                  ◀
-                </button>
-                <strong>November 2025</strong>
-                <button
-                  class="btn btn-primary"
-                  style="padding: 5px 10px; font-size: 12px"
+                  <path
+                    d="M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34ZM168,216H56V72h76.69L168,107.31v84.53c0,.06,0,.11,0,.16s0,.1,0,.16V216Zm32-32H184V104a8,8,0,0,0-2.34-5.66l-40-40A8,8,0,0,0,136,56H88V40h76.69L200,75.31Zm-56-32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,152Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,184Z"
+                  ></path>
+                </svg>
+                Pages
+              </h4>
+              <ul class="footer-links">
+                <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li>
+                  <a href="#" onclick="showPage('document-request')"
+                    >Document Request</a
+                  >
+                </li>
+                <li>
+                  <a href="#" onclick="showPage('announcements')"
+                    >Announcements</a
+                  >
+                </li>
+                <li>
+                  <a href="#" onclick="showPage('status-tracking')"
+                    >Status & History</a
+                  >
+                </li>
+                <li>
+                  <a href="#" onclick="showPage('forum')">Discussion Room</a>
+                </li>
+                <li><a href="#" onclick="showPage('settings')">Profile</a></li>
+              </ul>
+            </div>
+
+            <!-- Legal -->
+            <div class="footer-section">
+              <h4 class="footer-title">
+                <svg
+                  class="footer-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
                 >
-                  ▶
-                </button>
-              </div>
-              <div class="calendar-grid">
-                <div class="calendar-day header">Sun</div>
-                <div class="calendar-day header">Mon</div>
-                <div class="calendar-day header">Tue</div>
-                <div class="calendar-day header">Wed</div>
-                <div class="calendar-day header">Thu</div>
-                <div class="calendar-day header">Fri</div>
-                <div class="calendar-day header">Sat</div>
-                <div class="calendar-day"></div>
-                <div class="calendar-day"></div>
-                <div class="calendar-day"></div>
-                <div class="calendar-day"></div>
-                <div class="calendar-day"></div>
-                <div class="calendar-day">1</div>
-                <div class="calendar-day">2</div>
-                <div class="calendar-day">3</div>
-                <div class="calendar-day today">4</div>
-                <div class="calendar-day">5</div>
-                <div class="calendar-day">6</div>
-                <div class="calendar-day">7</div>
-                <div class="calendar-day">8</div>
-                <div class="calendar-day">9</div>
-                <div class="calendar-day">10</div>
-                <div class="calendar-day">11</div>
-                <div class="calendar-day">12</div>
-                <div class="calendar-day">13</div>
-                <div class="calendar-day">14</div>
-                <div class="calendar-day">15</div>
-                <div class="calendar-day">16</div>
-                <div class="calendar-day">17</div>
-                <div class="calendar-day">18</div>
-                <div class="calendar-day">19</div>
-                <div class="calendar-day">20</div>
-                <div class="calendar-day">21</div>
-                <div class="calendar-day">22</div>
-                <div class="calendar-day">23</div>
-                <div class="calendar-day">24</div>
-                <div class="calendar-day">25</div>
-                <div class="calendar-day">26</div>
-                <div class="calendar-day">27</div>
-                <div class="calendar-day">28</div>
-                <div class="calendar-day">29</div>
-                <div class="calendar-day">30</div>
-              </div>
+                  <path
+                    d="M184,0H72A16,16,0,0,0,56,16V240a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V16A16,16,0,0,0,184,0Zm-4,224H76V32h104Z"
+                  ></path>
+                  <path
+                    d="M92,64h72v8H92Zm0,24h72v8H92Zm0,24h52v8H92Zm0,24h52v8H92Z"
+                  ></path>
+                </svg>
+                Legal
+              </h4>
+              <ul class="footer-links">
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                <li><a href="disclaimer.html">Disclaimer</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+              </ul>
             </div>
           </div>
 
-          <!-- Easy Access Document Request -->
-          <div class="card" style="margin-bottom: 30px">
-            <div class="card-title">
-              <span>📄</span>
-              Quick Document Request
-            </div>
-            <div class="document-grid">
-              <div
-                class="document-card"
-                onclick="openRequestModal('Barangay Clearance')"
-              >
-                <div class="icon">📋</div>
-                <h3>Barangay Clearance</h3>
-                <p>Request clearance certificate</p>
-              </div>
-              <div
-                class="document-card"
-                onclick="openRequestModal('Certificate of Residency')"
-              >
-                <div class="icon">🏠</div>
-                <h3>Certificate of Residency</h3>
-                <p>Proof of residence</p>
-              </div>
-              <div
-                class="document-card"
-                onclick="openRequestModal('Business Permit')"
-              >
-                <div class="icon">💼</div>
-                <h3>Business Permit</h3>
-                <p>Business registration</p>
-              </div>
-              <div
-                class="document-card"
-                onclick="openRequestModal('Indigency Certificate')"
-              >
-                <div class="icon">📜</div>
-                <h3>Indigency Certificate</h3>
-                <p>Certificate of indigency</p>
-              </div>
-            </div>
+          <div class="footer-bottom">
+            <p>© 2025 | COPYRIGHT: BARANGAY MALASIN | DOKYUPORTAL</p>
           </div>
-
-          <!-- Status Tracking -->
-          <div class="card">
-            <div class="card-title">
-              <span>📊</span>
-              Recent Document Requests
-            </div>
-            <div id="tracking-list">
-              <div class="tracking-item">
-                <div class="tracking-info">
-                  <h4>Barangay Clearance</h4>
-                  <p>Request ID: BC-2025-001 • Submitted: Nov 1, 2025</p>
-                </div>
-                <span class="status-badge status-processing">Processing</span>
-              </div>
-              <div class="tracking-item">
-                <div class="tracking-info">
-                  <h4>Certificate of Residency</h4>
-                  <p>Request ID: CR-2025-045 • Submitted: Oct 28, 2025</p>
-                </div>
-                <span class="status-badge status-ready">Ready for Pickup</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        </footer>
       </div>
     </div>
 
-    <!-- Document Request Modal -->
-    <div id="requestModal" class="modal">
-      <div class="modal-content">
+    <!-- Emergency Info Modal -->
+    <div id="emergencyModal" class="modal">
+      <div class="modal-content emergency-modal">
         <div class="modal-header">
-          <h2 id="modalTitle">Request Document</h2>
-          <button class="close-btn" onclick="closeModal()">&times;</button>
-        </div>
-        <form id="requestForm" onsubmit="submitRequest(event)">
-          <div class="form-group">
-            <label>Document Type</label>
-            <input type="text" id="docType" readonly />
-          </div>
-          <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" required placeholder="Enter your full name" />
-          </div>
-          <div class="form-group">
-            <label>Purpose</label>
-            <textarea
-              rows="3"
-              required
-              placeholder="State the purpose of your request"
-            ></textarea>
-          </div>
-          <div class="form-group">
-            <label>Contact Number</label>
-            <input
-              type="tel"
-              required
-              placeholder="Enter your contact number"
-            />
-          </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%">
-            Submit Request
+          <h2 id="emergencyTitle">Emergency Information</h2>
+          <button class="close-btn" onclick="closeEmergencyModal()">
+            &times;
           </button>
-        </form>
+        </div>
+        <div id="emergencyDetails" class="emergency-details">
+          <!-- Dynamic content will be loaded here -->
+        </div>
       </div>
     </div>
+    <script
+      data-cfasync="false"
+      src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
+    ></script>
+    <script
+      data-cfasync="false"
+      src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
+    ></script>
+    <script
+      data-cfasync="false"
+      src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
+    ></script>
   </body>
 </html>
