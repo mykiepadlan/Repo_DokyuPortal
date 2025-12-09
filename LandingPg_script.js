@@ -10,20 +10,6 @@ function showPage(page) {
     item.classList.remove("active");
   });
   event.currentTarget.classList.add("active");
-
-  // Handle navigation between pages
-  if (page === "home") {
-    window.location.href = "index.html";
-  } else if (page === "document-request") {
-    window.location.href = "DocRequestPg.html";
-  } else {
-    // Show development message
-    setTimeout(() => {
-      alert(
-        `Page "${page}" is under development. This functionality will be available soon!`
-      );
-    }, 300);
-  }
 }
 
 // Document Request Functions
@@ -93,11 +79,26 @@ function updateTrackingList() {
     .join("");
 }
 
+// --- MODIFIED: Opens the custom logout modal ---
 function logout() {
-  if (confirm("Are you sure you want to logout?")) {
-    alert("Logging out...");
-    // In a real application, this would redirect to login page
-  }
+  document.getElementById("confirmLogoutModal").classList.add("active");
+}
+
+// --- NEW: Function to close the logout modal ---
+function closeConfirmLogoutModal() {
+  document.getElementById("confirmLogoutModal").classList.remove("active");
+}
+
+// --- NEW: Function to perform the actual logout ---
+function executeLogout() {
+  closeConfirmLogoutModal();
+  // Using the custom toast for feedback
+  showToast("Logging out...", "info");
+
+  // In a real application, you'd add the redirect here
+  // setTimeout(() => {
+  //   window.location.href = 'login.html';
+  // }, 1000);
 }
 
 // Sidebar toggle functionality
@@ -182,7 +183,7 @@ const emergencyData = {
       { label: "Barangay Health Center (BHC)", value: "(02) 8702-5541" },
       { label: "Barangay Midwife", value: "0917-021-8821" },
       { label: "Barangay Nurse", value: "0920-773-1194" },
-      { label: "Ospital ng Malasin", value: "888-6316 to 36" },
+      { label: "Malasin Hospital", value: "888-6316" },
     ],
   },
   disaster: {
@@ -277,30 +278,8 @@ function showEmergencyInfo(type) {
 
   let content = "";
 
-  if (data.contacts) {
-    // Simple contact list
-    content = `
-      <div class="emergency-contact">
-        <div class="contact-list">
-          ${data.contacts
-            .map(
-              (contact) => `
-            <div class="contact-list-item">
-              <strong>${contact.label}:</strong>
-              <span>${contact.value}</span>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-    `;
-  } else if (
-    data.contacts &&
-    data.contacts.length > 0 &&
-    data.contacts[0].category
-  ) {
-    // Complex contact list with categories
+  // FIXED: Check for categorized structure FIRST (for national)
+  if (data.contacts && data.contacts.length > 0 && data.contacts[0].category) {
     content = data.contacts
       .map(
         (category) => `
@@ -322,12 +301,30 @@ function showEmergencyInfo(type) {
     `
       )
       .join("");
+  } else if (data.contacts) {
+    // Then check for simple contact structure (for barangay, health, disaster)
+    content = `
+      <div class="emergency-contact">
+        <div class="contact-list">
+          ${data.contacts
+            .map(
+              (contact) => `
+            <div class="contact-list-item">
+              <strong>${contact.label}:</strong>
+              <span>${contact.value}</span>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
   }
 
   details.innerHTML = content;
   modal.classList.add("active");
 
-  // Add animation effect
+  // Animation effect
   setTimeout(() => {
     modal.style.opacity = "1";
   }, 10);
@@ -340,7 +337,7 @@ function closeEmergencyModal() {
 
 // Utility Functions
 function showToast(message, type = "info") {
-  // Create toast element
+  // toast element
   const toast = document.createElement("div");
   toast.className = `toast toast-${type}`;
   toast.innerHTML = `
@@ -524,10 +521,11 @@ function initClickOutsideHandlers() {
   });
 }
 
-// Close modal when clicking outside
+// --- MODIFIED: Click outside to close ALL modals ---
 window.onclick = function (event) {
   const modal = document.getElementById("requestModal");
   const emergencyModal = document.getElementById("emergencyModal");
+  const logoutModal = document.getElementById("confirmLogoutModal"); // NEW
 
   if (event.target === modal) {
     closeModal();
@@ -535,6 +533,11 @@ window.onclick = function (event) {
 
   if (event.target === emergencyModal) {
     closeEmergencyModal();
+  }
+
+  if (event.target === logoutModal) {
+    // NEW
+    closeConfirmLogoutModal();
   }
 };
 
@@ -587,9 +590,12 @@ document.addEventListener("DOMContentLoaded", function () {
   console.log("Barangay Malasin DokyuPortal initialized successfully!");
 });
 
-// Export functions for global access
+// --- UPDATED: Export functions for global access ---
 window.showEmergencyInfo = showEmergencyInfo;
 window.closeEmergencyModal = closeEmergencyModal;
 window.toggleNotifications = toggleNotifications;
 window.markAllRead = markAllRead;
 window.scrollToAbout = scrollToAbout;
+window.logout = logout;
+window.closeConfirmLogoutModal = closeConfirmLogoutModal; // NEW
+window.executeLogout = executeLogout; // NEW

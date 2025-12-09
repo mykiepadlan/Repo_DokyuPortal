@@ -1,356 +1,556 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FAQ - Barangay Malasin DokyuPortal</title>
-    <link rel="stylesheet" href="LandingPg_style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Noto+Sans+JP&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="LandingPg_style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Noto+Sans+JP&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        .legal-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 40px 30px;
-            background: white;
-            min-height: calc(100vh - 200px);
-        }
-        
-        .legal-header {
-            text-align: center;
-            margin-bottom: 40px;
-            padding-bottom: 20px;
-            border-bottom: 3px solid #125231;
-        }
-        
-        .legal-title {
-            font-family: "Faculty Glyphic", sans-serif;
-            font-size: 36px;
-            color: #125231;
-            margin-bottom: 10px;
-        }
-        
-        .legal-subtitle {
-            color: #7f8c8d;
-            font-size: 16px;
-        }
-        
-        .faq-content {
-            color: #2c3e50;
-            line-height: 1.8;
-            font-size: 15px;
-        }
-        
-        .faq-section {
-            margin-bottom: 40px;
-        }
-        
-        .faq-section-title {
-            color: #125231;
-            font-size: 24px;
-            margin-bottom: 20px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .faq-item {
-            margin-bottom: 25px;
-            background: #f8f9fa;
-            border-radius: 10px;
-            overflow: hidden;
-            border-left: 4px solid #125231;
-        }
-        
-        .faq-question {
-            background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
-            padding: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 16px;
-            color: #2c3e50;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            transition: all 0.3s ease;
-        }
-        
-        .faq-question:hover {
-            background: linear-gradient(135deg, #dee2e6 0%, #ced4da 100%);
-        }
-        
-        .faq-question::before {
-            content: '+';
-            font-size: 20px;
-            font-weight: bold;
-            color: #125231;
-            transition: transform 0.3s ease;
-        }
-        
-        .faq-item.active .faq-question::before {
-            transform: rotate(45deg);
-        }
-        
-        .faq-answer {
-            padding: 0 20px;
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            background: white;
-        }
-        
-        .faq-item.active .faq-answer {
-            padding: 20px;
-            max-height: 500px;
-        }
-        
-        .back-link {
-            display: inline-block;
-            margin-bottom: 30px;
-            color: #125231;
-            text-decoration: none;
-            font-weight: 600;
-            padding: 10px 20px;
-            border: 2px solid #125231;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-        }
-        
-        .back-link:hover {
-            background: #125231;
-            color: white;
-        }
-        
-        .highlight-box {
-            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
-            border-left: 4px solid #28a745;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 0 8px 8px 0;
-        }
-        
-        .contact-box {
-            background: linear-gradient(135deg, #cce7ff 0%, #99d1ff 100%);
-            border-left: 4px solid #007bff;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 0 8px 8px 0;
-        }
-        
-        .icon {
-            width: 24px;
-            height: 24px;
-            display: inline-block;
-        }
+      .legal-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 30px;
+        background: white;
+        min-height: calc(100vh - 200px);
+      }
+
+      .legal-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 3px solid rgb(18, 82, 49);
+      }
+
+      .legal-title {
+        font-family: "Faculty Glyphic", sans-serif;
+        font-size: 36px;
+        color: #125231;
+        margin-bottom: 10px;
+      }
+
+      .legal-subtitle {
+        color: #7f8c8d;
+        font-size: 16px;
+      }
+
+      .faq-content {
+        color: #2c3e50;
+        line-height: 1.8;
+        font-size: 15px;
+      }
+
+      .faq-section {
+        margin-bottom: 40px;
+      }
+
+      .faq-section-title {
+        color: #125231;
+        font-size: 24px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .faq-item {
+        margin-bottom: 25px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        overflow: hidden;
+        border-left: 4px solid #125231;
+      }
+
+      .faq-question {
+        background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+        padding: 20px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 16px;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .faq-question:hover {
+        background: linear-gradient(135deg, #dee2e6 0%, #ced4da 100%);
+      }
+
+      .faq-question::before {
+        content: "+";
+        font-size: 20px;
+        font-weight: bold;
+        color: #125231;
+        transition: transform 0.3s ease;
+      }
+
+      .faq-item.active .faq-question::before {
+        transform: rotate(45deg);
+      }
+
+      .faq-answer {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        background: white;
+      }
+
+      .faq-item.active .faq-answer {
+        padding: 20px;
+        max-height: 500px;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 30px;
+        color: #125231;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 10px 20px;
+        border: 2px solid #125231;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+      }
+
+      .back-link:hover {
+        background: #125231;
+        color: white;
+      }
+
+      .highlight-box {
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        border-left: 4px solid #28a745;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .contact-box {
+        background: linear-gradient(135deg, #cce7ff 0%, #99d1ff 100%);
+        border-left: 4px solid #007bff;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .icon {
+        width: 24px;
+        height: 24px;
+        display: inline-block;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <div class="legal-container">
-        <a href="index.html" class="back-link">← Back to Homepage</a>
-        
-        <div class="legal-header">
-            <h1 class="legal-title">Frequently Asked Questions</h1>
-            <p class="legal-subtitle">Find answers to common questions about DokyuPortal</p>
+      <a href="index.html" class="back-link">← Back to Homepage</a>
+
+      <div class="legal-header">
+        <h1 class="legal-title">Frequently Asked Questions</h1>
+        <p class="legal-subtitle">
+          Find answers to common questions about DokyuPortal
+        </p>
+      </div>
+
+      <div class="faq-content">
+        <div class="highlight-box">
+          <strong>Quick Help:</strong> Can't find the answer you're looking for?
+          Contact our support team for personalized assistance.
         </div>
-        
-        <div class="faq-content">
-            <div class="highlight-box">
-                <strong>Quick Help:</strong> Can't find the answer you're looking for? Contact our support team for personalized assistance.
+
+        <div class="faq-section">
+          <h2 class="faq-section-title">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="30"
+              height="30"
+              fill="#125231"
+              viewBox="0 0 256 256"
+            >
+              <path
+                d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"
+              ></path>
+            </svg>
+            General Information
+          </h2>
+
+          <div class="faq-item">
+            <div class="faq-question">What is DokyuPortal?</div>
+            <div class="faq-answer">
+              <p>
+                DokyuPortal is Barangay Malasin's online community and document
+                request system designed to make government services more
+                accessible and efficient for residents. Through this portal, you
+                can request documents, track applications, access announcements,
+                and communicate with barangay officials.
+              </p>
             </div>
-            
-            <div class="faq-section">
-                <h2 class="faq-section-title">
-                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256">
-                        <path d="M128,16a80,80,0,1,0,56.57,136A80,80,0,0,0,128,16Zm0,136a56,56,0,1,1,56-56A56,56,0,0,1,128,152Zm0-80a24,24,0,1,0-24-24A24,24,0,0,0,128,72Z"/>
-                    </svg>
-                    General Information
-                </h2>
-                
-                <div class="faq-item">
-                    <div class="faq-question">What is DokyuPortal?</div>
-                    <div class="faq-answer">
-                        <p>DokyuPortal is Barangay Malasin's online community and document request system designed to make government services more accessible and efficient for residents. Through this portal, you can request documents, track applications, access announcements, and communicate with barangay officials.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">Who can use DokyuPortal?</div>
-                    <div class="faq-answer">
-                        <p>DokyuPortal is primarily designed for residents of Barangay Malasin. You must be registered as a resident and have valid identification to create an account and access full services. Some public information may be available to all visitors.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">Is there a fee to use DokyuPortal?</div>
-                    <div class="faq-answer">
-                        <p>Using the portal itself is free. However, some documents may have processing fees as prescribed by barangay ordinances. These fees are typically paid when you pick up your documents and are not charged for online processing.</p>
-                    </div>
-                </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Who can use DokyuPortal?</div>
+            <div class="faq-answer">
+              <p>
+                DokyuPortal is primarily designed for residents of Barangay
+                Malasin. You must be registered as a resident and have valid
+                identification to create an account and access full services.
+                Some public information may be available to all visitors.
+              </p>
             </div>
-            
-            <div class="faq-section">
-                <h2 class="faq-section-title">
-                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256">
-                        <path d="M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34Z"/>
-                    </svg>
-                    Account & Registration
-                </h2>
-                
-                <div class="faq-item">
-                    <div class="faq-question">How do I create an account?</div>
-                    <div class="faq-answer">
-                        <p>To create an account, you'll need to visit the barangay office with valid identification (e.g., valid ID, proof of residence). Our staff will help you register for a portal account. Self-registration may be available in the future for verified residents.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">What documents do I need for registration?</div>
-                    <div class="faq-answer">
-                        <p>You'll need at least one valid government-issued ID and proof of residence in Barangay Malasin. Accepted IDs include driver's license, passport, postal ID, or any valid Philippine ID. Proof of residence can be a utility bill, lease agreement, or barangay certificate.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">I forgot my password. How can I reset it?</div>
-                    <div class="faq-answer">
-                        <p>Contact the barangay office at (02) 8456-7821 or visit in person with valid identification. Our staff can help you reset your password and ensure account security.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">Can I update my personal information?</div>
-                    <div class="faq-answer">
-                        <p>Yes, you can update some information through your profile section. For major changes (name, address, contact information), please visit the barangay office with supporting documents to ensure accuracy in official records.</p>
-                    </div>
-                </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Is there a fee to use DokyuPortal?</div>
+            <div class="faq-answer">
+              <p>
+                Using the portal itself is free. However, some documents may
+                have processing fees as prescribed by barangay ordinances. These
+                fees are typically paid when you pick up your documents and are
+                not charged for online processing.
+              </p>
             </div>
-            
-            <div class="faq-section">
-                <h2 class="faq-section-title">
-                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256">
-                        <path d="M224,112a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120Z"/>
-                    </svg>
-                    Document Requests
-                </h2>
-                
-                <div class="faq-item">
-                    <div class="faq-question">What documents can I request online?</div>
-                    <div class="faq-answer">
-                        <p>You can request various documents including barangay clearance, residency certificate, business permit, cedula, and other common documents. Some specialized documents may still require in-person application.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">How long does document processing take?</div>
-                    <div class="faq-answer">
-                        <p>Processing times vary by document type. Simple documents like barangay clearance typically take 1-3 business days. More complex documents may take 5-7 business days. You'll receive an estimated completion date when you submit your request.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">How will I know when my document is ready?</div>
-                    <div class="faq-answer">
-                        <p>You'll receive notifications through the portal and email/SMS alerts when your document is ready for pickup. You can also check your request status anytime by logging into your account.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">Where do I pick up my documents?</div>
-                    <div class="faq-answer">
-                        <p>Documents are picked up at the barangay office during office hours (Mon-Fri, 8:00 AM - 5:00 PM). Please bring valid identification and your request reference number.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">Can I track my document request status?</div>
-                    <div class="faq-answer">
-                        <p>Yes, you can track your request status through the "Status & History" section of the portal. This shows the current stage of your application and any required actions.</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="faq-section">
-                <h2 class="faq-section-title">
-                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256">
-                        <path d="M88,104a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,104Zm8,40h64a8,8,0,0,0,0-16H96a8,8,0,0,0,0,16ZM232,56V184a16,16,0,0,1-16,16H155.57l-13.68,23.94a16,16,0,0,1-27.78,0L100.43,200H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Z"/>
-                    </svg>
-                    Technical Support
-                </h2>
-                
-                <div class="faq-item">
-                    <div class="faq-question">The website is not working properly. What should I do?</div>
-                    <div class="faq-answer">
-                        <p>First, try refreshing the page or clearing your browser cache. If the problem persists, try accessing from a different browser or device. For persistent issues, contact our technical support team.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">What browsers are supported?</div>
-                    <div class="faq-answer">
-                        <p>We recommend using the latest versions of Chrome, Firefox, Safari, or Edge. The portal requires JavaScript to be enabled and works best on desktop and tablet devices.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">Can I access DokyuPortal on my mobile phone?</div>
-                    <div class="faq-answer">
-                        <p>Yes, DokyuPortal is mobile-responsive and works on smartphones and tablets. However, some features may work better on desktop computers for optimal user experience.</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="faq-section">
-                <h2 class="faq-section-title">
-                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256">
-                        <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
-                    </svg>
-                    Privacy & Security
-                </h2>
-                
-                <div class="faq-item">
-                    <div class="faq-question">Is my personal information secure?</div>
-                    <div class="faq-answer">
-                        <p>Yes, we implement industry-standard security measures to protect your personal information. All data is encrypted and stored securely. We never share your information with third parties without your consent.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">How do you use my personal information?</div>
-                    <div class="faq-answer">
-                        <p>We use your information only to provide barangay services, process document requests, and communicate about your applications. See our Privacy Policy for detailed information about data collection and usage.</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="contact-box">
-                <h3>Still Need Help?</h3>
-                <p><strong>Contact us:</strong></p>
-                <p>📍 Barangay Malasin, Philippines<br>
-                📞 (02) 8456-7821<br>
-                📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4a282b382b242d2b3364272b262b3923240a2d272b232664292527">[email&#160;protected]</a><br>
-                🕒 Office Hours: Mon-Fri, 8:00 AM - 5:00 PM</p>
-            </div>
+          </div>
         </div>
+
+        <div class="faq-section">
+          <h2 class="faq-section-title">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="30"
+              height="30"
+              fill="#125231"
+              viewBox="0 0 256 256"
+            >
+              <path
+                d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"
+              ></path>
+            </svg>
+            Account & Registration
+          </h2>
+
+          <div class="faq-item">
+            <div class="faq-question">How do I create an account?</div>
+            <div class="faq-answer">
+              <p>
+                Click “Register” on the login page, fill out your details, and
+                wait for verification by the barangay. You may also visit the
+                barangay office with valid identification (e.g., valid ID, proof
+                of residence). Our staff will help you register for a portal
+                account.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              What documents do I need for registration?
+            </div>
+            <div class="faq-answer">
+              <p>
+                You'll need at least one valid government-issued ID and proof of
+                residence in Barangay Malasin. Accepted IDs include driver's
+                license, passport, postal ID, or any valid Philippine ID. Proof
+                of residence can be a utility bill, lease agreement, or barangay
+                certificate.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              I forgot my password. How can I reset it?
+            </div>
+            <div class="faq-answer">
+              <p>
+                Contact the barangay office at (02) 8456-7821 or visit in person
+                with valid identification. Our staff can help you reset your
+                password and ensure account security.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              Can I update my personal information?
+            </div>
+            <div class="faq-answer">
+              <p>
+                Yes, you can update some information through your profile
+                section. For major changes (name, address, contact information),
+                please visit the barangay office with supporting documents to
+                ensure accuracy in official records.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-section">
+          <h2 class="faq-section-title">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="30"
+              height="30"
+              fill="#125231"
+              viewBox="0 0 256 256"
+            >
+              <path
+                d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"
+              ></path>
+            </svg>
+            Document Requests
+          </h2>
+
+          <div class="faq-item">
+            <div class="faq-question">What documents can I request online?</div>
+            <div class="faq-answer">
+              <p>
+                You can request various documents including barangay clearance,
+                residency certificate, business permit, cedula, and other common
+                documents. Some specialized documents may still require
+                in-person application.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              How long does document processing take?
+            </div>
+            <div class="faq-answer">
+              <p>
+                Processing times vary by document type. Most documents take 1–3
+                working days.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              How will I know when my document is ready?
+            </div>
+            <div class="faq-answer">
+              <p>
+                You will receive via notification in your DokyuPortal account
+                and/or email once your document is ready for pickup. Please
+                ensure your contact information is up to date to receive timely
+                updates.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Where do I pick up my documents?</div>
+            <div class="faq-answer">
+              <p>
+                Documents are picked up at the barangay office during office
+                hours (Mon-Fri, 8:00 AM - 5:00 PM). Please bring valid
+                identification and your request reference number.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              Can I track my document request status?
+            </div>
+            <div class="faq-answer">
+              <p>
+                Yes, you can track your request status through the "Status &
+                History" section of the portal. This shows the current stage of
+                your application and any required actions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-section">
+          <h2 class="faq-section-title">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="30"
+              height="30"
+              fill="#125231"
+              viewBox="0 0 256 256"
+            >
+              <path
+                d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"
+              ></path>
+            </svg>
+            Technical Support
+          </h2>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              The website is not working properly. What should I do?
+            </div>
+            <div class="faq-answer">
+              <p>
+                First, try refreshing the page or clearing your browser cache.
+                If the problem persists, try accessing from a different browser
+                or device. For persistent issues, contact our technical support
+                team.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">What browsers are supported?</div>
+            <div class="faq-answer">
+              <p>
+                We recommend using the latest versions of Chrome, Firefox,
+                Safari, or Edge. The portal requires JavaScript to be enabled
+                and works best on desktop and tablet devices.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              Can I access DokyuPortal on my mobile phone?
+            </div>
+            <div class="faq-answer">
+              <p>
+                Yes, DokyuPortal is mobile-responsive and works on smartphones
+                and tablets. However, some features may work better on desktop
+                computers for optimal user experience.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-section">
+          <h2 class="faq-section-title">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="30"
+              height="30"
+              fill="#125231"
+              viewBox="0 0 256 256"
+            >
+              <path
+                d="M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"
+              ></path>
+            </svg>
+            Privacy & Security
+          </h2>
+
+          <div class="faq-item">
+            <div class="faq-question">Is my personal information secure?</div>
+            <div class="faq-answer">
+              <p>
+                Yes, we implement industry-standard security measures to protect
+                your personal information. All data is encrypted and stored
+                securely. We never share your information with third parties
+                without your consent.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              How do you use my personal information?
+            </div>
+            <div class="faq-answer">
+              <p>
+                We use your information only to provide barangay services,
+                process document requests, and communicate about your
+                applications. See our Privacy Policy for detailed information
+                about data collection and usage.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <h3>Still Need Help?</h3>
+          <p><strong>Contact us:</strong></p>
+          <p>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="15"
+              fill="#0a0f0f"
+              viewBox="0 0 256 256"
+            >
+              <path
+                d="M184,72a56,56,0,1,0-64,55.42V232a8,8,0,0,0,16,0V127.42A56.09,56.09,0,0,0,184,72Zm-56,40a40,40,0,1,1,40-40A40,40,0,0,1,128,112Z"
+              ></path>
+            </svg>
+            Barangay Malasin, Philippines<br />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="15"
+              fill="#0a0f0f"
+              viewBox="0 0 256 256"
+            >
+              <path
+                d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"
+              ></path>
+            </svg>
+            (02) 8456-7821<br />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="15"
+              fill="#0a0f0f"
+              viewBox="0 0 256 256"
+            >
+              <path
+                d="M228.44,89.34l-96-64a8,8,0,0,0-8.88,0l-96,64A8,8,0,0,0,24,96V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V96A8,8,0,0,0,228.44,89.34ZM128,41.61l81.91,54.61-67,47.78H113.11l-67-47.78ZM40,200V111.53l65.9,47a8,8,0,0,0,4.65,1.49h34.9a8,8,0,0,0,4.65-1.49l65.9-47V200Z"
+              ></path>
+            </svg>
+            <a
+              href="/cdn-cgi/l/email-protection"
+              class="__cf_email__"
+              data-cfemail="4a282b382b242d2b3364272b262b3923240a2d272b232664292527"
+              >barangay.malasin@gmail.com</a
+            ><br />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="15"
+              fill="#0a0f0f"
+              viewBox="0 0 256 256"
+            >
+              <path
+                d="M136,72v43.05l36.42-18.21a8,8,0,0,1,7.16,14.31l-48,24A8,8,0,0,1,120,128V72a8,8,0,0,1,16,0Zm-8,144a88,88,0,1,1,88-88,8,8,0,0,0,16,0A104,104,0,1,0,128,232a8,8,0,0,0,0-16Zm103.73,5.94a8,8,0,1,1-15.46,4.11C213.44,215.42,203.46,208,192,208s-21.44,7.42-24.27,18.05A8,8,0,0,1,160,232a8.15,8.15,0,0,1-2.06-.27,8,8,0,0,1-5.67-9.79,40,40,0,0,1,17.11-23.32,32,32,0,1,1,45.23,0A40,40,0,0,1,231.73,221.94ZM176,176a16,16,0,1,0,16-16A16,16,0,0,0,176,176Z"
+              ></path>
+            </svg>
+            Office Hours: Mon-Fri, 8:00 AM - 5:00 PM
+          </p>
+        </div>
+      </div>
     </div>
-    
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-        // FAQ Toggle Functionality
-        document.querySelectorAll('.faq-question').forEach(question => {
-            question.addEventListener('click', function() {
-                const faqItem = this.parentElement;
-                const isActive = faqItem.classList.contains('active');
-                
-                // Close all FAQ items
-                document.querySelectorAll('.faq-item').forEach(item => {
-                    item.classList.remove('active');
-                });
-                
-                // Open clicked item if it wasn't active
-                if (!isActive) {
-                    faqItem.classList.add('active');
-                }
-            });
+
+    <script
+      data-cfasync="false"
+      src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
+    ></script>
+    <script>
+      // FAQ Toggle Functionality
+      document.querySelectorAll(".faq-question").forEach((question) => {
+        question.addEventListener("click", function () {
+          const faqItem = this.parentElement;
+          const isActive = faqItem.classList.contains("active");
+
+          // Close all FAQ items
+          document.querySelectorAll(".faq-item").forEach((item) => {
+            item.classList.remove("active");
+          });
+
+          // Open clicked item if it wasn't active
+          if (!isActive) {
+            faqItem.classList.add("active");
+          }
         });
+      });
     </script>
-</body>
+  </body>
 </html>

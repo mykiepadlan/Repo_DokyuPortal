@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discussion Forum - DokyuPortal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amethysta&family=Faculty+Glyphic&family=Noto+Sans+JP&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="LandingPg_style.css" />
+    <style>
+      /* Forum-specific styles */
+      .forum-banner {
+        position: relative;
+        height: 400px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 40px;
+      }
+
+      .forum-banner-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .forum-banner-background img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        animation: blurToClear 2s ease-out forwards;
+      }
+
+      @keyframes blurToClear {
+        0% {
+          filter: blur(20px);
+          opacity: 0.5;
+          transform: scale(1.1);
+        }
+        100% {
+          filter: blur(0);
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .forum-banner-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(2, 35, 22, 0.85) 0%,
+          rgba(18, 82, 49, 0.75) 100%
+        );
+        z-index: 2;
+      }
+
+      .forum-banner-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        color: white;
+        padding: 0 30px;
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+
+      .forum-banner-content h1 {
+        font-family: "Amethysta", serif;
+        font-size: 48px;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      .forum-banner-content p {
+        font-size: 18px;
+        opacity: 0.95;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Forum Container */
+      .forum-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 30px 80px;
+      }
+
+      /* New Post Section */
+      .new-post-section {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 2px solid #e9ecef;
+      }
+
+      .new-post-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .post-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .post-input-wrapper {
+        flex: 1;
+      }
+
+      .post-title-input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        transition: border-color 0.3s ease;
+      }
+
+      .post-title-input:focus {
+        outline: none;
+        border-color: #125231;
+      }
+
+      .post-content-input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 14px;
+        min-height: 100px;
+        resize: vertical;
+        font-family: inherit;
+        transition: border-color 0.3s ease;
+      }
+
+      .post-content-input:focus {
+        outline: none;
+        border-color: #125231;
+      }
+
+      .post-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .btn {
+        padding: 10px 25px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #125231 0%, #1a5e3d 100%);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(18, 82, 49, 0.3);
+      }
+
+      .btn-secondary {
+        background: #e9ecef;
+        color: #555;
+      }
+
+      .btn-secondary:hover {
+        background: #dee2e6;
+      }
+
+      /* Forum Posts */
+      .forum-posts {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .forum-post {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+      }
+
+      .forum-post:hover {
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+        border-color: #125231;
+      }
+
+      .post-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .post-author-info {
+        flex: 1;
+      }
+
+      .post-author-name {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 16px;
+        margin-bottom: 2px;
+      }
+
+      .post-date {
+        font-size: 12px;
+        color: #95a5a6;
+      }
+
+      .post-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 12px;
+      }
+
+      .post-content {
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .post-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px solid #e9ecef;
+      }
+
+      .post-reactions {
+        display: flex;
+        gap: 5px;
+      }
+
+      .reaction-btn {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 20px;
+        padding: 6px 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 14px;
+        transition: all 0.2s ease;
+      }
+
+      .reaction-btn:hover {
+        background: #e9ecef;
+        transform: scale(1.05);
+      }
+
+      .reaction-btn.active {
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+        color: white;
+        border-color: #125231;
+      }
+
+      .reaction-count {
+        font-weight: 600;
+        font-size: 12px;
+      }
+
+      .reply-btn {
+        background: none;
+        border: none;
+        color: #125231;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .reply-btn:hover {
+        background: #f8f9fa;
+      }
+
+      /* Replies Section */
+      .replies-section {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e9ecef;
+      }
+
+      .reply {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 15px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+      }
+
+      .reply-avatar {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+
+      .reply-content-wrapper {
+        flex: 1;
+      }
+
+      .reply-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .reply-author {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 14px;
+      }
+
+      .reply-date {
+        font-size: 11px;
+        color: #95a5a6;
+      }
+
+      .reply-text {
+        color: #555;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+
+      .reply-actions {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .reply-action-btn {
+        background: none;
+        border: none;
+        color: #7f8c8d;
+        font-size: 12px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .reply-action-btn:hover {
+        color: #125231;
+      }
+
+      .reply-action-btn.liked {
+        color: #125231;
+        font-weight: 600;
+      }
+
+      .reply-reactions {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+
+      .reply-reaction-btn {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 15px;
+        padding: 4px 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        transition: all 0.2s ease;
+      }
+
+      .reply-reaction-btn:hover {
+        background: #e9ecef;
+        transform: scale(1.05);
+      }
+
+      .reply-reaction-btn.active {
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+        color: white;
+        border-color: #125231;
+      }
+
+      .nested-replies {
+        margin-left: 30px;
+        margin-top: 10px;
+        padding-left: 15px;
+        border-left: 2px solid #e9ecef;
+      }
+
+      .show-reactions-btn {
+        background: none;
+        border: none;
+        color: #7f8c8d;
+        font-size: 12px;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+      }
+
+      .show-reactions-btn:hover {
+        background: #f8f9fa;
+        color: #125231;
+      }
+
+      .view-more-replies {
+        text-align: center;
+        margin-top: 15px;
+      }
+
+      .view-more-btn {
+        background: none;
+        border: 2px solid #e9ecef;
+        color: #125231;
+        padding: 8px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.3s ease;
+      }
+
+      .view-more-btn:hover {
+        background: #f8f9fa;
+        border-color: #125231;
+      }
+
+      /* Reply Input */
+      .reply-input-section {
+        margin-top: 15px;
+        display: none;
+      }
+
+      .reply-input-section.active {
+        display: block;
+      }
+
+      .reply-input-wrapper {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .reply-input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 14px;
+        resize: vertical;
+        min-height: 60px;
+        font-family: inherit;
+      }
+
+      .reply-input:focus {
+        outline: none;
+        border-color: #125231;
+      }
+
+      .reply-submit-btn {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #125231 0%, #1a5e3d 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .reply-submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(18, 82, 49, 0.3);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .forum-banner {
+          height: 300px;
+        }
+
+        .forum-banner-content h1 {
+          font-size: 32px;
+        }
+
+        .forum-container {
+          padding: 0 20px 60px;
+        }
+
+        .post-reactions {
+          flex-wrap: wrap;
+        }
+
+        .post-footer {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="logo-section">
+          <div class="logo">
+            <img
+              src="LandingPg Assets\Barangay Malasin Logo.png"
+              alt="Brgy. Malasin Logo"
+            />
+          </div>
+          <div class="barangay-name">DOKYUPORTAL</div>
+          <div class="barangay-subtitle">
+            Online Community & Document Request System
+          </div>
+        </div>
+        <nav class="nav-menu">
+          <div class="nav-item" onclick="window.location.href='index.html'">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Home</span>
+          </div>
+          <div
+            class="nav-item"
+            onclick="window.location.href='DocRequestPg.html'"
+          >
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34ZM168,216H56V72h76.69L168,107.31v84.53c0,.06,0,.11,0,.16s0,.1,0,.16V216Zm32-32H184V104a8,8,0,0,0-2.34-5.66l-40-40A8,8,0,0,0,136,56H88V40h76.69L200,75.31Zm-56-32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,152Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,184Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Document Request</span>
+          </div>
+          <div
+            class="nav-item"
+            onclick="window.location.href='announcement_page.html'"
+          >
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Announcements</span>
+          </div>
+          <div
+            class="nav-item"
+            onclick="window.location.href='status_tracking_page.html'"
+          >
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M128,24a8,8,0,0,0-8,8V88a8,8,0,0,0,8,8,32,32,0,1,1-27.72,16,8,8,0,0,0-2.93-10.93l-48.5-28A8,8,0,0,0,37.92,76,104,104,0,1,0,128,24ZM48.09,91.1,83,111.26A48.09,48.09,0,0,0,80,128c0,1.53.08,3,.22,4.52L41.28,143A88.16,88.16,0,0,1,48.09,91.1Zm-2.67,67.31,39-10.44A48.1,48.1,0,0,0,120,175.32v40.31A88.2,88.2,0,0,1,45.42,158.41ZM136,215.63V175.32a48,48,0,0,0,0-94.65V40.36a88,88,0,0,1,0,175.27Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Status & History Tracking</span>
+          </div>
+          <div
+            class="nav-item"
+            onclick="window.location.href='forum_page.html'"
+          >
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M88,104a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,104Zm8,40h64a8,8,0,0,0,0-16H96a8,8,0,0,0,0,16ZM232,56V184a16,16,0,0,1-16,16H155.57l-13.68,23.94a16,16,0,0,1-27.78,0L100.43,200H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V184h65.07a8,8,0,0,1,7,4l16,28,16-28a8,8,0,0,1,7-4H216Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Discussion Forum</span>
+          </div>
+          <div
+            class="nav-item"
+            onclick="window.location.href='profile_page.html'"
+          >
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Profile</span>
+          </div>
+          <div class="nav-item" onclick="logout()">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Logout</span>
+          </div>
+        </nav>
+
+        <!-- Sidebar Toggle Button -->
+        <div class="sidebar-toggle-container">
+          <button class="sidebar-toggle" onclick="toggleSidebar()">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"
+                ></path>
+              </svg>
+            </span>
+            <span class="toggle-text">Collapse Sidebar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+          <h1>DOKYUPORTAL</h1>
+          <div class="user-controls">
+            <div class="notification-bell" onclick="toggleNotifications()">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="29"
+                height="24"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"
+                ></path>
+              </svg>
+              <span class="notification-badge" id="notification-badge">3</span>
+            </div>
+
+            <div class="user-profile" onclick="showPage('settings')">
+              <div class="user-avatar">JD</div>
+              <div class="user-details">
+                <div style="font-weight: 600; color: #2c3e50">
+                  Juan Dela Cruz
+                </div>
+                <div style="font-size: 12px; color: #7f8c8d">Resident</div>
+              </div>
+            </div>
+
+            <div class="notification-dropdown" id="notification-dropdown">
+              <div class="notification-header">
+                <h4>Latest Updates</h4>
+                <span class="mark-all-read" onclick="markAllRead()"
+                  >Mark all as read</span
+                >
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Document Ready</strong>
+                  <p>Your Barangay Clearance is ready for pickup</p>
+                  <small>2 minutes ago</small>
+                </div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Community Meeting</strong>
+                  <p>Barangay assembly scheduled for tomorrow</p>
+                  <small>1 hour ago</small>
+                </div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Health Program</strong>
+                  <p>Free medical checkup available this week</p>
+                  <small>3 hours ago</small>
+                </div>
+              </div>
+              <div class="notification-footer">
+                <a href="#" onclick="showPage('announcements')"
+                  >View all notifications</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forum Banner -->
+        <div class="forum-banner">
+          <div class="forum-banner-background">
+            <img
+              src="LandingPg Assets\LandingPg Banner.jpg"
+              alt="Forum Banner"
+            />
+          </div>
+          <div class="forum-banner-overlay"></div>
+          <div class="forum-banner-content">
+            <h1>Discussion Forum</h1>
+            <p>
+              Connect with your community, share ideas, and engage in meaningful
+              conversations
+            </p>
+          </div>
+        </div>
+
+        <!-- Forum Content -->
+        <div class="forum-container">
+          <!-- New Post Section -->
+          <div class="new-post-section">
+            <div class="new-post-header">
+              <div class="post-avatar">JD</div>
+              <div class="post-input-wrapper">
+                <input
+                  type="text"
+                  class="post-title-input"
+                  id="newPostTitle"
+                  placeholder="What's on your mind?"
+                />
+              </div>
+            </div>
+            <textarea
+              class="post-content-input"
+              id="newPostContent"
+              placeholder="Share your thoughts with the community..."
+            ></textarea>
+            <div class="post-actions">
+              <button class="btn btn-secondary" onclick="clearNewPost()">
+                Cancel
+              </button>
+              <button class="btn btn-primary" onclick="submitNewPost()">
+                Post
+              </button>
+            </div>
+          </div>
+
+          <!-- Forum Posts -->
+          <div class="forum-posts" id="forumPosts">
+            <!-- Posts will be dynamically inserted here -->
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <div class="footer-content">
+            <!-- Logo and Website Name -->
+            <div class="footer-section footer-logo-section">
+              <div class="footer-logo">
+                <img
+                  src="LandingPg Assets\Barangay Malasin Logo.png"
+                  alt="Brgy. Malasin Logo"
+                />
+                <span class="footer-brand-name">DokyuPortal</span>
+              </div>
+              <p class="footer-description">
+                Empowering our community through transparent governance and
+                efficient service delivery.
+              </p>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="footer-section">
+              <h4 class="footer-title">
+                <!-- Contact Us Title -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="#f4f5f5"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M214.36,166.46l-47.1-21.11-.12-.06a16,16,0,0,0-15.18,1.4,8.12,8.12,0,0,0-.75.56L126.87,168c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06.61.61,0,0,1,0-.12L89.54,41.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,24,88c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,214.36,166.46ZM168,216A128.14,128.14,0,0,1,40,88,40.2,40.2,0,0,1,74.87,48a.61.61,0,0,0,0,.12l21,47L75.2,119.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,6.92,6.92,0,0,0,.74-.57L160.89,160l47,21.06h0s.08,0,.11,0A40.21,40.21,0,0,1,168,216ZM136,64a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H144A8,8,0,0,1,136,64Zm0,40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H144A8,8,0,0,1,136,104Z"
+                  ></path>
+                </svg>
+                Contact Us
+              </h4>
+              <div class="contact-list">
+                <div class="contact-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="#f4f5f5"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M240,208h-8V72a8,8,0,0,0-8-8H184V40a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8V96H32a8,8,0,0,0-8,8V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,112H80a8,8,0,0,0,8-8V48h80V72a8,8,0,0,0,8,8h40V208H152V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40H40Zm96,96H120V176h16ZM112,72a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H120A8,8,0,0,1,112,72Zm0,32a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H120A8,8,0,0,1,112,104Zm56,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,104ZM88,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H80A8,8,0,0,1,88,136Zm0,32a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H80A8,8,0,0,1,88,168Zm24-32a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H120A8,8,0,0,1,112,136Zm56,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,168Z"
+                    ></path>
+                  </svg>
+                  <span>Barangay Malasin, Philippines</span>
+                </div>
+                <div class="contact-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="#f4f5f5"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M144.27,45.93a8,8,0,0,1,9.8-5.66,86.22,86.22,0,0,1,61.66,61.66,8,8,0,0,1-5.66,9.8A8.23,8.23,0,0,1,208,112a8,8,0,0,1-7.73-5.94,70.35,70.35,0,0,0-50.33-50.33A8,8,0,0,1,144.27,45.93Zm-2.33,41.8c13.79,3.68,22.65,12.54,26.33,26.33A8,8,0,0,0,176,120a8.23,8.23,0,0,0,2.07-.27,8,8,0,0,0,5.66-9.8c-5.12-19.16-18.5-32.54-37.66-37.66a8,8,0,1,0-4.13,15.46Zm81.94,95.35A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.05-24.35,20.71a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z"
+                    ></path>
+                  </svg>
+                  <span>(02) 8456-7821</span>
+                </div>
+                <div class="contact-item">
+                  <svg
+                    class="contact-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M224,56V168a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0H48l80,56Z"
+                    ></path>
+                  </svg>
+                  <span>
+                    <a
+                      hrf="/cdn-cgi/l/email-protection"
+                      class="__cf_email__"
+                      data-cefemail="cfadaebdaea1a8aeb6e1a2aea3aebca6a18fa8a2aea6a3e1aca0a2"
+                      style="color: rgb(243, 239, 239); text-decoration: none"
+                    >
+                      barangay.malasin@gmail.com
+                    </a></span
+                  >
+                </div>
+                <div class="contact-item">
+                  <svg
+                    class="contact-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192A88,88,0,1,1,216,128,88.1,88.1,0,0,1,128,216Z"
+                    ></path>
+                    <path
+                      d="M128,72a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V80A8,8,0,0,1,128,72Z"
+                    ></path>
+                    <path
+                      d="M96,128a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,128Z"
+                    ></path>
+                  </svg>
+                  <span>Mon-Fri: 8:00 AM - 5:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pages -->
+            <div class="footer-section">
+              <h4 class="footer-title">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="#f4f5f5"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,88v16H40V88Zm0,112H40V120H184v80Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"
+                  ></path>
+                </svg>
+                Pages
+              </h4>
+              <ul class="footer-links">
+                <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li>
+                  <a href="#" onclick="showPage('document-request')"
+                    >Document Request</a
+                  >
+                </li>
+                <li>
+                  <a href="#" onclick="showPage('announcements')"
+                    >Announcements</a
+                  >
+                </li>
+                <li>
+                  <a href="#" onclick="showPage('status-tracking')"
+                    >Status & History</a
+                  >
+                </li>
+                <li>
+                  <a href="#" onclick="showPage('forum')">Discussion Room</a>
+                </li>
+                <li><a href="#" onclick="showPage('settings')">Profile</a></li>
+              </ul>
+            </div>
+
+            <!-- Legal -->
+            <div class="footer-section">
+              <h4 class="footer-title">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="#f4f5f5"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM48,128H208v16H48Zm0,32H208v16H48ZM96,56a32,32,0,0,1,64,0V80H96ZM208,96v16H48V96Zm0,112H48V192H208v16Z"
+                  ></path>
+                </svg>
+                Legal
+              </h4>
+              <ul class="footer-links">
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                <li><a href="disclaimer.html">Disclaimer</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p>© 2025 | COPYRIGHT: BARANGAY MALASIN | DOKYUPORTAL</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="LandingPg_script.js"></script>
+    <script>
+      // Forum-specific JavaScript
+      let posts = [
+        {
+          id: 1,
+          title: "Community Garden Project Update",
+          content:
+            "I'm happy to announce that our community garden project is making great progress! We've already planted vegetables and herbs. Anyone interested in helping out this weekend?",
+          author: "Maria Santos",
+          authorInitials: "MS",
+          date: "2 hours ago",
+          reactions: {
+            like: 15,
+            heart: 8,
+            haha: 2,
+            sad: 0,
+            angry: 0,
+          },
+          replies: [
+            {
+              id: 1,
+              author: "Pedro Reyes",
+              authorInitials: "PR",
+              content:
+                "This is amazing! I'd love to volunteer this weekend. What time should we arrive?",
+              date: "1 hour ago",
+              reactions: {
+                like: 5,
+                heart: 2,
+                haha: 0,
+                sad: 0,
+                angry: 0,
+              },
+              showReactions: false,
+              replies: [],
+            },
+            {
+              id: 2,
+              author: "Ana Cruz",
+              authorInitials: "AC",
+              content: "Count me in! I can bring some gardening tools.",
+              date: "45 minutes ago",
+              reactions: {
+                like: 3,
+                heart: 1,
+                haha: 0,
+                sad: 0,
+                angry: 0,
+              },
+              showReactions: false,
+              replies: [],
+            },
+          ],
+        },
+        {
+          id: 2,
+          title: "Basketball Court Lights Still Not Working",
+          content:
+            "The basketball court lights have been out for two weeks now. Kids can't play in the evening anymore. Has anyone reported this to the barangay office?",
+          author: "Roberto Gonzales",
+          authorInitials: "RG",
+          date: "5 hours ago",
+          reactions: {
+            like: 23,
+            heart: 3,
+            haha: 0,
+            sad: 12,
+            angry: 5,
+          },
+          replies: [
+            {
+              id: 3,
+              author: "Juan Dela Cruz",
+              authorInitials: "JD",
+              content:
+                "I reported this last week. They said they're waiting for the replacement parts.",
+              date: "4 hours ago",
+              reactions: {
+                like: 8,
+                heart: 0,
+                haha: 0,
+                sad: 2,
+                angry: 0,
+              },
+              showReactions: false,
+              replies: [],
+            },
+          ],
+        },
+        {
+          id: 3,
+          title: "Thank You to Our Street Cleaners!",
+          content:
+            "I just want to give a shout out to our hardworking street cleaners. Our streets have never looked better! Keep up the amazing work!",
+          author: "Lisa Fernandez",
+          authorInitials: "LF",
+          date: "1 day ago",
+          reactions: {
+            like: 45,
+            heart: 32,
+            haha: 3,
+            sad: 0,
+            angry: 0,
+          },
+          replies: [],
+        },
+      ];
+
+      let replyIdCounter = 4;
+
+      function renderReplies(replies, postId, parentPath = "") {
+        if (!replies || replies.length === 0) return "";
+
+        return replies
+          .map((reply) => {
+            const replyPath = parentPath
+              ? `${parentPath}-${reply.id}`
+              : `${reply.id}`;
+            const hasReactions = Object.values(reply.reactions).some(
+              (count) => count > 0
+            );
+
+            return `
+                    <div class="reply">
+                        <div class="reply-avatar">${reply.authorInitials}</div>
+                        <div class="reply-content-wrapper">
+                            <div class="reply-header">
+                                <span class="reply-author">${
+                                  reply.author
+                                }</span>
+                                <span class="reply-date">${reply.date}</span>
+                            </div>
+                            <div class="reply-text">${reply.content}</div>
+                            
+                            ${
+                              reply.showReactions
+                                ? `
+                                <div class="reply-reactions">
+                                    <button class="reply-reaction-btn" onclick="toggleReplyReaction(${postId}, '${replyPath}', 'like')">
+                                        👍 <span class="reaction-count">${reply.reactions.like}</span>
+                                    </button>
+                                    <button class="reply-reaction-btn" onclick="toggleReplyReaction(${postId}, '${replyPath}', 'heart')">
+                                        ❤️ <span class="reaction-count">${reply.reactions.heart}</span>
+                                    </button>
+                                    <button class="reply-reaction-btn" onclick="toggleReplyReaction(${postId}, '${replyPath}', 'haha')">
+                                        😂 <span class="reaction-count">${reply.reactions.haha}</span>
+                                    </button>
+                                    <button class="reply-reaction-btn" onclick="toggleReplyReaction(${postId}, '${replyPath}', 'sad')">
+                                        😢 <span class="reaction-count">${reply.reactions.sad}</span>
+                                    </button>
+                                    <button class="reply-reaction-btn" onclick="toggleReplyReaction(${postId}, '${replyPath}', 'angry')">
+                                        😠 <span class="reaction-count">${reply.reactions.angry}</span>
+                                    </button>
+                                </div>
+                            `
+                                : ""
+                            }
+                            
+                            <div class="reply-actions">
+                                <button class="show-reactions-btn" onclick="toggleReplyReactions(${postId}, '${replyPath}')">
+                                    ${
+                                      hasReactions
+                                        ? `${Object.values(
+                                            reply.reactions
+                                          ).reduce(
+                                            (a, b) => a + b,
+                                            0
+                                          )} reactions`
+                                        : "React"
+                                    }
+                                </button>
+                                <button class="reply-action-btn" onclick="toggleNestedReplyInput(${postId}, '${replyPath}')">Reply</button>
+                            </div>
+                            
+                            <div class="reply-input-section" id="nested-reply-input-${postId}-${replyPath}">
+                                <div class="reply-input-wrapper">
+                                    <textarea class="reply-input" placeholder="Write a reply..." id="nested-reply-text-${postId}-${replyPath}"></textarea>
+                                    <button class="reply-submit-btn" onclick="submitNestedReply(${postId}, '${replyPath}')">Post</button>
+                                </div>
+                            </div>
+                            
+                            ${
+                              reply.replies && reply.replies.length > 0
+                                ? `
+                                <div class="nested-replies">
+                                    ${renderReplies(
+                                      reply.replies,
+                                      postId,
+                                      replyPath
+                                    )}
+                                </div>
+                            `
+                                : ""
+                            }
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      function renderPosts() {
+        const postsContainer = document.getElementById("forumPosts");
+        postsContainer.innerHTML = posts
+          .map(
+            (post) => `
+                <div class="forum-post" data-post-id="${post.id}">
+                    <div class="post-header">
+                        <div class="post-avatar">${post.authorInitials}</div>
+                        <div class="post-author-info">
+                            <div class="post-author-name">${post.author}</div>
+                            <div class="post-date">${post.date}</div>
+                        </div>
+                    </div>
+                    <div class="post-title">${post.title}</div>
+                    <div class="post-content">${post.content}</div>
+                    <div class="post-footer">
+                        <div class="post-reactions">
+                            <button class="reaction-btn" onclick="toggleReaction(${
+                              post.id
+                            }, 'like')">
+                                👍 <span class="reaction-count">${
+                                  post.reactions.like
+                                }</span>
+                            </button>
+                            <button class="reaction-btn" onclick="toggleReaction(${
+                              post.id
+                            }, 'heart')">
+                                ❤️ <span class="reaction-count">${
+                                  post.reactions.heart
+                                }</span>
+                            </button>
+                            <button class="reaction-btn" onclick="toggleReaction(${
+                              post.id
+                            }, 'haha')">
+                                😂 <span class="reaction-count">${
+                                  post.reactions.haha
+                                }</span>
+                            </button>
+                            <button class="reaction-btn" onclick="toggleReaction(${
+                              post.id
+                            }, 'sad')">
+                                😢 <span class="reaction-count">${
+                                  post.reactions.sad
+                                }</span>
+                            </button>
+                            <button class="reaction-btn" onclick="toggleReaction(${
+                              post.id
+                            }, 'angry')">
+                                😠 <span class="reaction-count">${
+                                  post.reactions.angry
+                                }</span>
+                            </button>
+                        </div>
+                        <button class="reply-btn" onclick="toggleReplyInput(${
+                          post.id
+                        })">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M232,56V184a16,16,0,0,1-16,16H155.57l-13.68,23.94a16,16,0,0,1-27.78,0L100.43,200H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Z"></path>
+                            </svg>
+                            Reply
+                        </button>
+                    </div>
+                    ${
+                      post.replies.length > 0
+                        ? `
+                        <div class="replies-section">
+                            ${renderReplies(post.replies, post.id)}
+                        </div>
+                    `
+                        : ""
+                    }
+                    <div class="reply-input-section" id="reply-input-${
+                      post.id
+                    }">
+                        <div class="reply-input-wrapper">
+                            <textarea class="reply-input" placeholder="Write a reply..." id="reply-text-${
+                              post.id
+                            }"></textarea>
+                            <button class="reply-submit-btn" onclick="submitReply(${
+                              post.id
+                            })">Post</button>
+                        </div>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function findReplyByPath(replies, path) {
+        const ids = path.split("-").map(Number);
+        let current = replies;
+        let reply = null;
+
+        for (let id of ids) {
+          reply = current.find((r) => r.id === id);
+          if (!reply) return null;
+          current = reply.replies || [];
+        }
+
+        return reply;
+      }
+
+      function toggleReaction(postId, reactionType) {
+        const post = posts.find((p) => p.id === postId);
+        if (post) {
+          post.reactions[reactionType]++;
+          renderPosts();
+        }
+      }
+
+      function toggleReplyReaction(postId, replyPath, reactionType) {
+        const post = posts.find((p) => p.id === postId);
+        if (post) {
+          const reply = findReplyByPath(post.replies, replyPath);
+          if (reply) {
+            reply.reactions[reactionType]++;
+            renderPosts();
+          }
+        }
+      }
+
+      function toggleReplyReactions(postId, replyPath) {
+        const post = posts.find((p) => p.id === postId);
+        if (post) {
+          const reply = findReplyByPath(post.replies, replyPath);
+          if (reply) {
+            reply.showReactions = !reply.showReactions;
+            renderPosts();
+          }
+        }
+      }
+
+      function toggleReplyInput(postId) {
+        const replySection = document.getElementById(`reply-input-${postId}`);
+        replySection.classList.toggle("active");
+
+        if (replySection.classList.contains("active")) {
+          document.getElementById(`reply-text-${postId}`).focus();
+        }
+      }
+
+      function toggleNestedReplyInput(postId, replyPath) {
+        const replySection = document.getElementById(
+          `nested-reply-input-${postId}-${replyPath}`
+        );
+        replySection.classList.toggle("active");
+
+        if (replySection.classList.contains("active")) {
+          document
+            .getElementById(`nested-reply-text-${postId}-${replyPath}`)
+            .focus();
+        }
+      }
+
+      function submitReply(postId) {
+        const replyText = document
+          .getElementById(`reply-text-${postId}`)
+          .value.trim();
+
+        if (!replyText) {
+          alert("Please write a reply before posting.");
+          return;
+        }
+
+        const post = posts.find((p) => p.id === postId);
+        if (post) {
+          post.replies.push({
+            id: replyIdCounter++,
+            author: "Juan Dela Cruz",
+            authorInitials: "JD",
+            content: replyText,
+            date: "Just now",
+            reactions: {
+              like: 0,
+              heart: 0,
+              haha: 0,
+              sad: 0,
+              angry: 0,
+            },
+            showReactions: false,
+            replies: [],
+          });
+
+          document.getElementById(`reply-text-${postId}`).value = "";
+          document
+            .getElementById(`reply-input-${postId}`)
+            .classList.remove("active");
+          renderPosts();
+        }
+      }
+
+      function submitNestedReply(postId, replyPath) {
+        const replyText = document
+          .getElementById(`nested-reply-text-${postId}-${replyPath}`)
+          .value.trim();
+
+        if (!replyText) {
+          alert("Please write a reply before posting.");
+          return;
+        }
+
+        const post = posts.find((p) => p.id === postId);
+        if (post) {
+          const parentReply = findReplyByPath(post.replies, replyPath);
+          if (parentReply) {
+            if (!parentReply.replies) {
+              parentReply.replies = [];
+            }
+
+            parentReply.replies.push({
+              id: replyIdCounter++,
+              author: "Juan Dela Cruz",
+              authorInitials: "JD",
+              content: replyText,
+              date: "Just now",
+              reactions: {
+                like: 0,
+                heart: 0,
+                haha: 0,
+                sad: 0,
+                angry: 0,
+              },
+              showReactions: false,
+              replies: [],
+            });
+
+            document.getElementById(
+              `nested-reply-text-${postId}-${replyPath}`
+            ).value = "";
+            document
+              .getElementById(`nested-reply-input-${postId}-${replyPath}`)
+              .classList.remove("active");
+            renderPosts();
+          }
+        }
+      }
+
+      function submitNewPost() {
+        const title = document.getElementById("newPostTitle").value.trim();
+        const content = document.getElementById("newPostContent").value.trim();
+
+        if (!title || !content) {
+          alert("Please fill in both title and content before posting.");
+          return;
+        }
+
+        // Create new post
+        const newPost = {
+          id: posts.length + 1,
+          title: title,
+          content: content,
+          author: "Juan Dela Cruz", // From user profile
+          authorInitials: "JD",
+          date: "Just now",
+          reactions: {
+            like: 0,
+            heart: 0,
+            haha: 0,
+            sad: 0,
+            angry: 0,
+          },
+          replies: [],
+        };
+
+        // Add to beginning of posts array
+        posts.unshift(newPost);
+
+        // Clear inputs
+        clearNewPost();
+
+        // Re-render posts
+        renderPosts();
+      }
+
+      function clearNewPost() {
+        document.getElementById("newPostTitle").value = "";
+        document.getElementById("newPostContent").value = "";
+      }
+
+      // Initialize forum on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        renderPosts();
+      });
+    </script>
+  </body>
+</html>

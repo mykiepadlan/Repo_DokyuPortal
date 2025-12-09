@@ -111,12 +111,20 @@ body {
   align-items: center;
   gap: 10px;
   color: #125231;
-  font-size: 24px;
-  font-weight: bold;
+  font-family: "Faculty Glyphic", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 25px;
 }
 
 .logo i {
   font-size: 28px;
+}
+
+.logo-img {
+  width: 50px;
+  height: auto;
+  object-fit: contain;
 }
 
 .form-content {
@@ -457,4 +465,8 @@ body {
   .form-content h2 {
     font-size: 24px;
   }
+}
+
+p {
+  text-align: justify;
 }

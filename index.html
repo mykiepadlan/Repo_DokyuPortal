@@ -3,18 +3,22 @@
   <head>
     <link rel="stylesheet" href="LandingPg_style.css" />
     <script src="LandingPg_script.js"></script>
-    <!-- Assets-->
     <link
       href="https://fonts.googleapis.com/css2?family=Amethysta&family=Faculty+Glyphic&family=Noto+Sans+JP&display=swap"
       rel="stylesheet"
     />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Barangay Malasin - DokyuPortal</title>
+    <title>DokyuPortal</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="LandingPg Assets\Barangay Malasin Logo.png"
+    />
   </head>
   <body>
     <div class="container">
-      <!-- Sidebar -->
       <div class="sidebar">
         <div class="logo-section">
           <div class="logo">
@@ -29,7 +33,7 @@
           </div>
         </div>
         <nav class="nav-menu">
-          <div class="nav-item active" onclick="showPage('home')">
+          <div class="nav-item" onclick="window.location.href='index.html'">
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -45,7 +49,10 @@
             </span>
             <span>Home</span>
           </div>
-          <div class="nav-item" onclick="showPage('document-request')">
+          <div
+            class="nav-item"
+            onclick="window.location.href='DocRequestPg.html'"
+          >
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -61,7 +68,10 @@
             </span>
             <span>Document Request</span>
           </div>
-          <div class="nav-item" onclick="showPage('announcements')">
+          <div
+            class="nav-item"
+            onclick="window.location.href='announcement_page.html'"
+          >
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -77,7 +87,10 @@
             </span>
             <span>Announcements</span>
           </div>
-          <div class="nav-item" onclick="showPage('status-tracking')">
+          <div
+            class="nav-item"
+            onclick="window.location.href='status_tracking_page.html'"
+          >
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -93,7 +106,10 @@
             </span>
             <span>Status & History Tracking</span>
           </div>
-          <div class="nav-item" onclick="showPage('forum')">
+          <div
+            class="nav-item"
+            onclick="window.location.href='forum_page.html'"
+          >
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -109,7 +125,10 @@
             </span>
             <span>Discussion Forum</span>
           </div>
-          <div class="nav-item" onclick="showPage('settings')">
+          <div
+            class="nav-item"
+            onclick="window.location.href='profile_page.html'"
+          >
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -143,7 +162,6 @@
           </div>
         </nav>
 
-        <!-- Sidebar Toggle Button -->
         <div class="sidebar-toggle-container">
           <button class="sidebar-toggle" onclick="toggleSidebar()">
             <span class="icon">
@@ -164,13 +182,10 @@
         </div>
       </div>
 
-      <!-- Main Content -->
       <div class="main-content">
-        <!-- Header with Profile and Notifications -->
         <div class="header">
           <h1>DOKYUPORTAL</h1>
           <div class="user-controls">
-            <!-- Notification Bell -->
             <div class="notification-bell" onclick="toggleNotifications()">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -186,8 +201,10 @@
               <span class="notification-badge" id="notification-badge">3</span>
             </div>
 
-            <!-- User Profile -->
-            <div class="user-profile" onclick="showPage('settings')">
+            <div
+              class="user-profile"
+              onclick="window.location.href='profile_page.html'"
+            >
               <div class="user-avatar">JD</div>
               <div class="user-details">
                 <div style="font-weight: 600; color: #2c3e50">
@@ -197,7 +214,6 @@
               </div>
             </div>
 
-            <!-- Notification Dropdown -->
             <div class="notification-dropdown" id="notification-dropdown">
               <div class="notification-header">
                 <h4>Latest Updates</h4>
@@ -227,7 +243,9 @@
                 </div>
               </div>
               <div class="notification-footer">
-                <a href="#" onclick="showPage('announcements')"
+                <a
+                  href="announcement_page.html"
+                  onclick="showPage('announcements')"
                   >View all notifications</a
                 >
               </div>
@@ -235,7 +253,6 @@
           </div>
         </div>
 
-        <!-- Welcome Banner -->
         <div class="welcome-banner">
           <div class="banner-background">
             <img
@@ -259,7 +276,6 @@
           </div>
         </div>
 
-        <!-- About Section -->
         <div class="about-section" id="about-section">
           <div class="about-container">
             <div class="about-image">
@@ -293,7 +309,6 @@
           </div>
         </div>
 
-        <!-- Events & Announcements -->
         <div class="events-section">
           <div class="section-header">
             <h2>Events & Announcement</h2>
@@ -346,14 +361,15 @@
               </div>
             </div>
             <div class="view-all-announcements">
-              <a href="#" onclick="showPage('announcements')"
+              <a
+                href="announcement_page.html"
+                onclick="showPage('announcements')"
                 >View All Announcements →</a
               >
             </div>
           </div>
         </div>
 
-        <!-- Emergency Hotlines -->
         <div class="emergency-section">
           <div class="section-header">
             <h2>Emergency Hotline</h2>
@@ -367,18 +383,18 @@
               <div class="service-icon">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  fill="currentColor"
+                  width="40"
+                  height="80"
+                  fill="#f4f5f5"
                   viewBox="0 0 256 256"
                 >
                   <path
-                    d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"
+                    d="M248,208H232V96a8,8,0,0,0,0-16H184V48a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16V208H24a8,8,0,0,0,0,16H248a8,8,0,0,0,0-16ZM216,96V208H184V96ZM56,48H168V208H144V160a8,8,0,0,0-8-8H88a8,8,0,0,0-8,8v48H56Zm72,160H96V168h32ZM72,80a8,8,0,0,1,8-8H96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,80Zm48,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H128A8,8,0,0,1,120,80ZM72,120a8,8,0,0,1,8-8H96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,120Zm48,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H128A8,8,0,0,1,120,120Z"
                   ></path>
                 </svg>
               </div>
               <h3>Barangay Office</h3>
-              <p>Local government services</p>
+              <p>Barangay Malasin services</p>
             </div>
             <div
               class="emergency-service"
@@ -387,18 +403,18 @@
               <div class="service-icon">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  fill="currentColor"
+                  width="50"
+                  height="80"
+                  fill="#f4f5f5"
                   viewBox="0 0 256 256"
                 >
                   <path
-                    d="M240,120a16,16,0,0,1-16,16H200v24a16,16,0,0,1-16,16H136a16,16,0,0,1-16-16V136H72a16,16,0,0,1-16-16V104a16,16,0,0,1,16-16h32V64a16,16,0,0,1,16-16h48a16,16,0,0,1,16,16v24h32a16,16,0,0,1,16,16Z"
+                    d="M237.66,66.34l-48-48a8,8,0,0,0-11.32,11.32L196.69,48,168,76.69,133.66,42.34a8,8,0,0,0-11.32,11.32L128.69,60l-84,84A15.86,15.86,0,0,0,40,155.31v49.38L18.34,226.34a8,8,0,0,0,11.32,11.32L51.31,216h49.38A15.86,15.86,0,0,0,112,211.31l84-84,6.34,6.35a8,8,0,0,0,11.32-11.32L179.31,88,208,59.31l18.34,18.35a8,8,0,0,0,11.32-11.32ZM100.69,200H56V155.31l18-18,20.34,20.35a8,8,0,0,0,11.32-11.32L85.31,126,98,113.31l20.34,20.35a8,8,0,0,0,11.32-11.32L109.31,102,140,71.31,184.69,116Z"
                   ></path>
                 </svg>
               </div>
               <h3>Health Services</h3>
-              <p>Medical and health support</p>
+              <p>Barangay Medical & health support</p>
             </div>
             <div
               class="emergency-service"
@@ -407,13 +423,13 @@
               <div class="service-icon">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  fill="currentColor"
+                  width="50"
+                  height="80"
+                  fill="#f4f5f5"
                   viewBox="0 0 256 256"
                 >
                   <path
-                    d="M152,16a8,8,0,0,0-8,8V56H96a8,8,0,0,0-5.66,13.66L120,99.31,90.34,129A8,8,0,0,0,96,144h48v40a8,8,0,0,0,13.66,5.66L188,160l29.66-29.66A8,8,0,0,0,216,112H168V24A8,8,0,0,0,152,16Z"
+                    d="M255.43,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-16,0V164.31A32.11,32.11,0,0,0,161,184H111a32,32,0,0,0-62,0H32V136a8,8,0,0,0-16,0v48a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.92,7.92,0,0,0,255.43,117ZM226.58,88l9.6,24H192V88ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm112,0a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm31-24a32.06,32.06,0,0,0-31-24V128h48v56ZM24,96a8,8,0,0,0,0,16H152a8,8,0,0,0,0-16H136V72h16a8,8,0,0,0,0-16H24a8,8,0,0,0,0,16H40V96Zm96,0H96V72h24ZM56,72H80V96H56Z"
                   ></path>
                 </svg>
               </div>
@@ -427,13 +443,13 @@
               <div class="service-icon">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  fill="currentColor"
+                  width="50"
+                  height="80"
+                  fill="#f4f5f5"
                   viewBox="0 0 256 256"
                 >
                   <path
-                    d="M216,48H40A16,16,0,0,0,24,64V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM56,80h72l-8,32H64Zm0,48h72l-8,32H64Zm0,48h72l-8,32H64Z"
+                    d="M42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,16.4,8.11,34.06,16.85,53,16.85,13.93,0,28.54-4.75,43.82-18a8,8,0,0,0,2.76-6V56A8,8,0,0,0,218.76,50c-28,24.23-51.72,12.49-79.21-1.12C111.07,34.76,78.78,18.79,42.76,50ZM216,172.25c-26.79,21.16-49.87,9.74-76.45-3.41-25-12.35-52.81-26.13-83.55-8.4V59.79c26.79-21.16,49.87-9.75,76.45,3.4,25,12.35,52.82,26.13,83.55,8.4Z"
                   ></path>
                 </svg>
               </div>
@@ -443,10 +459,8 @@
           </div>
         </div>
 
-        <!-- Footer -->
         <footer class="footer">
           <div class="footer-content">
-            <!-- Logo and Website Name -->
             <div class="footer-section footer-logo-section">
               <div class="footer-logo">
                 <img
@@ -461,22 +475,17 @@
               </p>
             </div>
 
-            <!-- Contact Us -->
             <div class="footer-section">
               <h4 class="footer-title">
                 <svg
-                  class="footer-icon"
                   xmlns="http://www.w3.org/2000/svg"
                   width="20"
                   height="20"
-                  fill="currentColor"
+                  fill="#f4f5f5"
                   viewBox="0 0 256 256"
                 >
                   <path
-                    d="M240,112a16,16,0,0,0-16-16H32A16,16,0,0,0,16,112a16,16,0,0,0,16,16H224A16,16,0,0,0,240,112Z"
-                  ></path>
-                  <path
-                    d="M223.69,123.31A16,16,0,0,0,208,108H48a16,16,0,0,0-15.69,12.5,208.37,208.37,0,0,0,6.88,33.15,16,16,0,0,0,15.5,11.35H213.23a16,16,0,0,0,15.5-11.35A208.37,208.37,0,0,0,223.69,123.31Z"
+                    d="M214.36,166.46l-47.1-21.11-.12-.06a16,16,0,0,0-15.18,1.4,8.12,8.12,0,0,0-.75.56L126.87,168c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06.61.61,0,0,1,0-.12L89.54,41.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,24,88c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,214.36,166.46ZM168,216A128.14,128.14,0,0,1,40,88,40.2,40.2,0,0,1,74.87,48a.61.61,0,0,0,0,.12l21,47L75.2,119.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,6.92,6.92,0,0,0,.74-.57L160.89,160l47,21.06h0s.08,0,.11,0A40.21,40.21,0,0,1,168,216ZM136,64a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H144A8,8,0,0,1,136,64Zm0,40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H144A8,8,0,0,1,136,104Z"
                   ></path>
                 </svg>
                 Contact Us
@@ -484,30 +493,28 @@
               <div class="contact-list">
                 <div class="contact-item">
                   <svg
-                    class="contact-icon"
                     xmlns="http://www.w3.org/2000/svg"
                     width="16"
                     height="16"
-                    fill="currentColor"
+                    fill="#f4f5f5"
                     viewBox="0 0 256 256"
                   >
                     <path
-                      d="M128,16a80,80,0,1,0,56.57,136A80,80,0,0,0,128,16Zm0,136a56,56,0,1,1,56-56A56,56,0,0,1,128,152Zm0-80a24,24,0,1,0-24-24A24,24,0,0,0,128,72Z"
+                      d="M240,208h-8V72a8,8,0,0,0-8-8H184V40a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8V96H32a8,8,0,0,0-8,8V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,112H80a8,8,0,0,0,8-8V48h80V72a8,8,0,0,0,8,8h40V208H152V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40H40Zm96,96H120V176h16ZM112,72a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H120A8,8,0,0,1,112,72Zm0,32a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H120A8,8,0,0,1,112,104Zm56,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,104ZM88,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H80A8,8,0,0,1,88,136Zm0,32a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H80A8,8,0,0,1,88,168Zm24-32a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H120A8,8,0,0,1,112,136Zm56,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,168Z"
                     ></path>
                   </svg>
                   <span>Barangay Malasin, Philippines</span>
                 </div>
                 <div class="contact-item">
                   <svg
-                    class="contact-icon"
                     xmlns="http://www.w3.org/2000/svg"
                     width="16"
                     height="16"
-                    fill="currentColor"
+                    fill="#f4f5f5"
                     viewBox="0 0 256 256"
                   >
                     <path
-                      d="M222.37,158.83l-54.91-54.91L110.74,151.63a22.11,22.11,0,0,0-2.33,2.34l-2.25,3.07a16.06,16.06,0,0,0-1.7,2.33,16.23,16.23,0,0,0-.8,1.86l3.24,3.24a8,8,0,0,0,5.66,2.34,8.38,8.38,0,0,0,1.5-.12,7.94,7.94,0,0,0,1.86-.46l18.21-18.21a7.94,7.94,0,0,0,.46-1.86,8.38,8.38,0,0,0,.12-1.5,8,8,0,0,0-2.34-5.66ZM208,128a80,80,0,1,1-80-80A80,80,0,0,1,208,128Z"
+                      d="M144.27,45.93a8,8,0,0,1,9.8-5.66,86.22,86.22,0,0,1,61.66,61.66,8,8,0,0,1-5.66,9.8A8.23,8.23,0,0,1,208,112a8,8,0,0,1-7.73-5.94,70.35,70.35,0,0,0-50.33-50.33A8,8,0,0,1,144.27,45.93Zm-2.33,41.8c13.79,3.68,22.65,12.54,26.33,26.33A8,8,0,0,0,176,120a8.23,8.23,0,0,0,2.07-.27,8,8,0,0,0,5.66-9.8c-5.12-19.16-18.5-32.54-37.66-37.66a8,8,0,1,0-4.13,15.46Zm81.94,95.35A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.05-24.35,20.71a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z"
                     ></path>
                   </svg>
                   <span>(02) 8456-7821</span>
@@ -525,13 +532,15 @@
                       d="M224,56V168a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0H48l80,56Z"
                     ></path>
                   </svg>
-                  <span
-                    ><a
-                      href="/cdn-cgi/l/email-protection"
+                  <span>
+                    <a
+                      hrf="/cdn-cgi/l/email-protection"
                       class="__cf_email__"
-                      data-cfemail="cfadaebdaea1a8aeb6e1a2aea3aebca6a18fa8a2aea6a3e1aca0a2"
-                      >barangay.malasin@gmail.com</a
-                    ></span
+                      data-cefemail="cfadaebdaea1a8aeb6e1a2aea3aebca6a18fa8a2aea6a3e1aca0a2"
+                      style="color: rgb(243, 239, 239); text-decoration: none"
+                    >
+                      barangay.malasin@gmail.com
+                    </a></span
                   >
                 </div>
                 <div class="contact-item">
@@ -558,19 +567,17 @@
               </div>
             </div>
 
-            <!-- Pages -->
             <div class="footer-section">
               <h4 class="footer-title">
                 <svg
-                  class="footer-icon"
                   xmlns="http://www.w3.org/2000/svg"
                   width="20"
                   height="20"
-                  fill="currentColor"
+                  fill="#f4f5f5"
                   viewBox="0 0 256 256"
                 >
                   <path
-                    d="M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34ZM168,216H56V72h76.69L168,107.31v84.53c0,.06,0,.11,0,.16s0,.1,0,.16V216Zm32-32H184V104a8,8,0,0,0-2.34-5.66l-40-40A8,8,0,0,0,136,56H88V40h76.69L200,75.31Zm-56-32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,152Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,184Z"
+                    d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,88v16H40V88Zm0,112H40V120H184v80Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"
                   ></path>
                 </svg>
                 Pages
@@ -600,22 +607,17 @@
               </ul>
             </div>
 
-            <!-- Legal -->
             <div class="footer-section">
               <h4 class="footer-title">
                 <svg
-                  class="footer-icon"
                   xmlns="http://www.w3.org/2000/svg"
                   width="20"
                   height="20"
-                  fill="currentColor"
+                  fill="#f4f5f5"
                   viewBox="0 0 256 256"
                 >
                   <path
-                    d="M184,0H72A16,16,0,0,0,56,16V240a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V16A16,16,0,0,0,184,0Zm-4,224H76V32h104Z"
-                  ></path>
-                  <path
-                    d="M92,64h72v8H92Zm0,24h72v8H92Zm0,24h52v8H92Zm0,24h52v8H92Z"
+                    d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM48,128H208v16H48Zm0,32H208v16H48ZM96,56a32,32,0,0,1,64,0V80H96ZM208,96v16H48V96Zm0,112H48V192H208v16Z"
                   ></path>
                 </svg>
                 Legal
@@ -636,7 +638,6 @@
       </div>
     </div>
 
-    <!-- Emergency Info Modal -->
     <div id="emergencyModal" class="modal">
       <div class="modal-content emergency-modal">
         <div class="modal-header">
@@ -645,11 +646,33 @@
             &times;
           </button>
         </div>
-        <div id="emergencyDetails" class="emergency-details">
-          <!-- Dynamic content will be loaded here -->
+        <div id="emergencyDetails" class="emergency-details"></div>
+      </div>
+    </div>
+
+    <div id="confirmLogoutModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Confirm Logout</h2>
+          <button class="close-btn" onclick="closeConfirmLogoutModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to logout?</p>
+          <p class="subtext">You will be returned to the login page.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeConfirmLogoutModal()">
+            Cancel
+          </button>
+          <button class="btn btn-danger" onclick="executeLogout()">
+            Yes, Logout
+          </button>
         </div>
       </div>
     </div>
+
     <script
       data-cfasync="false"
       src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"

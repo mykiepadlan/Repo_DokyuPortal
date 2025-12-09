@@ -3,6 +3,10 @@
 <head>
     <link rel="stylesheet" href="LandingPg_style.css" />
     <script src="LandingPg_script.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amethysta&family=Faculty+Glyphic&family=Noto+Sans+JP&display=swap"
+      rel="stylesheet"
+    />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document Request - Barangay E-Services</title>
@@ -15,10 +19,37 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f7fa;
+            background: #f5f5fa;
         }
 
-        /* Document Request Page Styles */
+        /* SEARCH */
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            padding: 0 20px;
+            margin-top: 20px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #7cb28f;
+            box-shadow: 0 0 10px rgba(124, 178, 143, 0.2);
+        }
+
+        .search-bar::placeholder {
+            color: #999;
+        }
+
         .document-list {
             display: grid;
             gap: 25px;
@@ -48,6 +79,8 @@
             margin-bottom: 20px;
             padding-bottom: 15px;
             border-bottom: 2px solid #f0f0f0;
+            cursor: pointer;
+            position: relative;
         }
 
         .document-title {
@@ -63,11 +96,63 @@
             font-size: 32px;
         }
 
+        /* TOGGLE */
+        .toggle-arrow {
+            font-size: 24px;
+            color: #7cb28f;
+            transition: transform 0.3s ease;
+            margin-left: auto;
+            padding-left: 15px;
+        }
+
+        .toggle-arrow.collapsed {
+            transform: rotate(-90deg);
+        }
+
         .document-description {
             color: #555;
             line-height: 1.8;
             margin-bottom: 25px;
             font-size: 15px;
+        }
+
+        /* COLLAPSEE*/
+        .document-details {
+            display: block;
+            max-height: 1000px;
+            opacity: 1;
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            overflow: hidden;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .document-details.collapsed {
+            max-height: 0;
+            opacity: 0;
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .preview-panel {
+            flex: 1;
+            padding: 20px;
+            background: #f8f9fa;
+            overflow-y: auto;
+            max-height: calc(100vh - 40px);
+        }
+
+        .preview-content {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 0;
+        }
+
+        .scaled-document {
+            transition: transform 0.3s ease;
         }
 
         .requirements-section {
@@ -128,7 +213,7 @@
 
         .btn-primary {
             background: #629a78;
-            color: rgb(37, 33, 33);
+            color: rgb(255, 251, 251);
         }
 
         .btn-primary:hover {
@@ -148,7 +233,6 @@
             box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
         }
 
-        /* Modal Styles */
         .modal {
             display: none;
             position: fixed;
@@ -165,7 +249,6 @@
             display: block;
         }
 
-        /* Application Form Modal */
         .form-modal-content {
             background: white;
             margin: 20px auto;
@@ -185,9 +268,10 @@
 
         .preview-panel {
             flex: 1;
-            padding: 40px;
+            padding: 20px;
             background: #f8f9fa;
             overflow-y: auto;
+            max-height: calc(100vh - 40px);
         }
 
         .panel-header {
@@ -244,6 +328,7 @@
             font-size: 14px;
             transition: border-color 0.3s;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-sizing: border-box;
         }
 
         .form-group input:focus,
@@ -257,70 +342,186 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
+            margin-bottom: 25px;
         }
 
-        /* Official Document Preview */
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
         .official-document {
-            background: white;
-            padding: 50px;
-            border: 2px solid #333;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #ffffff 100%);
+            padding: 15px 30px;
+            border: 3px solid #333;
+            border-radius: 8px;
             font-family: 'Times New Roman', Times, serif;
-            min-height: 800px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            min-height: 14in;
+            width: 8.5in;
+            margin: 0 auto;
+            margin-top: 8px; /* tighten spacing between sections */
+            box-shadow: 0 0 30px rgba(0,0,0,0.15);
+            position: relative;
+            page-break-inside: avoid;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 10px;  /* add only small controlled spacing */
+            /* Preview scaling - responsive fit to container */
+            max-width: 100%;
+            transform-origin: top center;
+            transition: transform 0.3s ease;
+        }
+
+        /* Preview scaling for different screen sizes */
+        @media (max-width: 1400px) {
+            .official-document {
+                transform: scale(0.8);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .official-document {
+                transform: scale(0.7);
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .official-document {
+                transform: scale(0.6);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .official-document {
+                transform: scale(0.5);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .official-document {
+                transform: scale(0.4);
+            }
+        }
+
+        .official-document::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 2px solid #629a78;
+            border-radius: 4px;
+            pointer-events: none;
+            background: linear-gradient(to right, rgba(21, 190, 88, 0.05), transparent 30%, transparent 70%, rgba(98, 154, 120, 0.05));
+        }
+
+        .official-document::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            right: 25px;
+            bottom: 25px;
+            border: 1px solid rgba(98, 154, 120, 0.3);
+            border-radius: 4px;
+            pointer-events: none;
         }
 
         .doc-header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 5px;
             border-bottom: 3px double #333;
-            padding-bottom: 20px;
+            padding-bottom: 5px;
+            position: relative;
+            z-index: 1;
         }
 
         .doc-logo {
             width: 80px;
             height: 80px;
-            margin: 0 auto 15px;
+            margin: 0 auto 5px;
+            background: linear-gradient(135deg, #629a78 0%, #7cb28f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(98, 154, 120, 0.3);
+            border: 4px solid #fff;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .doc-logo::before {
+            font-size: 40px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .doc-logo img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .doc-logo::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 2px solid rgba(98, 154, 120, 0.3);
+            border-radius: 50%;
         }
 
         .doc-header h1 {
-            font-size: 18px;
-            margin: 5px 0;
+            font-size: 16px;
+            margin: 0px 0;
             font-weight: normal;
         }
 
         .doc-header h2 {
-            font-size: 24px;
+            font-size: 25px;
             font-weight: bold;
-            margin: 10px 0;
+            margin: 0px 0;
             text-transform: uppercase;
+            background: linear-gradient(135deg, #629a78 0%, #7cb28f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .doc-header h3 {
-            font-size: 16px;
-            margin: 5px 0;
+            font-size: 14px;
+            margin: 0px 0;
             font-weight: normal;
         }
 
         .doc-title {
             text-align: center;
-            margin: 30px 0;
-            font-size: 20px;
+            margin: 3px 0;
+            font-size: 18px;
             font-weight: bold;
             text-transform: uppercase;
             text-decoration: underline;
+            position: relative;
+            z-index: 1;
         }
 
         .doc-meta {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 30px;
+            margin-bottom: 5px;
             font-size: 14px;
+            position: relative;
+            z-index: 1;
         }
 
         .doc-field {
-            margin: 15px 0;
+            margin: 3px 0;
             font-size: 15px;
-            line-height: 1.8;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
         }
 
         .doc-field strong {
@@ -329,32 +530,52 @@
         }
 
         .doc-field .value {
-            border-bottom: 1px solid #333;
+            border-bottom: 1px solid #3f3e3e4b;
             display: inline-block;
             min-width: 300px;
             padding: 0 10px;
         }
 
         .doc-certification {
-            margin-top: 40px;
+            margin-top: 20px;
             text-align: justify;
-            line-height: 2;
+            line-height: 1.6;
             font-size: 15px;
+            position: relative;
+            z-index: 1;
         }
 
         .doc-footer {
-            margin-top: 60px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auto-generated-note {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-left: 3px solid #7cb28f;
         }
 
         .signature-section {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 80px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            width: 100%;
         }
 
         .signature-box {
             text-align: center;
-            width: 45%;
+            width: 40%;
+            margin: 0 auto;
         }
 
         .signature-line {
@@ -389,7 +610,6 @@
             background: #7cb28f;
         }
 
-        /* Submit Request Modal */
         .submit-modal-content {
             background: white;
             padding: 40px;
@@ -469,19 +689,67 @@
         }
 
         @media print {
-            body * {
-                visibility: hidden;
-            }
-            .official-document, .official-document * {
-                visibility: visible;
-            }
-            .official-document {
-                position: absolute;
-                left: 0;
-                top: 0;
-                border: none;
-            }
+
+        /* show ONLY the official-document */
+        body * {
+            visibility: hidden !important;
         }
+
+        .official-document, 
+        .official-document * {
+            visibility: visible !important;
+        }
+
+        /* Force Chrome to ignore the scaling wrapper */
+        .scaled-document {
+            transform: none !important;
+            width: auto !important;
+            height: auto !important;
+            max-width: none !important;
+            max-height: none !important;
+            overflow: visible !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            position: static !important;
+            display: block !important;
+        }
+
+        /* Reset preview containers so they do not clip */
+        .preview-content, 
+        .preview-panel {
+            overflow: visible !important;
+            position: static !important;
+            transform: none !important;
+            visibility: visible !important;
+            display: block !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        /* Actual document print shape */
+        .official-document {
+            position: static !important;
+            transform: none !important;
+            box-shadow: none !important;
+            border: none !important;
+            margin: 0 !important;
+            padding: 0.5in !important;
+
+            width: 8.5in !important; /* Legal page width */
+            height: auto !important;
+            max-height: none !important;
+
+            page-break-inside: avoid !important;
+            page-break-after: auto !important;
+        }
+
+        @page {
+            size: legal;
+            margin: 0.25in;
+        }
+        }
+
+
 
         .info-badge {
             display: inline-block;
@@ -493,19 +761,22 @@
             font-weight: 600;
             margin-left: 10px;
         }
+
+        /* FILTER */
+        .document-item.hidden {
+            display: none;
+        }
     </style>
 </head>
 <body>
 
-
     <div class="container">
-      <!-- Sidebar -->
-      <div class="sidebar">
+            <div class="sidebar">
         <div class="logo-section">
           <div class="logo">
             <img
               src="LandingPg Assets\Barangay Malasin Logo.png"
-              alt=" Brgy. Malaasin Logo"
+              alt="Brgy. Malasin Logo"
             />
           </div>
           <div class="barangay-name">DOKYUPORTAL</div>
@@ -514,7 +785,7 @@
           </div>
         </div>
         <nav class="nav-menu">
-          <div class="nav-item" onclick="showPage('home')">
+          <div class="nav-item" onclick="window.location.href='index.html'">
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -530,7 +801,10 @@
             </span>
             <span>Home</span>
           </div>
-          <div class="nav-item active" onclick="showPage('document-request')">
+          <div
+            class="nav-item"
+            onclick="window.location.href='DocRequestPg.html'"
+          >
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -546,7 +820,10 @@
             </span>
             <span>Document Request</span>
           </div>
-          <div class="nav-item" onclick="showPage('announcements')">
+          <div
+            class="nav-item"
+            onclick="window.location.href='announcement_page.html'"
+          >
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -562,7 +839,10 @@
             </span>
             <span>Announcements</span>
           </div>
-          <div class="nav-item" onclick="showPage('status-tracking')">
+          <div
+            class="nav-item"
+            onclick="window.location.href='status_tracking_page.html'"
+          >
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -578,7 +858,10 @@
             </span>
             <span>Status & History Tracking</span>
           </div>
-          <div class="nav-item" onclick="showPage('forum')">
+          <div
+            class="nav-item"
+            onclick="window.location.href='forum_page.html'"
+          >
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -594,7 +877,10 @@
             </span>
             <span>Discussion Forum</span>
           </div>
-          <div class="nav-item" onclick="showPage('settings')">
+          <div
+            class="nav-item"
+            onclick="window.location.href='profile_page.html'"
+          >
             <span class="icon">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -608,7 +894,7 @@
                 ></path>
               </svg>
             </span>
-            <span>Account Settings</span>
+            <span>Profile</span>
           </div>
           <div class="nav-item" onclick="logout()">
             <span class="icon">
@@ -627,13 +913,20 @@
             <span>Logout</span>
           </div>
         </nav>
-        
-        <!-- Sidebar Toggle Button -->
+
         <div class="sidebar-toggle-container">
           <button class="sidebar-toggle" onclick="toggleSidebar()">
             <span class="icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
-                <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"
+                ></path>
               </svg>
             </span>
             <span class="toggle-text">Collapse Sidebar</span>
@@ -641,25 +934,81 @@
         </div>
       </div>
 
-      <!-- Main Content -->
+
       <div class="main-content">
-        <!-- Header -->
-        <div class="header">
-          <h1>Document Request</h1>
-          <div class="user-info">
-            <div>
-              <div style="font-weight: 600; color: #2c3e50">Juan Dela Cruz</div>
-              <div style="font-size: 12px; color: #7f8c8d">Resident</div>
+         <div class="header">
+          <h1>DOKYUPORTAL</h1>
+          <div class="user-controls">
+            <div class="notification-bell" onclick="toggleNotifications()">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="29"
+                height="24"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"
+                ></path>
+              </svg>
+              <span class="notification-badge" id="notification-badge">3</span>
             </div>
-            <div class="user-avatar">JD</div>
+
+            <div class="user-profile" onclick="showPage('settings')">
+              <div class="user-avatar">JD</div>
+              <div class="user-details">
+                <div style="font-weight: 600; color: #2c3e50">
+                  Juan Dela Cruz
+                </div>
+                <div style="font-size: 12px; color: #7f8c8d">Resident</div>
+              </div>
+            </div>
+
+            <div class="notification-dropdown" id="notification-dropdown">
+              <div class="notification-header">
+                <h4>Latest Updates</h4>
+                <span class="mark-all-read" onclick="markAllRead()"
+                  >Mark all as read</span
+                >
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Document Ready</strong>
+                  <p>Your Barangay Clearance is ready for pickup</p>
+                  <small>2 minutes ago</small>
+                </div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Community Meeting</strong>
+                  <p>Barangay assembly scheduled for tomorrow</p>
+                  <small>1 hour ago</small>
+                </div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Health Program</strong>
+                  <p>Free medical checkup available this week</p>
+                  <small>3 hours ago</small>
+                </div>
+              </div>
+              <div class="notification-footer">
+                <a href="#" onclick="showPage('announcements')"
+                  >View all notifications</a
+                >
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Document Request Page Content -->
+        <!-- SEARCH BAR-->
+        <div class="search-container">
+            <input type="text" id="documentSearch" class="search-bar" placeholder="Search documents... (e.g., Barangay Clearance, Business Permit)">
+        </div>
+
         <div class="document-list">
-        <!-- Barangay Clearance -->
-        <div class="document-item">
-            <div class="document-header">
+        <div class="document-item" data-document-type="Barangay Clearance">
+            <div class="document-header" onclick="toggleDocumentItem(this)">
                 <div class="document-title">
                     <span class="document-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256">
@@ -668,67 +1017,73 @@
                     Barangay Clearance
                     <span class="info-badge">Processing Time: 3-5 days</span>
                 </div>
+                <span class="toggle-arrow">▼</span>
             </div>
 
             <div class="document-description">
-                A Barangay Clearance is an official document certifying that the applicant is a resident of the barangay 
+                A Barangay Clearance is an official document certifying that the applicant is a resident of the barangay
                 with no derogatory records. It is commonly required for employment, business permits, travel, and other official transactions.
             </div>
 
-            <div class="requirements-section">
-                <h4><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M216,168h-9.29L185.54,48H192a8,8,0,0,0,0-16H64a8,8,0,0,0,0,16h6.46L49.29,168H40a8,8,0,0,0,0,16h80v56a8,8,0,0,0,16,0V184h80a8,8,0,0,0,0-16ZM86.71,48h82.58l21.17,120H65.54Z"></path></svg>Basic Requirements:</h4>
-                <ul>
-                    <li>Valid ID (Government-issued)</li>
-                    <li>Proof of Residency (utility bill, barangay certificate, or lease contract)</li>
-                    <li>Community Tax Certificate (Cedula)</li>
-                    <li>Completed Application Form</li>
-                </ul>
-            </div>
+            <div class="document-details collapsed">
+                <div class="requirements-section">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M216,168h-9.29L185.54,48H192a8,8,0,0,0,0-16H64a8,8,0,0,0,0,16h6.46L49.29,168H40a8,8,0,0,0,0,16h80v56a8,8,0,0,0,16,0V184h80a8,8,0,0,0,0-16ZM86.71,48h82.58l21.17,120H65.54Z"></path></svg>
+                        Basic Requirements:</h4>
+                    <ul>
+                        <li>Valid ID (Government-issued)</li>
+                        <li>Proof of Residency (utility bill, barangay certificate, or lease contract)</li>
+                        <li>Community Tax Certificate (Cedula)</li>
+                        <li>Completed Application Form</li>
+                    </ul>
+                </div>
 
-            <div class="requirements-section">
-                <h4>📌 Additional Requirements (based on purpose):</h4>
-                <ul>
-                    <li><strong>Employment:</strong>
-                        <ul>
-                            <li>Company name and address</li>
-                            <li>Employer's business permit (if available)</li>
-                            <li>DTI/SEC registration proof</li>
-                        </ul>
-                    </li>
-                    <li><strong>Police/NBI Clearance, Travel, ID Application:</strong> No additional documents required</li>
-                    <li><strong>School/Scholarship:</strong>
-                        <ul>
-                            <li>School ID or Enrollment Certificate</li>
-                            <li>Purpose letter from school</li>
-                        </ul>
-                    </li>
-                    <li><strong>Building Permit:</strong>
-                        <ul>
-                            <li>Property ownership documents</li>
-                            <li>Location sketch of property</li>
-                        </ul>
-                    </li>
-                    <li><strong>Legal/Affidavit Use:</strong>
-                        <ul>
-                            <li>Affidavit or letter stating the legal purpose</li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
+                <div class="requirements-section">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#080707" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"></path></svg>
+                         Additional Requirements (based on purpose):</h4>
+                    <ul>
+                        <li><strong>Employment:</strong>
+                            <ul>
+                                <li>Company name and address</li>
+                                <li>Employer's business permit (if available)</li>
+                                <li>DTI/SEC registration proof</li>
+                            </ul>
+                        </li>
+                        <li><strong>Police/NBI Clearance, Travel, ID Application:</strong> No additional documents required</li>
+                        <li><strong>School/Scholarship:</strong>
+                            <ul>
+                                <li>School ID or Enrollment Certificate</li>
+                                <li>Purpose letter from school</li>
+                            </ul>
+                        </li>
+                        <li><strong>Building Permit:</strong>
+                            <ul>
+                                <li>Property ownership documents</li>
+                                <li>Location sketch of property</li>
+                            </ul>
+                        </li>
+                        <li><strong>Legal/Affidavit Use:</strong>
+                            <ul>
+                                <li>Affidavit or letter stating the legal purpose</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
 
-            <div class="action-buttons">
-                <button class="btn btn-primary" onclick="openApplicationForm('Barangay Clearance')">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z"></path></svg> Fill Application Form
-                </button>
-                <button class="btn btn-secondary" onclick="openSubmitModal('Barangay Clearance')">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"></path></svg> Submit Request & Requirements
-                </button>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="openApplicationForm('Barangay Clearance')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#fafafa" viewBox="0 0 256 256"><path d="M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z"></path></svg>
+                        Fill Application Form
+                    </button>
+                    <button class="btn btn-secondary" onclick="openSubmitModal('Barangay Clearance')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#fafafa" viewBox="0 0 256 256"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"></path></svg>
+                        Submit Request & Requirements
+                    </button>
+                </div>
             </div>
         </div>
 
-        <!-- Certificate of Residency -->
-        <div class="document-item">
-            <div class="document-header">
+        <div class="document-item" data-document-type="Certificate of Residency">
+            <div class="document-header" onclick="toggleDocumentItem(this)">
                 <div class="document-title">
                     <span class="document-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z"></path></svg>
@@ -736,138 +1091,155 @@
                     Certificate of Residency
                     <span class="info-badge">Processing Time: 2-3 days</span>
                 </div>
+                <span class="toggle-arrow">▼</span>
             </div>
 
             <div class="document-description">
-                A Certificate of Residency is an official document that certifies that you are a resident of the barangay. 
+                A Certificate of Residency is an official document that certifies that you are a resident of the barangay.
                 This is often required for school enrollment, employment, and various government transactions.
             </div>
 
-            <div class="requirements-section">
-                <h4>📌 Basic Requirements:</h4>
-                <ul>
-                    <li>Valid ID (Government-issued)</li>
-                    <li>Proof of Residency (utility bill, lease contract, or barangay certification)</li>
-                    <li>Completed Application Form</li>
-                </ul>
-            </div>
+            <div class="document-details collapsed">
+                <div class="requirements-section">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M216,168h-9.29L185.54,48H192a8,8,0,0,0,0-16H64a8,8,0,0,0,0,16h6.46L49.29,168H40a8,8,0,0,0,0,16h80v56a8,8,0,0,0,16,0V184h80a8,8,0,0,0,0-16ZM86.71,48h82.58l21.17,120H65.54Z"></path></svg>
+                        Basic Requirements:</h4>
+                    <ul>
+                        <li>Valid ID (Government-issued)</li>
+                        <li>Proof of Residency (utility bill, lease contract, or barangay certification)</li>
+                        <li>Completed Application Form</li>
+                    </ul>
+                </div>
 
-            <div class="requirements-section">
-                <h4>📌 Additional Requirements (based on purpose):</h4>
-                <ul>
-                    <li><strong>School Enrollment:</strong> School registration form or admission letter</li>
-                    <li><strong>Employment:</strong> Job offer letter or company requirement letter</li>
-                    <li><strong>Government Transactions:</strong> Specific requirements from the requesting agency</li>
-                </ul>
-            </div>
+                <div class="requirements-section">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#080707" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"></path></svg>
+                         Additional Requirements (based on purpose):</h4>
+                    <ul>
+                        <li><strong>School Enrollment:</strong> School registration form or admission letter</li>
+                        <li><strong>Employment:</strong> Job offer letter or company requirement letter</li>
+                        <li><strong>Government Transactions:</strong> Specific requirements from the requesting agency</li>
+                    </ul>
+                </div>
 
-            <div class="action-buttons">
-                <button class="btn btn-primary" onclick="openApplicationForm('Certificate of Residency')">
-                    📝 Fill Application Form
-                </button>
-                <button class="btn btn-secondary" onclick="openSubmitModal('Certificate of Residency')">
-                    📤 Submit Request & Requirements
-                </button>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="openApplicationForm('Barangay Clearance')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#fafafa" viewBox="0 0 256 256"><path d="M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z"></path></svg>
+                        Fill Application Form
+                    </button>
+                    <button class="btn btn-secondary" onclick="openSubmitModal('Barangay Clearance')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#fafafa" viewBox="0 0 256 256"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"></path></svg>
+                        Submit Request & Requirements
+                    </button>
+                </div>
             </div>
         </div>
 
-        <!-- Business Permit -->
-        <div class="document-item">
-            <div class="document-header">
+        <div class="document-item" data-document-type="Barangay Business Permit">
+            <div class="document-header" onclick="toggleDocumentItem(this)">
                 <div class="document-title">
-                    <span class="document-icon">💼</span>
+                    <span class="document-icon"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="28" fill="#080707" viewBox="0 0 256 256"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm64,24V200H96V72ZM40,72H80V200H40ZM216,200H176V72h40V200Z"></path></svg></span>
                     Barangay Business Permit
                     <span class="info-badge">Processing Time: 5-7 days</span>
                 </div>
+                <span class="toggle-arrow">▼</span>
             </div>
 
             <div class="document-description">
-                A Barangay Business Permit is required for operating any business within the barangay jurisdiction. 
+                A Barangay Business Permit is required for operating any business within the barangay jurisdiction.
                 This permit ensures compliance with local regulations and community standards.
             </div>
 
-            <div class="requirements-section">
-                <h4>📌 Basic Requirements:</h4>
-                <ul>
-                    <li>Valid ID of Business Owner</li>
-                    <li>Proof of Business Address (lease contract or property title)</li>
-                    <li>DTI/SEC/CDA Registration Certificate</li>
-                    <li>Business Name Registration</li>
-                    <li>Completed Application Form</li>
-                </ul>
-            </div>
+            <div class="document-details collapsed">
+                <div class="requirements-section">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M216,168h-9.29L185.54,48H192a8,8,0,0,0,0-16H64a8,8,0,0,0,0,16h6.46L49.29,168H40a8,8,0,0,0,0,16h80v56a8,8,0,0,0,16,0V184h80a8,8,0,0,0,0-16ZM86.71,48h82.58l21.17,120H65.54Z"></path></svg>
+                        Basic Requirements:</h4>
+                    <ul>
+                        <li>Valid ID of Business Owner</li>
+                        <li>Proof of Business Address (lease contract or property title)</li>
+                        <li>DTI/SEC/CDA Registration Certificate</li>
+                        <li>Business Name Registration</li>
+                        <li>Completed Application Form</li>
+                    </ul>
+                </div>
 
-            <div class="requirements-section">
-                <h4>📌 Additional Requirements:</h4>
-                <ul>
-                    <li>Location Sketch/Map of business establishment</li>
-                    <li>Barangay Clearance of the owner</li>
-                    <li>Contract of Lease (if renting)</li>
-                    <li>Occupancy Permit (for physical stores)</li>
-                    <li>Fire Safety Inspection Certificate</li>
-                </ul>
-            </div>
+                <div class="requirements-section">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#080707" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"></path></svg>
+                         Additional Requirements (based on purpose):</h4>
+                    <ul>
+                        <li>Location Sketch/Map of business establishment</li>
+                        <li>Barangay Clearance of the owner</li>
+                        <li>Contract of Lease (if renting)</li>
+                        <li>Occupancy Permit (for physical stores)</li>
+                        <li>Fire Safety Inspection Certificate</li>
+                    </ul>
+                </div>
 
-            <div class="action-buttons">
-                <button class="btn btn-primary" onclick="openApplicationForm('Business Permit')">
-                    📝 Fill Application Form
-                </button>
-                <button class="btn btn-secondary" onclick="openSubmitModal('Business Permit')">
-                    📤 Submit Request & Requirements
-                </button>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="openApplicationForm('Barangay Clearance')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#fafafa" viewBox="0 0 256 256"><path d="M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z"></path></svg>
+                        Fill Application Form
+                    </button>
+                    <button class="btn btn-secondary" onclick="openSubmitModal('Barangay Clearance')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#fafafa" viewBox="0 0 256 256"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"></path></svg>
+                        Submit Request & Requirements
+                    </button>
+                </div>
             </div>
         </div>
 
-        <!-- Indigency Certificate -->
-        <div class="document-item">
-            <div class="document-header">
+        <div class="document-item" data-document-type="Certificate of Indigency">
+            <div class="document-header" onclick="toggleDocumentItem(this)">
                 <div class="document-title">
-                    <span class="document-icon">📜</span>
+                    <span class="document-icon"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="#080707" viewBox="0 0 256 256"><path d="M128,136a8,8,0,0,1-8,8H72a8,8,0,0,1,0-16h48A8,8,0,0,1,128,136Zm-8-40H72a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Zm112,65.47V224A8,8,0,0,1,220,231l-24-13.74L172,231A8,8,0,0,1,160,224V200H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216a16,16,0,0,1,16,16V86.53a51.88,51.88,0,0,1,0,74.94ZM160,184V161.47A52,52,0,0,1,216,76V56H40V184Zm56-12a51.88,51.88,0,0,1-40,0v38.22l16-9.16a8,8,0,0,1,7.94,0l16,9.16Zm16-48a36,36,0,1,0-36,36A36,36,0,0,0,232,124Z"></path></svg></span>
                     Certificate of Indigency
                     <span class="info-badge">Processing Time: 3-5 days</span>
                 </div>
+                <span class="toggle-arrow">▼</span>
             </div>
 
             <div class="document-description">
-                A Certificate of Indigency certifies that the individual or family belongs to the indigent or low-income sector. 
+                A Certificate of Indigency certifies that the individual or family belongs to the indigent or low-income sector.
                 This is commonly required for medical assistance, scholarship applications, and legal aid services.
             </div>
 
-            <div class="requirements-section">
-                <h4>📌 Basic Requirements:</h4>
-                <ul>
-                    <li>Valid ID (Government-issued)</li>
-                    <li>Proof of Residency</li>
-                    <li>Voter's Certification or Voter's ID</li>
-                    <li>Completed Application Form</li>
-                </ul>
-            </div>
+            <div class="document-details collapsed">
+                <div class="requirements-section">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M216,168h-9.29L185.54,48H192a8,8,0,0,0,0-16H64a8,8,0,0,0,0,16h6.46L49.29,168H40a8,8,0,0,0,0,16h80v56a8,8,0,0,0,16,0V184h80a8,8,0,0,0,0-16ZM86.71,48h82.58l21.17,120H65.54Z"></path></svg>
+                        Basic Requirements:</h4>
+                    <ul>
+                        <li>Valid ID (Government-issued)</li>
+                        <li>Proof of Residency</li>
+                        <li>Voter's Certification or Voter's ID</li>
+                        <li>Completed Application Form</li>
+                    </ul>
+                </div>
 
-            <div class="requirements-section">
-                <h4>📌 Additional Requirements (based on purpose):</h4>
-                <ul>
-                    <li><strong>Medical Assistance:</strong> Medical Certificate, Prescription, or Hospital Bill</li>
-                    <li><strong>Educational Assistance:</strong> Certificate of Enrollment, School ID</li>
-                    <li><strong>Legal Assistance:</strong> Case documents or lawyer's requirement letter</li>
-                    <li><strong>Burial Assistance:</strong> Death Certificate of the deceased</li>
-                </ul>
-            </div>
+                <div class="requirements-section">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#080707" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"></path></svg>
+                         Additional Requirements (based on purpose):</h4>
+                    <ul>
+                        <li><strong>Medical Assistance:</strong> Medical Certificate, Prescription, or Hospital Bill</li>
+                        <li><strong>Educational Assistance:</strong> Certificate of Enrollment, School ID</li>
+                        <li><strong>Legal Assistance:</strong> Case documents or lawyer's requirement letter</li>
+                        <li><strong>Burial Assistance:</strong> Death Certificate of the deceased</li>
+                    </ul>
+                </div>
 
-            <div class="action-buttons">
-                <button class="btn btn-primary" onclick="openApplicationForm('Indigency Certificate')">
-                    📝 Fill Application Form
-                </button>
-                <button class="btn btn-secondary" onclick="openSubmitModal('Indigency Certificate')">
-                    📤 Submit Request & Requirements
-                </button>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="openApplicationForm('Barangay Clearance')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#fafafa" viewBox="0 0 256 256"><path d="M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z"></path></svg>
+                        Fill Application Form
+                    </button>
+                    <button class="btn btn-secondary" onclick="openSubmitModal('Barangay Clearance')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#fafafa" viewBox="0 0 256 256"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"></path></svg>
+                        Submit Request & Requirements
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Application Form Modal -->
     <div id="applicationFormModal" class="modal">
         <div class="form-modal-content">
-            <!-- Left Panel: Input Form -->
             <div class="form-panel">
                 <div class="panel-header">
                     <h2 class="panel-title" id="formTitle">Application Form</h2>
@@ -875,7 +1247,6 @@
                 </div>
 
                 <form id="applicationForm">
-                    <!-- Purpose Selection -->
                     <div class="form-group">
                         <label>Purpose of Request <span class="required">*</span></label>
                         <select id="purposeSelect" required onchange="updateDynamicFields()">
@@ -883,7 +1254,6 @@
                         </select>
                     </div>
 
-                    <!-- Static Fields -->
                     <div class="form-row">
                         <div class="form-group">
                             <label>Date <span class="required">*</span></label>
@@ -897,7 +1267,7 @@
 
                     <div class="form-group">
                         <label>Full Name <span class="required">*</span></label>
-                        <input type="text" id="fullName" placeholder="Last Name, First Name, Middle Name" required>
+                        <input type="text" id="fullName" value="Juan Dela Cruz" readonly style="background-color: #f5f5f5; color: #666;">
                     </div>
 
                     <div class="form-group">
@@ -940,73 +1310,72 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label>Contact Number <span class="required">*</span></label>
-                            <input type="tel" id="contactNo" placeholder="09XX-XXX-XXXX" required>
+                            <input type="tel" id="contactNo" value="09123456789" readonly style="background-color: #f5f5f5; color: #666;">
                         </div>
                         <div class="form-group">
                             <label>Email Address</label>
-                            <input type="email" id="email" placeholder="your.email@example.com">
+                            <input type="email" id="email" value="juan.delacruz@example.com" readonly style="background-color: #f5f5f5; color: #666;">
                         </div>
                     </div>
 
-                    <!-- Dynamic Fields Container -->
                     <div id="dynamicFieldsContainer"></div>
 
                     <div class="form-actions">
-                        <button type="button" class="btn btn-primary" onclick="updatePreview()">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z"></path></svg>
-                            Update Preview
-                        </button>
+                
                         <button type="button" class="btn btn-print" onclick="printDocument()">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"></path></svg>
-                            Print Document
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="#fff5f5" viewBox="0 0 256 256"><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"></path></svg>                            Print Document
                         </button>
                         <button type="button" class="btn btn-download" onclick="downloadPDF()">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"></path></svg>                             
-                            Save as PDF
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="#fff5f5" viewBox="0 0 256 256"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"></path></svg>                            Save as PDF
                         </button>
                     </div>
                 </form>
             </div>
 
-            <!-- Right Panel: Document Preview -->
             <div class="preview-panel">
                 <div class="panel-header">
                     <h2 class="panel-title">Document Preview</h2>
                 </div>
 
-                <div class="official-document" id="documentPreview">
+                <div class="preview-content">
+                    <div class="scaled-document" id="scaledDocument">
+                        <div class="official-document" id="documentPreview">
                     <div class="doc-header">
-                        <div class="doc-logo"></div>
+                        <div class="doc-logo">
+                            <img src="LandingPg Assets\Barangay Malasin Logo.png" alt="Barangay Logo">
+                        </div>
                         <h1>Republic of the Philippines</h1>
-                        <h2>BARANGAY SAN ANTONIO</h2>
-                        <h3>Pasig City, Metro Manila</h3>
+                        <h2>BARANGAY MALASIN</h2>
+                        <h3>Manila City, Metro Manila</h3>
                     </div>
 
                     <div class="doc-title" id="docTitlePreview">BARANGAY CLEARANCE</div>
 
                     <div class="doc-meta">
-                        <div><strong>Date:</strong> <span id="prevDate">__________</span></div>
+                        <div><strong>Date:</strong> <span id="prevDate"></span></div>
                         <div><strong>Cert. No.:</strong> <span id="prevCertNo">__________</span></div>
                     </div>
 
-                    <div style="margin: 30px 0;">
+                    <div style="margin: 15px 0;">
                         <div class="doc-field">
                             <strong>Name:</strong>
-                            <span class="value" id="prevName">_________________________________</span>
+                            <span class="value" id="prevName"></span>
                         </div>
                         <div class="doc-field">
                             <strong>Address:</strong>
-                            <span class="value" id="prevAddress">_________________________________</span>
+                            <span class="value" id="prevAddress"></span>
                         </div>
                         <div class="doc-field">
                             <strong>Date of Birth:</strong>
-                            <span class="value" id="prevBirthDate">_________________</span>
-                            <strong style="margin-left: 20px;">Sex:</strong>
+                            <span class="value" id="prevBirthDate"></span>
+                        </div>
+                        <div class="doc-field">
+                            <strong>Sex:</strong>
                             <span class="value" id="prevSex">_________</span>
                         </div>
                         <div class="doc-field">
                             <strong>Occupation:</strong>
-                            <span class="value" id="prevOccupation">_________________________________</span>
+                            <span class="value" id="prevOccupation"></span>
                         </div>
                         <div class="doc-field">
                             <strong>Civil Status:</strong>
@@ -1025,42 +1394,38 @@
                     </div>
 
                     <div class="doc-certification">
-                        <p style="text-indent: 50px; line-height: 1;">
-                            This is to certify that the above-named person is a <strong>bona fide resident</strong> 
-                            of Barangay Malasin, Manila City, Metro Manila, with <strong>no derogatory record</strong> 
+                        <p style="text-indent: 50px; line-height: 1.5; margin: 0;">
+                            This is to certify that the above-named person is a <strong>bona fide resident</strong>
+                            of Barangay Malasin, Manila City, Metro Manila, with <strong>no derogatory record</strong>
                             or pending case filed in this Barangay as of this date.
                         </p>
-                        <p style="margin-top: 20px; text-indent: 50px; line-height: 1;">
+                        <p style="margin-top: 10px; text-indent: 50px; line-height: 1.5; margin-bottom: 0;">
                             This clearance is issued upon the request of the above-named person for the purpose stated above.
                         </p>
-                        <p style="margin-top: 20px; text-indent: 50px; line-height: 1;">
-                            Issued this <span id="issuedDay">___</span> day of 
-                            <span id="issuedMonth">___________</span>, 
+                        <p style="margin-top: 10px; text-indent: 50px; line-height: 1.5; margin-bottom: 0;">
+                            Issued this <span id="issuedDay">___</span> day of
+                            <span id="issuedMonth">___________</span>,
                             <span id="issuedYear">20__</span> at Barangay Malasin, Manila City, Metro Manila.
                         </p>
                     </div>
 
                     <div class="signature-section">
                         <div class="signature-box">
-                            <div style="height: 60px;"></div>
-                            <div class="signature-line">
-                                <strong>Applicant's Signature</strong>
-                            </div>
-                        </div>
-                        <div class="signature-box">
-                            <div style="height: 60px;"></div>
+                            <div style="height: 40px;"></div>
                             <div class="signature-line">
                                 <strong>Ferdinant Revilla</strong><br>
                                 Barangay Chairman
                             </div>
                         </div>
                     </div>
+                        </div>
+                    </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Submit Request Modal -->
     <div id="submitModal" class="modal">
         <div class="submit-modal-content">
             <div class="panel-header">
@@ -1076,17 +1441,24 @@
 
                 <div class="form-group">
                     <label>Full Name <span class="required">*</span></label>
-                    <input type="text" id="submitName" required>
+                    <input type="text" id="submitName" value="Juan Dela Cruz" readonly style="background-color: #f5f5f5; color: #666;">
+                    <div class="auto-generated-note">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M128,24a104,104,0,1,0,104,104A104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Z"></path>
+                            <path d="M144,176H112a8,8,0,0,1,0-16h32a8,8,0,0,1,0,16Zm0-32H112a8,8,0,0,1,0-16h32a8,8,0,0,1,0,16Z"></path>
+                        </svg>
+                        Note: All fields are automatically generated from your user profile. If you believe any contact information is incorrect, please update it directly in your profile settings.
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <label>Contact Number <span class="required">*</span></label>
-                    <input type="tel" id="submitContact" required>
+                    <input type="tel" id="submitContact" value="09123456789" readonly style="background-color: #f5f5f5; color: #666;">
                 </div>
 
                 <div class="form-group">
                     <label>Email Address <span class="required">*</span></label>
-                    <input type="email" id="submitEmail" required>
+                    <input type="email" id="submitEmail" value="juan.delacruz@example.com" readonly style="background-color: #f5f5f5; color: #666;">
                 </div>
 
                 <div class="form-group">
@@ -1095,7 +1467,7 @@
                 </div>
 
                 <div class="requirements-section" style="margin: 20px 0;">
-                    <h4>📎 Required Documents to Upload:</h4>
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="#262222" viewBox="0 0 256 256"><path d="M209.66,122.34A8,8,0,0,1,209.66,122.34Zm82.05,82a56,56,0,0,1-79.2-79.21L147.67,35.73a40,40,0,1,1,56.61,56.55L105,193A24,24,0,1,1,71,159L154.3,74.38A8,8,0,1,1,165.7,85.6L82.39,170.31a8,8,0,1,0,11.27,11.36L192.93,81A24,24,0,1,0,159,47L59.76,147.68a40,40,0,1,0,56.53,56.62l82.06-82A8,8,0,0,1,209.66,122.34Z"></path></svg> Required Documents to Upload:</h4>
                     <ul id="requiredDocsList">
                         <li>Valid ID (Government-issued)</li>
                         <li>Proof of Residency</li>
@@ -1104,7 +1476,11 @@
                 </div>
 
                 <div class="file-upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
-                    <div style="font-size: 48px; margin-bottom: 10px;">📁</div>
+                    <div style="font-size: 48px; margin-bottom: 10px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#7cb28f" viewBox="0 0 256 256">
+                            <path d="M216,72H40A16,16,0,0,0,24,88v96a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM216,88v16H40V88Zm0,32v80H40V120Zm-32,56a8,8,0,0,1-8-8v-24a8,8,0,1,1,16,0v24A8,8,0,0,1,184,176Zm-32-32a8,8,0,0,1-8-8v-32a8,8,0,1,1,16,0v32A8,8,0,0,1,152,144Z"></path>
+                        </svg>
+                    </div>
                     <p style="font-size: 16px; color: #2c3e50; font-weight: 600;">Click to upload files or drag and drop</p>
                     <p style="font-size: 13px; color: #7f8c8d; margin-top: 5px;">Supported formats: PDF, JPG, PNG (Max 5MB per file)</p>
                     <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png" style="display: none;" onchange="handleFileSelect(event)">
@@ -1114,8 +1490,7 @@
 
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary" style="width: 100%;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"></path></svg>
-                        Submit Request
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="#faebeb" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-42.34-77.66a8,8,0,0,1-11.32,11.32L136,139.31V184a8,8,0,0,1-16,0V139.31l-10.34,10.35a8,8,0,0,1-11.32-11.32l24-24a8,8,0,0,1,11.32,0Z"></path></svg>                        Submit Request
                     </button>
                 </div>
             </form>
@@ -1125,13 +1500,13 @@
         </div>
       </div>
     </div>
+    
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script>
         let currentDocType = '';
         let uploadedFilesData = [];
 
-        // Purpose options for each document type
         const purposeOptions = {
             'Barangay Clearance': [
                 'Employment',
@@ -1164,7 +1539,6 @@
             ]
         };
 
-        // Dynamic fields based on purpose
         const dynamicFieldsConfig = {
             'Barangay Clearance': {
                 'Employment': [
@@ -1228,13 +1602,38 @@
             }
         };
 
-        // Open Application Form
+        // SEARCH
+        document.getElementById('documentSearch').addEventListener('keyup', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const documentItems = document.querySelectorAll('.document-item');
+
+            documentItems.forEach(item => {
+                const docType = item.getAttribute('data-document-type').toLowerCase();
+                const description = item.querySelector('.document-description').textContent.toLowerCase();
+
+                if (docType.includes(searchTerm) || description.includes(searchTerm)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        });
+
+        // TOGGLE
+        function toggleDocumentItem(headerElement) {
+            const documentItem = headerElement.closest('.document-item');
+            const details = documentItem.querySelector('.document-details');
+            const arrow = headerElement.querySelector('.toggle-arrow');
+
+            details.classList.toggle('collapsed');
+            arrow.classList.toggle('collapsed');
+        }
+
         function openApplicationForm(docType) {
             currentDocType = docType;
             document.getElementById('formTitle').textContent = docType + ' - Application Form';
             document.getElementById('docTitlePreview').textContent = docType.toUpperCase();
-            
-            // Populate purpose dropdown
+
             const purposeSelect = document.getElementById('purposeSelect');
             purposeSelect.innerHTML = '<option value="">Select Purpose</option>';
             purposeOptions[docType].forEach(purpose => {
@@ -1243,15 +1642,16 @@
                 option.textContent = purpose;
                 purposeSelect.appendChild(option);
             });
-            
-            // Set default date
+
             document.getElementById('appDate').valueAsDate = new Date();
-            
-            // Generate certificate number
+
             const certNo = generateCertNo(docType);
             document.getElementById('certNo').value = certNo;
-            
+
             document.getElementById('applicationFormModal').classList.add('active');
+            
+            // Adjust scale after modal is visible
+            setTimeout(adjustDocumentScale, 300);
             updatePreview();
         }
 
@@ -1261,7 +1661,6 @@
             document.getElementById('dynamicFieldsContainer').innerHTML = '';
         }
 
-        // Generate Certificate Number
         function generateCertNo(docType) {
             const prefix = docType.split(' ').map(word => word[0]).join('').toUpperCase();
             const year = new Date().getFullYear();
@@ -1269,7 +1668,6 @@
             return `${prefix}-${year}-${random}`;
         }
 
-        // Update Dynamic Fields
         function updateDynamicFields() {
             const purpose = document.getElementById('purposeSelect').value;
             const container = document.getElementById('dynamicFieldsContainer');
@@ -1277,21 +1675,21 @@
 
             if (purpose && dynamicFieldsConfig[currentDocType] && dynamicFieldsConfig[currentDocType][purpose]) {
                 const fields = dynamicFieldsConfig[currentDocType][purpose];
-                
+
                 const dynamicSection = document.createElement('div');
                 dynamicSection.className = 'dynamic-fields';
-                dynamicSection.innerHTML = '<h4>📋 Additional Information Required</h4>';
-                
+                dynamicSection.innerHTML = '<h4> <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="#e67e22" viewBox="0 0 256 256"><path d="M201.54,54.46A104,104,0,0,0,54.46,201.54,104,104,0,0,0,201.54,54.46ZM88,192a16,16,0,0,1,32,0v23.59a88,88,0,0,1-32-9.22Zm48,0a16,16,0,0,1,32,0v14.37a88,88,0,0,1-32,9.22Zm-28.73-56h41.46l11.58,25.1A31.93,31.93,0,0,0,128,170.87a31.93,31.93,0,0,0-32.31-9.77Zm7.39-16L128,91.09,141.34,120Zm75.56,70.23c-2,2-4.08,3.87-6.22,5.64V176a7.91,7.91,0,0,0-.74-3.35l-48-104a8,8,0,0,0-14.52,0l-48,104A7.91,7.91,0,0,0,72,176v19.87c-2.14-1.77-4.22-3.64-6.22-5.64a88,88,0,1,1,124.44,0Z"></path></svg> Additional Information Required</h4>';
+
                 fields.forEach(field => {
                     const formGroup = document.createElement('div');
                     formGroup.className = 'form-group';
-                    
+
                     const label = document.createElement('label');
                     label.textContent = field.label;
                     if (field.required) {
                         label.innerHTML += ' <span class="required">*</span>';
                     }
-                    
+
                     let input;
                     if (field.type === 'textarea') {
                         input = document.createElement('textarea');
@@ -1303,38 +1701,35 @@
                     input.id = field.id;
                     input.required = field.required;
                     input.placeholder = field.label;
-                    
+
                     formGroup.appendChild(label);
                     formGroup.appendChild(input);
                     dynamicSection.appendChild(formGroup);
                 });
-                
+
                 container.appendChild(dynamicSection);
             }
-            
+
             updatePreview();
         }
 
-        // Update Document Preview
         function updatePreview() {
-            // Update static fields
             const date = document.getElementById('appDate').value;
             document.getElementById('prevDate').textContent = date ? new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '__________';
-            
+
             document.getElementById('prevCertNo').textContent = document.getElementById('certNo').value || '__________';
             document.getElementById('prevName').textContent = document.getElementById('fullName').value || '_________________________________';
             document.getElementById('prevAddress').textContent = document.getElementById('address').value || '_________________________________';
-            
+
             const birthDate = document.getElementById('birthDate').value;
             document.getElementById('prevBirthDate').textContent = birthDate ? new Date(birthDate).toLocaleDateString('en-US') : '_________________';
-            
+
             document.getElementById('prevSex').textContent = document.getElementById('sex').value || '_________';
             document.getElementById('prevOccupation').textContent = document.getElementById('occupation').value || '_________________________________';
             document.getElementById('prevCivilStatus').textContent = document.getElementById('civilStatus').value || '_________________';
             document.getElementById('prevContact').textContent = document.getElementById('contactNo').value || '_________________';
             document.getElementById('prevPurpose').textContent = document.getElementById('purposeSelect').value || '_________________________________';
 
-            // Update issued date
             if (date) {
                 const d = new Date(date);
                 document.getElementById('issuedDay').textContent = d.getDate();
@@ -1342,14 +1737,13 @@
                 document.getElementById('issuedYear').textContent = d.getFullYear();
             }
 
-            // Update dynamic fields preview
             const dynamicPreview = document.getElementById('dynamicPreviewFields');
             dynamicPreview.innerHTML = '';
-            
+
             const purpose = document.getElementById('purposeSelect').value;
             if (purpose && dynamicFieldsConfig[currentDocType] && dynamicFieldsConfig[currentDocType][purpose]) {
                 const fields = dynamicFieldsConfig[currentDocType][purpose];
-                
+
                 fields.forEach(field => {
                     const element = document.getElementById(field.id);
                     if (element && element.value) {
@@ -1360,35 +1754,35 @@
                     }
                 });
             }
+            
+            // Recalculate scale after content update (delay to allow DOM changes)
+            setTimeout(adjustDocumentScale, 100);
         }
 
-        // Print Document
         function printDocument() {
             window.print();
         }
 
-        // Download as PDF
         function downloadPDF() {
             const element = document.getElementById('documentPreview');
             const opt = {
-                margin: 0.5,
+                margin: [0.3, 0.3, 0.3, 0.3],
                 filename: `${currentDocType.replace(/\s+/g, '_')}_${document.getElementById('certNo').value}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+                jsPDF: { unit: 'in', format: 'legal', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
             };
             html2pdf().set(opt).from(element).save();
         }
 
-        // Open Submit Modal
         function openSubmitModal(docType) {
             currentDocType = docType;
             document.getElementById('submitTitle').textContent = 'Submit ' + docType + ' Request';
             document.getElementById('submitDocType').value = docType;
-            
-            // Update required documents list based on document type
+
             updateRequiredDocsList(docType);
-            
+
             document.getElementById('submitModal').classList.add('active');
         }
 
@@ -1402,7 +1796,7 @@
         function updateRequiredDocsList(docType) {
             const docsList = document.getElementById('requiredDocsList');
             let requirements = [];
-            
+
             switch(docType) {
                 case 'Barangay Clearance':
                     requirements = [
@@ -1439,11 +1833,10 @@
                     ];
                     break;
             }
-            
+
             docsList.innerHTML = requirements.map(req => `<li>${req}</li>`).join('');
         }
 
-        // File Upload Handling
         const dropZone = document.getElementById('dropZone');
 
         dropZone.addEventListener('dragover', (e) => {
@@ -1469,19 +1862,17 @@
 
         function handleFiles(files) {
             Array.from(files).forEach(file => {
-                // Validate file size (5MB max)
                 if (file.size > 5 * 1024 * 1024) {
                     alert(`File ${file.name} exceeds 5MB limit`);
                     return;
                 }
-                
-                // Validate file type
+
                 const validTypes = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
                 if (!validTypes.includes(file.type)) {
                     alert(`File ${file.name} is not a supported format`);
                     return;
                 }
-                
+
                 uploadedFilesData.push(file);
                 displayUploadedFile(file);
             });
@@ -1503,9 +1894,9 @@
         }
 
         function getFileIcon(type) {
-            if (type === 'application/pdf') return '📄';
-            if (type.startsWith('image/')) return '🖼️';
-            return '📎';
+            if (type === 'application/pdf') return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#dc3545" viewBox="0 0 256 256"><path d="M208,208a8,8,0,0,0,8-8V56a8,8,0,0,0-8-8H56A16,16,0,0,0,40,64v8H32A16,16,0,0,0,16,80v96a16,16,0,0,0,16,16H208Z"></path><path d="M144,80V56a8,8,0,0,1,8-8h40l16,16V200a8,8,0,0,1-8,8H144Z"></path></svg>';
+            if (type.startsWith('image/')) return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#28a745" viewBox="0 0 256 256"><path d="M216,48a16,16,0,0,0-16-16H56A16,16,0,0,0,40,48v32a8,8,0,0,0,8,8h8v96a24,24,0,0,0,24,24H144a24,24,0,0,0,24-24V88h8a8,8,0,0,0,8-8Z"></path><circle cx="88" cy="76" r="16"></circle></svg>';
+            return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#6c757d" viewBox="0 0 256 256"><path d="M216,72H40A16,16,0,0,0,24,88v96a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM216,88v16H40V88Zm0,32v80H40V120Zm-32,56a8,8,0,0,1-8-8v-24a8,8,0,1,1,16,0v24A8,8,0,0,1,184,176Zm-32-32a8,8,0,0,1-8-8v-32a8,8,0,1,1,16,0v32A8,8,0,0,1,152,144Z"></path></svg>';
         }
 
         function formatFileSize(bytes) {
@@ -1525,15 +1916,14 @@
             uploadedFilesData.forEach(file => displayUploadedFile(file));
         }
 
-        // Handle Form Submission
         function handleSubmit(event) {
             event.preventDefault();
-            
+
             if (uploadedFilesData.length === 0) {
                 alert('Please upload at least one required document');
                 return;
             }
-            
+
             const formData = {
                 documentType: document.getElementById('submitDocType').value,
                 name: document.getElementById('submitName').value,
@@ -1543,26 +1933,68 @@
                 files: uploadedFilesData.map(f => f.name),
                 submittedDate: new Date().toISOString()
             };
-            
-            // Generate request ID
+
             const requestId = generateCertNo(formData.documentType);
-            
-            // Simulate submission
+
             console.log('Submitted Request:', formData);
-            
+
             alert(`Request submitted successfully!\n\nYour Request ID: ${requestId}\n\nYou will receive an email confirmation at ${formData.email}\n\nProcessing time: 3-5 business days`);
-            
+
             closeSubmitModal();
         }
 
-        // Auto-update preview on input change
         document.addEventListener('DOMContentLoaded', function() {
             const form = document.getElementById('applicationForm');
             if (form) {
                 form.addEventListener('input', updatePreview);
             }
+            
+            // Initialize document scaling
+            setTimeout(adjustDocumentScale, 100);
         });
+
+        // Function to calculate and apply optimal scale for document preview
+        function adjustDocumentScale() {
+            const documentPreview = document.getElementById('documentPreview');
+            const scaledDocument = document.getElementById('scaledDocument');
+            
+            if (!documentPreview || !scaledDocument) return;
+            
+            // Get the container dimensions
+            const previewPanel = document.querySelector('.preview-panel');
+            const panelRect = previewPanel.getBoundingClientRect();
+            const availableHeight = panelRect.height - 100; // Account for panel header and padding
+            const availableWidth = panelRect.width - 60; // Account for padding
+            
+            // Get document dimensions (estimated)
+            const docHeight = 14 * 96; // 14 inches to pixels (96 DPI)
+            const docWidth = 8.5 * 96; // 8.5 inches to pixels (96 DPI)
+            
+            // Calculate scale factors
+            const scaleX = availableWidth / docWidth;
+            const scaleY = availableHeight / docHeight;
+            
+            // Use the smaller scale to ensure the document fits
+            const optimalScale = Math.min(scaleX, scaleY, 1); // Don't scale up beyond 100%
+            
+            // Apply the scale
+            scaledDocument.style.transform = `scale(${optimalScale})`;
+            scaledDocument.style.transformOrigin = 'top center';
+            
+            // Update preview if content changes
+            const form = document.getElementById('applicationForm');
+            if (form) {
+                form.addEventListener('input', function() {
+                    setTimeout(adjustDocumentScale, 50); // Small delay to allow layout changes
+                });
+            }
+        }
+
+        // Recalculate scale on window resize
+        window.addEventListener('resize', function() {
+            setTimeout(adjustDocumentScale, 100);
+        });
+        
     </script>
 </body>
 </html>
-

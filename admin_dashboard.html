@@ -615,89 +615,6 @@
         gap: 12px;
       }
 
-      .details-section {
-        margin-bottom: 24px;
-        padding-bottom: 16px;
-        border-bottom: 1px solid #e5e7eb;
-      }
-
-      .details-section:last-of-type {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-
-      .details-section h3 {
-        font-size: 16px;
-        font-weight: 700;
-        color: #022316;
-        margin-bottom: 12px;
-      }
-
-      .details-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 16px;
-      }
-
-      .info-item label {
-        display: block;
-        font-size: 12px;
-        text-transform: uppercase;
-        color: #9ca3af;
-        letter-spacing: 0.08em;
-        margin-bottom: 4px;
-      }
-
-      .info-item p {
-        font-weight: 600;
-        color: #111827;
-      }
-
-      .file-card {
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        padding: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-        background: #f9fafb;
-      }
-
-      .file-meta {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .file-meta span:first-child {
-        font-weight: 600;
-        color: #022316;
-      }
-
-      .file-actions {
-        display: flex;
-        gap: 8px;
-      }
-
-      .status-chip {
-        padding: 4px 12px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 600;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: #fef3c7;
-        color: #d97706;
-      }
-
-      .modal-actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 12px;
-        margin-top: 16px;
-      }
-
       /* Search and Filter Bar */
       .search-bar {
         display: flex;
@@ -1006,6 +923,11 @@
       <!-- Sidebar -->
       <aside class="sidebar" id="sidebar">
         <div class="logo-section">
+          <img
+            src="LandingPg Assets/Barangay Malasin Logo.png"
+            alt="Barangay Logo"
+            style="width: 150px; height: auto; margin-bottom: 10px"
+          />
           <div class="barangay-name">DOKYUPORTAL</div>
           <div class="barangay-subtitle">Admin Dashboard</div>
           <span class="admin-badge">ADMIN</span>
@@ -1013,44 +935,114 @@
 
         <nav class="nav-menu">
           <div class="nav-item active" onclick="showPage('dashboard')">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-              </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+              />
+            </svg>
             <span>Dashboard</span>
           </div>
           <div class="nav-item" onclick="showPage('accounts')">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
             <span>Accounts</span>
           </div>
           <div class="nav-item" onclick="showPage('documents')">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
             <span>Documents</span>
           </div>
           <div class="nav-item" onclick="showPage('announcements')">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
-              </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"
+              />
+            </svg>
             <span>Announcements</span>
           </div>
           <div class="nav-item" onclick="showPage('templates')">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
             <span>Templates</span>
           </div>
           <div class="nav-item" onclick="showPage('forum')">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-              </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+              />
+            </svg>
             <span>Forum</span>
           </div>
           <div class="nav-item" onclick="showPage('logs')">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              />
             </svg>
             <span>Activity Logs</span>
           </div>
@@ -1058,12 +1050,24 @@
 
         <div class="sidebar-bottom">
           <button class="logout-btn" onclick="confirmLogout()">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+              />
             </svg>
             <span>Logout</span>
           </button>
-      </div>
+        </div>
       </aside>
 
       <!-- Main Content -->
@@ -1073,7 +1077,7 @@
           <div class="page-header">
             <h1>Dashboard</h1>
             <p>Welcome back! Here's what's happening today.</p>
-              </div>
+          </div>
 
           <!-- Stats Cards -->
           <div class="stats-grid">
@@ -1081,36 +1085,74 @@
               <div class="stat-header">
                 <span class="stat-title">Total Residents</span>
                 <div class="stat-icon primary">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                    />
                   </svg>
+                </div>
               </div>
-            </div>
               <div class="stat-value">1248</div>
               <div class="stat-change">+12% from last month</div>
-        </div>
+            </div>
 
             <div class="stat-card warning">
               <div class="stat-header">
                 <span class="stat-title">Pending Requests</span>
                 <div class="stat-icon warning">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
                   </svg>
-              </div>
+                </div>
               </div>
               <div class="stat-value">24</div>
-              <div class="stat-change warning">8 require immediate attention</div>
+              <div class="stat-change warning">
+                8 require immediate attention
               </div>
+            </div>
 
             <div class="stat-card success">
               <div class="stat-header">
                 <span class="stat-title">Approved Today</span>
                 <div class="stat-icon success">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
                   </svg>
-              </div>
+                </div>
               </div>
               <div class="stat-value">15</div>
               <div class="stat-change">+5 from yesterday</div>
@@ -1120,10 +1162,22 @@
               <div class="stat-header">
                 <span class="stat-title">Active Accounts</span>
                 <div class="stat-icon info">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                    />
                   </svg>
-              </div>
+                </div>
               </div>
               <div class="stat-value">1102</div>
               <div class="stat-change">88% approval rate</div>
@@ -1136,48 +1190,120 @@
             <div class="actions-grid">
               <div class="action-card" onclick="showPage('accounts')">
                 <div class="action-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="28"
+                    height="28"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                    />
                   </svg>
                 </div>
                 <h3>Account Management</h3>
                 <p>Approve or reject resident registrations</p>
                 <button class="action-btn">
                   Go to Account Management
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </button>
               </div>
 
               <div class="action-card" onclick="showPage('documents')">
                 <div class="action-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="28"
+                    height="28"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
                   </svg>
                 </div>
                 <h3>Document Requests</h3>
                 <p>Process and manage document requests</p>
                 <button class="action-btn">
                   Go to Document Requests
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </button>
               </div>
 
               <div class="action-card" onclick="showPage('announcements')">
                 <div class="action-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="28"
+                    height="28"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"
+                    />
                   </svg>
                 </div>
                 <h3>Create Announcement</h3>
                 <p>Post new announcements for residents</p>
                 <button class="action-btn">
                   Go to Create Announcement
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </button>
               </div>
@@ -1195,8 +1321,20 @@
                 </div>
                 <button class="view-all-btn" onclick="showPage('documents')">
                   View All
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </button>
               </div>
@@ -1232,7 +1370,7 @@
                   </div>
                 </div>
               </div>
-              </div>
+            </div>
 
             <!-- Forum Activity -->
             <div class="content-card">
@@ -1242,12 +1380,26 @@
                     Forum Activity
                     <span class="notification-badge">3</span>
                   </h3>
-                  <p class="card-subtitle">Recent posts and moderation actions</p>
+                  <p class="card-subtitle">
+                    Recent posts and moderation actions
+                  </p>
                 </div>
                 <button class="view-all-btn" onclick="showPage('forum')">
                   View All
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </button>
               </div>
@@ -1257,8 +1409,12 @@
                     <span class="activity-user">Juan Dela Cruz</span>
                     <span class="badge approved">New Post</span>
                   </div>
-                  <h4 class="activity-title">About the upcoming community event</h4>
-                  <p class="activity-preview">When will the next community cleanup be scheduled?</p>
+                  <h4 class="activity-title">
+                    About the upcoming community event
+                  </h4>
+                  <p class="activity-preview">
+                    When will the next community cleanup be scheduled?
+                  </p>
                   <span class="activity-time">2 hours ago</span>
                 </div>
                 <div class="activity-item">
@@ -1267,7 +1423,9 @@
                     <span class="badge rejected">Deleted</span>
                   </div>
                   <h4 class="activity-title">Road repair on Main Street</h4>
-                  <p class="activity-preview">Comment deleted for violating community guidelines</p>
+                  <p class="activity-preview">
+                    Comment deleted for violating community guidelines
+                  </p>
                   <span class="activity-time">3 hours ago</span>
                 </div>
               </div>
@@ -1283,9 +1441,24 @@
                 <h1>Account Management</h1>
                 <p>Manage resident and admin accounts</p>
               </div>
-              <button class="btn btn-primary" onclick="openModal('createAccountModal')">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              <button
+                class="btn btn-primary"
+                onclick="openModal('createAccountModal')"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v16m8-8H4"
+                  />
                 </svg>
                 Create Account
               </button>
@@ -1294,80 +1467,185 @@
 
           <div class="table-container">
             <div class="search-bar">
-              <input type="text" class="search-input" placeholder="Search by name, username, or email..." id="accountSearch">
+              <input
+                type="text"
+                class="search-input"
+                placeholder="Search by name, username, or email..."
+                id="accountSearch"
+              />
               <select class="filter-select" id="accountStatusFilter">
                 <option value="all">All Statuses</option>
                 <option value="approved">Approved</option>
                 <option value="pending">Pending</option>
                 <option value="rejected">Rejected</option>
-                </select>
-              </div>
+              </select>
+            </div>
 
-            <div class="tab-section" id="accountsTabSection">
-              <div class="tabs">
-                <button class="tab active" onclick="showTab('accounts', 'all')">All Accounts</button>
-                <button class="tab" onclick="showTab('accounts', 'approved')">Approved</button>
-                <button class="tab" onclick="showTab('accounts', 'pending')">Pending</button>
-              </div>
+            <div class="tabs">
+              <button class="tab active" onclick="showTab('accounts', 'all')">
+                All Accounts
+              </button>
+              <button class="tab" onclick="showTab('accounts', 'approved')">
+                Approved
+              </button>
+              <button class="tab" onclick="showTab('accounts', 'pending')">
+                Pending
+              </button>
+            </div>
 
-              <div id="accounts-all" class="tab-content active">
+            <div id="accounts-all" class="tab-content active">
               <table>
-                  <thead>
-                    <tr>
-                      <th>Full Name</th>
-                      <th>Username</th>
-                      <th>Account Type</th>
-                      <th>Status</th>
+                <thead>
+                  <tr>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Account Type</th>
+                    <th>Status</th>
                     <th>Date Registered</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
                     <td><strong>Juan Dela Cruz</strong></td>
-                      <td>jdelacruz</td>
+                    <td>jdelacruz</td>
                     <td><span class="badge resident">Resident</span></td>
                     <td><span class="badge pending">Pending</span></td>
                     <td>2024-01-15</td>
                     <td>
-                      <button class="btn-icon" onclick="viewAccount('Juan Dela Cruz')" title="View">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      <button
+                        class="btn-icon"
+                        onclick="viewAccount('Juan Dela Cruz')"
+                        title="View"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          />
                         </svg>
-                        </button>
-                      <button class="btn-icon" onclick="approveAccount('jdelacruz')" title="Approve" style="color: #7cb28f;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        View
+                      </button>
+                      <button
+                        class="btn-icon"
+                        onclick="approveAccount('jdelacruz')"
+                        title="Approve"
+                        style="color: #7cb28f"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 13l4 4L19 7"
+                          />
                         </svg>
-                        </button>
-                      <button class="btn-icon" onclick="rejectAccount('jdelacruz')" title="Reject" style="color: #ef4444;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                      </button>
+                      <button
+                        class="btn-icon"
+                        onclick="rejectAccount('jdelacruz')"
+                        title="Reject"
+                        style="color: #ef4444"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12"
+                          />
                         </svg>
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
                     <td><strong>Maria Santos</strong></td>
-                      <td>msantos</td>
+                    <td>msantos</td>
                     <td><span class="badge resident">Resident</span></td>
                     <td><span class="badge approved">Approved</span></td>
                     <td>2024-01-10</td>
                     <td>
-                      <button class="btn-icon" onclick="viewAccount('Maria Santos')" title="View">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      <button
+                        class="btn-icon"
+                        onclick="viewAccount('Maria Santos')"
+                        title="View"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          />
                         </svg>
-                        </button>
-                      <button class="btn-icon" onclick="deleteAccount('msantos')" title="Delete" style="color: #ef4444;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        View
+                      </button>
+                      <button
+                        class="btn-icon"
+                        onclick="deleteAccount('msantos')"
+                        title="Delete"
+                        style="color: #ef4444"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                          />
                         </svg>
-                        </button>
-                      </td>
-                    </tr>
+                      </button>
+                    </td>
+                  </tr>
                   <tr>
                     <td><strong>Admin User</strong></td>
                     <td>admin01</td>
@@ -1375,125 +1653,78 @@
                     <td><span class="badge approved">Approved</span></td>
                     <td>2023-12-01</td>
                     <td>
-                      <button class="btn-icon" onclick="viewAccount('Admin User')" title="View">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                        </svg>
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
+                      <button
+                        class="btn-icon"
+                        onclick="viewAccount('Admin User')"
+                        title="View"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          /></svg
+                        >View
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
               </table>
-              </div>
-
-              <div id="accounts-approved" class="tab-content">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Full Name</th>
-                      <th>Username</th>
-                      <th>Account Type</th>
-                      <th>Status</th>
-                      <th>Date Approved</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>Maria Santos</strong></td>
-                      <td>msantos</td>
-                      <td><span class="badge resident">Resident</span></td>
-                      <td><span class="badge approved">Approved</span></td>
-                      <td>2024-01-10</td>
-                      <td>
-                        <button class="btn-icon" onclick="viewAccount('Maria Santos')" title="View">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td><strong>Admin User</strong></td>
-                      <td>admin01</td>
-                      <td><span class="badge admin">Admin</span></td>
-                      <td><span class="badge approved">Approved</span></td>
-                      <td>2023-12-01</td>
-                      <td>
-                        <button class="btn-icon" onclick="viewAccount('Admin User')" title="View">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div id="accounts-pending" class="tab-content">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Full Name</th>
-                      <th>Username</th>
-                      <th>Account Type</th>
-                      <th>Status</th>
-                      <th>Date Applied</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>Juan Dela Cruz</strong></td>
-                      <td>jdelacruz</td>
-                      <td><span class="badge resident">Resident</span></td>
-                      <td><span class="badge pending">Pending</span></td>
-                      <td>2024-01-15</td>
-                      <td>
-                        <button class="btn-icon" onclick="viewAccount('Juan Dela Cruz')" title="View">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
             </div>
           </div>
+        </div>
 
         <!-- Documents Page -->
         <div id="documents-page" class="page-content">
           <div class="page-header mb-8">
             <h1>Document Requests</h1>
             <p>Track and manage document requests from residents</p>
-              </div>
+          </div>
 
           <div class="table-container">
             <div class="search-bar">
-              <input type="text" class="search-input" placeholder="Search by name, request ID, or document type...">
+              <input
+                type="text"
+                class="search-input"
+                placeholder="Search by name, request ID, or document type..."
+              />
               <select class="filter-select">
                 <option value="all">All Statuses</option>
                 <option value="pending">Pending</option>
-                  <option value="in-review">In Review</option>
-                  <option value="approved">Approved</option>
-                  <option value="rejected">Rejected</option>
-                  <option value="completed">Completed</option>
-                </select>
-              </div>
+                <option value="in-review">In Review</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
 
             <div class="tabs">
-              <button class="tab active" onclick="showTab('documents', 'all')">All Requests</button>
-              <button class="tab" onclick="showTab('documents', 'pending')">Pending</button>
-              <button class="tab" onclick="showTab('documents', 'progress')">In Progress</button>
-              <button class="tab" onclick="showTab('documents', 'completed')">Completed</button>
+              <button class="tab active" onclick="showTab('documents', 'all')">
+                All Requests
+              </button>
+              <button class="tab" onclick="showTab('documents', 'pending')">
+                Pending
+              </button>
+              <button class="tab" onclick="showTab('documents', 'progress')">
+                In Progress
+              </button>
+              <button class="tab" onclick="showTab('documents', 'completed')">
+                Completed
+              </button>
             </div>
 
             <div id="documents-all" class="tab-content active">
@@ -1516,10 +1747,31 @@
                     <td><span class="badge pending">Pending</span></td>
                     <td>2024-01-15</td>
                     <td>
-                      <button class="btn-icon" onclick="viewDocumentRequest('BR-2024-001')" title="View">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      <button
+                        class="btn-icon"
+                        onclick="viewDocumentRequest('BR-2024-001')"
+                        title="View"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          />
                         </svg>
                       </button>
                     </td>
@@ -1531,10 +1783,31 @@
                     <td><span class="badge in-review">In-review</span></td>
                     <td>2024-01-14</td>
                     <td>
-                      <button class="btn-icon" onclick="viewDocumentRequest('CR-2024-002')" title="View">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      <button
+                        class="btn-icon"
+                        onclick="viewDocumentRequest('CR-2024-002')"
+                        title="View"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          />
                         </svg>
                       </button>
                     </td>
@@ -1546,10 +1819,31 @@
                     <td><span class="badge approved">Approved</span></td>
                     <td>2024-01-13</td>
                     <td>
-                      <button class="btn-icon" onclick="viewDocumentRequest('BP-2024-003')" title="View">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      <button
+                        class="btn-icon"
+                        onclick="viewDocumentRequest('BP-2024-003')"
+                        title="View"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          />
                         </svg>
                       </button>
                     </td>
@@ -1557,8 +1851,8 @@
                 </tbody>
               </table>
             </div>
-            </div>
           </div>
+        </div>
 
         <!-- Announcements Page -->
         <div id="announcements-page" class="page-content">
@@ -1569,115 +1863,290 @@
                 <p>Create and manage announcements for residents</p>
               </div>
               <div class="flex gap-2">
-                <button class="btn" style="background: #f3f4f6; color: #022316;" onclick="window.open('announcement_page.html', '_blank')">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                <button
+                  class="btn"
+                  style="background: #f3f4f6; color: #022316"
+                  onclick="window.open('announcement_page.html', '_blank')"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    />
                   </svg>
                   View Resident Page
                 </button>
-                <button class="btn btn-primary" onclick="openModal('createAnnouncementModal')">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                <button
+                  class="btn btn-primary"
+                  onclick="openModal('createAnnouncementModal')"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 4v16m8-8H4"
+                    />
                   </svg>
                   Create Announcement
                 </button>
               </div>
             </div>
-              </div>
+          </div>
 
           <div class="table-container">
-              <div class="tabs">
-              <button class="tab active" onclick="showTab('announcements', 'all')">All</button>
-              <button class="tab" onclick="showTab('announcements', 'published')">Published</button>
-              <button class="tab" onclick="showTab('announcements', 'draft')">Draft</button>
-              <button class="tab" onclick="showTab('announcements', 'archived')">Archived</button>
-              </div>
+            <div class="tabs">
+              <button
+                class="tab active"
+                onclick="showTab('announcements', 'all')"
+              >
+                All
+              </button>
+              <button
+                class="tab"
+                onclick="showTab('announcements', 'published')"
+              >
+                Published
+              </button>
+              <button class="tab" onclick="showTab('announcements', 'draft')">
+                Draft
+              </button>
+              <button
+                class="tab"
+                onclick="showTab('announcements', 'archived')"
+              >
+                Archived
+              </button>
+            </div>
 
             <div id="announcements-all" class="tab-content active">
               <table>
-                  <thead>
-                    <tr>
-                      <th>Date</th>
+                <thead>
+                  <tr>
+                    <th>Date</th>
                     <th>Announcement Title</th>
-                      <th>Author</th>
+                    <th>Author</th>
                     <th>Status</th>
                     <th>Featured</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
                     <td>2024-01-20</td>
                     <td><strong>Community Cleanup Drive</strong></td>
-                      <td>Admin User</td>
+                    <td>Admin User</td>
                     <td><span class="badge approved">Published</span></td>
                     <td>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#f59e0b" viewBox="0 0 24 24" stroke="#f59e0b">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="#f59e0b"
+                        viewBox="0 0 24 24"
+                        stroke="#f59e0b"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+                        />
                       </svg>
-                      </td>
+                    </td>
                     <td>
-                      <button class="btn-icon" onclick="viewAnnouncement('Community Cleanup Drive')" title="View">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      <button
+                        class="btn-icon"
+                        onclick="viewAnnouncement('Community Cleanup Drive')"
+                        title="View"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          />
                         </svg>
-                        </button>
+                      </button>
                       <button class="btn-icon" title="Archive">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+                          />
                         </svg>
-                        </button>
-                      <button class="btn-icon" onclick="deleteAnnouncement('1')" title="Delete" style="color: #ef4444;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </button>
+                      <button
+                        class="btn-icon"
+                        onclick="deleteAnnouncement('1')"
+                        title="Delete"
+                        style="color: #ef4444"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                          />
                         </svg>
-                        </button>
-                      </td>
-                    </tr>
+                      </button>
+                    </td>
+                  </tr>
                   <tr>
                     <td>2024-01-18</td>
                     <td><strong>Vaccination Program</strong></td>
-                      <td>Admin User</td>
+                    <td>Admin User</td>
                     <td><span class="badge approved">Published</span></td>
                     <td></td>
                     <td>
-                      <button class="btn-icon" onclick="viewAnnouncement('Vaccination Program')" title="View">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      <button
+                        class="btn-icon"
+                        onclick="viewAnnouncement('Vaccination Program')"
+                        title="View"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          />
                         </svg>
-                        </button>
+                      </button>
                       <button class="btn-icon" title="Set as Featured">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+                          />
                         </svg>
-                        </button>
-                      </td>
-                    </tr>
+                      </button>
+                    </td>
+                  </tr>
                   <tr>
                     <td>2024-01-25</td>
                     <td><strong>Barangay Assembly Meeting</strong></td>
-                      <td>Admin User</td>
-                    <td><span class="badge" style="background: #e5e7eb; color: #374151;">Draft</span></td>
+                    <td>Admin User</td>
+                    <td>
+                      <span
+                        class="badge"
+                        style="background: #e5e7eb; color: #374151"
+                        >Draft</span
+                      >
+                    </td>
                     <td></td>
                     <td>
-                      <button class="btn-icon" onclick="viewAnnouncement('Barangay Assembly Meeting')" title="View">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      <button
+                        class="btn-icon"
+                        onclick="viewAnnouncement('Barangay Assembly Meeting')"
+                        title="View"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                          />
                         </svg>
-                        </button>
-                      <button class="btn-icon" onclick="publishAnnouncement('3')" title="Publish" style="color: #7cb28f;">
+                      </button>
+                      <button
+                        class="btn-icon"
+                        onclick="publishAnnouncement('3')"
+                        title="Publish"
+                        style="color: #7cb28f"
+                      >
                         Publish
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
+        </div>
 
         <!-- Templates Page -->
         <div id="templates-page" class="page-content">
@@ -1687,85 +2156,199 @@
                 <h1>Document Templates</h1>
                 <p>Manage available document types for residents</p>
               </div>
-              <button class="btn btn-primary" onclick="openModal('createTemplateModal')">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                  </svg>
+              <button
+                class="btn btn-primary"
+                onclick="openModal('createTemplateModal')"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v16m8-8H4"
+                  />
+                </svg>
                 Add Template
-                </button>
+              </button>
             </div>
-              </div>
+          </div>
 
           <div class="table-container">
             <table>
-                <thead>
-                  <tr>
-                    <th>Document ID</th>
-                    <th>Document Name</th>
+              <thead>
+                <tr>
+                  <th>Document ID</th>
+                  <th>Document Name</th>
                   <th>Requirements</th>
-                    <th>Last Updated</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
+                  <th>Last Updated</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
                   <td><strong>DOC-001</strong></td>
-                    <td>Barangay Clearance</td>
+                  <td>Barangay Clearance</td>
                   <td>Valid ID, Proof of Residency, 2x2 Photo</td>
                   <td>2024-01-10 10:30 AM</td>
                   <td>
-                    <button class="btn-icon" onclick="editTemplate('DOC-001')" title="Edit">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    <button
+                      class="btn-icon"
+                      onclick="editTemplate('DOC-001')"
+                      title="Edit"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                        />
                       </svg>
-                      </button>
-                    <button class="btn-icon" onclick="deleteTemplate('DOC-001')" title="Delete" style="color: #ef4444;">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </button>
+                    <button
+                      class="btn-icon"
+                      onclick="deleteTemplate('DOC-001')"
+                      title="Delete"
+                      style="color: #ef4444"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                        />
                       </svg>
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
                   <td><strong>DOC-002</strong></td>
-                    <td>Certificate of Residency</td>
+                  <td>Certificate of Residency</td>
                   <td>Valid ID, Utility Bill (latest)</td>
                   <td>2024-01-08 02:15 PM</td>
                   <td>
-                    <button class="btn-icon" onclick="editTemplate('DOC-002')" title="Edit">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    <button
+                      class="btn-icon"
+                      onclick="editTemplate('DOC-002')"
+                      title="Edit"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                        />
                       </svg>
-                      </button>
-                    <button class="btn-icon" onclick="deleteTemplate('DOC-002')" title="Delete" style="color: #ef4444;">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </button>
+                    <button
+                      class="btn-icon"
+                      onclick="deleteTemplate('DOC-002')"
+                      title="Delete"
+                      style="color: #ef4444"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                        />
                       </svg>
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
                   <td><strong>DOC-003</strong></td>
-                    <td>Business Permit</td>
+                  <td>Business Permit</td>
                   <td>Valid ID, Business Plan, Proof of Ownership/Lease</td>
                   <td>2024-01-05 09:45 AM</td>
                   <td>
-                    <button class="btn-icon" onclick="editTemplate('DOC-003')" title="Edit">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    <button
+                      class="btn-icon"
+                      onclick="editTemplate('DOC-003')"
+                      title="Edit"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                        />
                       </svg>
-                      </button>
-                    <button class="btn-icon" onclick="deleteTemplate('DOC-003')" title="Delete" style="color: #ef4444;">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </button>
+                    <button
+                      class="btn-icon"
+                      onclick="deleteTemplate('DOC-003')"
+                      title="Delete"
+                      style="color: #ef4444"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                        />
                       </svg>
-                      </button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+        </div>
 
         <!-- Forum Page -->
         <div id="forum-page" class="page-content">
@@ -1775,54 +2358,124 @@
           </div>
 
           <div class="content-grid">
-            <div class="content-card" style="grid-column: 1 / -1;">
+            <div class="content-card" style="grid-column: 1 / -1">
               <div class="card-header">
                 <div>
                   <h3 class="card-title">Recent Posts</h3>
-                  <p class="card-subtitle">Community discussions and announcements</p>
+                  <p class="card-subtitle">
+                    Community discussions and announcements
+                  </p>
                 </div>
               </div>
-              <div style="display: grid; gap: 16px;">
-                <div style="background: #f9fafb; border-radius: 12px; padding: 20px;">
+              <div style="display: grid; gap: 16px">
+                <div
+                  style="
+                    background: #f9fafb;
+                    border-radius: 12px;
+                    padding: 20px;
+                  "
+                >
                   <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center gap-3">
-                      <div style="width: 40px; height: 40px; background: rgba(124, 178, 143, 0.1); border-radius: 50%; display: flex; align-items: center; justify-center; color: #7cb28f;">
+                      <div
+                        style="width: 40px; height: 40px; background: rgba(124, 178, 143, 0.1); border-radius: 50%; display: flex; align-items: center; justify-center; color: #7cb28f;"
+                      >
                         JD
                       </div>
                       <div>
-                        <h4 style="font-weight: 600; color: #022316;">Juan Dela Cruz</h4>
-                        <p style="font-size: 12px; color: #9ca3af;">2 hours ago</p>
+                        <h4 style="font-weight: 600; color: #022316">
+                          Juan Dela Cruz
+                        </h4>
+                        <p style="font-size: 12px; color: #9ca3af">
+                          2 hours ago
+                        </p>
                       </div>
                     </div>
                   </div>
-                  <h3 style="font-weight: 600; font-size: 18px; margin-bottom: 8px;">Community Cleanup Schedule</h3>
-                  <p style="color: #6b7280; margin-bottom: 16px;">When will the next community cleanup be scheduled? I'd like to participate.</p>
+                  <h3
+                    style="
+                      font-weight: 600;
+                      font-size: 18px;
+                      margin-bottom: 8px;
+                    "
+                  >
+                    Community Cleanup Schedule
+                  </h3>
+                  <p style="color: #6b7280; margin-bottom: 16px">
+                    When will the next community cleanup be scheduled? I'd like
+                    to participate.
+                  </p>
                   <div class="flex items-center justify-between">
-                    <span style="font-size: 14px; color: #9ca3af;">5 replies</span>
-                    <button class="btn" style="background: rgba(124, 178, 143, 0.1); color: #022316; padding: 8px 16px;" onclick="viewForumPost('1')">
+                    <span style="font-size: 14px; color: #9ca3af"
+                      >5 replies</span
+                    >
+                    <button
+                      class="btn"
+                      style="
+                        background: rgba(124, 178, 143, 0.1);
+                        color: #022316;
+                        padding: 8px 16px;
+                      "
+                      onclick="viewForumPost('1')"
+                    >
                       View Thread
                     </button>
                   </div>
                 </div>
 
-                <div style="background: #f9fafb; border-radius: 12px; padding: 20px; border: 2px solid #fef3c7;">
+                <div
+                  style="
+                    background: #f9fafb;
+                    border-radius: 12px;
+                    padding: 20px;
+                    border: 2px solid #fef3c7;
+                  "
+                >
                   <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center gap-3">
-                      <div style="width: 40px; height: 40px; background: rgba(124, 178, 143, 0.1); border-radius: 50%; display: flex; align-items: center; justify-center; color: #7cb28f;">
+                      <div
+                        style="width: 40px; height: 40px; background: rgba(124, 178, 143, 0.1); border-radius: 50%; display: flex; align-items: center; justify-center; color: #7cb28f;"
+                      >
                         AR
                       </div>
                       <div>
-                        <h4 style="font-weight: 600; color: #022316;">Ana Reyes</h4>
-                        <p style="font-size: 12px; color: #9ca3af;">3 hours ago</p>
+                        <h4 style="font-weight: 600; color: #022316">
+                          Ana Reyes
+                        </h4>
+                        <p style="font-size: 12px; color: #9ca3af">
+                          3 hours ago
+                        </p>
                       </div>
                     </div>
-                    <span class="badge" style="background: #fef3c7; color: #d97706;">Moderated</span>
+                    <span
+                      class="badge"
+                      style="background: #fef3c7; color: #d97706"
+                      >Moderated</span
+                    >
                   </div>
-                  <h3 style="font-weight: 600; font-size: 18px; margin-bottom: 8px;">Road Repair Update</h3>
-                  <p style="color: #6b7280; margin-bottom: 16px;">Admin deleted comment for violating community guidelines.</p>
+                  <h3
+                    style="
+                      font-weight: 600;
+                      font-size: 18px;
+                      margin-bottom: 8px;
+                    "
+                  >
+                    Road Repair Update
+                  </h3>
+                  <p style="color: #6b7280; margin-bottom: 16px">
+                    Admin deleted comment for violating community guidelines.
+                  </p>
                   <div class="flex items-center justify-between">
-                    <span style="font-size: 14px; color: #9ca3af;">1 reply</span>
-                    <button class="btn" style="background: rgba(124, 178, 143, 0.1); color: #022316; padding: 8px 16px;" onclick="viewForumPost('2')">
+                    <span style="font-size: 14px; color: #9ca3af">1 reply</span>
+                    <button
+                      class="btn"
+                      style="
+                        background: rgba(124, 178, 143, 0.1);
+                        color: #022316;
+                        padding: 8px 16px;
+                      "
+                      onclick="viewForumPost('2')"
+                    >
                       View Thread
                     </button>
                   </div>
@@ -1838,228 +2491,413 @@
             <div class="flex items-center justify-between">
               <div>
                 <h1>Activity Logs</h1>
-                <p>Track all administrative actions for transparency and auditing</p>
+                <p>
+                  Track all administrative actions for transparency and auditing
+                </p>
               </div>
               <button class="btn btn-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                  </svg>
-                  Export Logs
-                </button>
-              </div>
-                </div>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+                Export Logs
+              </button>
+            </div>
+          </div>
 
           <div class="table-container">
             <div class="search-bar">
-              <input type="text" class="search-input" placeholder="Search by user, action, or details...">
+              <input
+                type="text"
+                class="search-input"
+                placeholder="Search by user, action, or details..."
+              />
               <select class="filter-select">
                 <option value="all">All Modules</option>
                 <option value="accounts">Accounts</option>
                 <option value="documents">Documents</option>
-                  <option value="announcements">Announcements</option>
+                <option value="announcements">Announcements</option>
                 <option value="templates">Templates</option>
                 <option value="forum">Forum</option>
-                </select>
+              </select>
               <select class="filter-select">
                 <option value="all">All User Types</option>
                 <option value="admin">Admin</option>
                 <option value="system">System</option>
               </select>
-              </div>
+            </div>
 
             <table>
-                <thead>
-                  <tr>
-                    <th>Timestamp</th>
-                    <th>User</th>
-                    <th>Action</th>
-                    <th>Module</th>
-                    <th>Details</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                  <td style="font-size: 12px;">2024-01-15 14:30:25</td>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>User</th>
+                  <th>Action</th>
+                  <th>Module</th>
+                  <th>Details</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 12px">2024-01-15 14:30:25</td>
                   <td>
                     <div><strong>Admin User</strong></div>
-                    <div style="font-size: 12px; color: #9ca3af;">Admin</div>
-                    </td>
+                    <div style="font-size: 12px; color: #9ca3af">Admin</div>
+                  </td>
                   <td><span class="badge approved">Created</span></td>
-                  <td><span class="badge" style="background: #e5e7eb; color: #374151;">Accounts</span></td>
+                  <td>
+                    <span
+                      class="badge"
+                      style="background: #e5e7eb; color: #374151"
+                      >Accounts</span
+                    >
+                  </td>
                   <td>Created new resident account for 'Juan Dela Cruz'</td>
                   <td>
-                    <button class="btn-icon" onclick="viewLogDetails('1')" title="View">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    <button
+                      class="btn-icon"
+                      onclick="viewLogDetails('1')"
+                      title="View"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                        />
                       </svg>
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                  <td style="font-size: 12px;">2024-01-15 14:15:10</td>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px">2024-01-15 14:15:10</td>
                   <td>
                     <div><strong>Admin User</strong></div>
-                    <div style="font-size: 12px; color: #9ca3af;">Admin</div>
+                    <div style="font-size: 12px; color: #9ca3af">Admin</div>
                   </td>
                   <td><span class="badge approved">Approved</span></td>
-                  <td><span class="badge" style="background: #e5e7eb; color: #374151;">Documents</span></td>
-                  <td>Approved document request BR-2024-001 for 'Maria Santos'</td>
                   <td>
-                    <button class="btn-icon" onclick="viewLogDetails('2')" title="View">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    <span
+                      class="badge"
+                      style="background: #e5e7eb; color: #374151"
+                      >Documents</span
+                    >
+                  </td>
+                  <td>
+                    Approved document request BR-2024-001 for 'Maria Santos'
+                  </td>
+                  <td>
+                    <button
+                      class="btn-icon"
+                      onclick="viewLogDetails('2')"
+                      title="View"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                        />
                       </svg>
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                  <td style="font-size: 12px;">2024-01-15 13:45:00</td>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px">2024-01-15 13:45:00</td>
                   <td>
                     <div><strong>Admin User</strong></div>
-                    <div style="font-size: 12px; color: #9ca3af;">Admin</div>
+                    <div style="font-size: 12px; color: #9ca3af">Admin</div>
                   </td>
                   <td><span class="badge approved">Published</span></td>
-                  <td><span class="badge" style="background: #e5e7eb; color: #374151;">Announcements</span></td>
+                  <td>
+                    <span
+                      class="badge"
+                      style="background: #e5e7eb; color: #374151"
+                      >Announcements</span
+                    >
+                  </td>
                   <td>Published announcement 'Community Cleanup Drive'</td>
                   <td>
-                    <button class="btn-icon" onclick="viewLogDetails('3')" title="View">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    <button
+                      class="btn-icon"
+                      onclick="viewLogDetails('3')"
+                      title="View"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                        />
                       </svg>
-                      </button>
-                    </td>
-                  </tr>
-                  <tr>
-                  <td style="font-size: 12px;">2024-01-15 13:30:15</td>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px">2024-01-15 13:30:15</td>
                   <td>
                     <div><strong>Admin User</strong></div>
-                    <div style="font-size: 12px; color: #9ca3af;">Admin</div>
+                    <div style="font-size: 12px; color: #9ca3af">Admin</div>
                   </td>
                   <td><span class="badge rejected">Deleted</span></td>
-                  <td><span class="badge" style="background: #e5e7eb; color: #374151;">Forum</span></td>
-                  <td>Deleted comment on post 'Road Repair Update' for policy violation</td>
                   <td>
-                    <button class="btn-icon" onclick="viewLogDetails('4')" title="View">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    <span
+                      class="badge"
+                      style="background: #e5e7eb; color: #374151"
+                      >Forum</span
+                    >
+                  </td>
+                  <td>
+                    Deleted comment on post 'Road Repair Update' for policy
+                    violation
+                  </td>
+                  <td>
+                    <button
+                      class="btn-icon"
+                      onclick="viewLogDetails('4')"
+                      title="View"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                        />
                       </svg>
-                      </button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-      </main>
         </div>
+      </main>
+    </div>
 
     <!-- Toast Notification -->
     <div class="toast" id="toast">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+        />
       </svg>
       <span id="toast-message">Action completed successfully!</span>
     </div>
 
     <!-- Create Account Modal -->
     <div class="modal" id="createAccountModal">
-      <div class="modal-content" style="max-width: 800px;">
+      <div class="modal-content" style="max-width: 800px">
         <div class="modal-header">
           <h2 class="modal-title">Create New Account</h2>
-          <p class="modal-subtitle">Fill in the required information to create a new account</p>
+          <p class="modal-subtitle">
+            Fill in the required information to create a new account
+          </p>
         </div>
         <div class="modal-body">
-            <div class="form-row">
-              <div class="form-group">
+          <div class="form-row">
+            <div class="form-group">
               <label class="form-label">First Name *</label>
-              <input type="text" class="form-input" placeholder="Enter first name">
-              </div>
-              <div class="form-group">
-              <label class="form-label">Middle Name</label>
-              <input type="text" class="form-input" placeholder="Enter middle name (optional)">
-              </div>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter first name"
+              />
             </div>
             <div class="form-group">
-            <label class="form-label">Last Name *</label>
-            <input type="text" class="form-input" placeholder="Enter last name">
+              <label class="form-label">Middle Name</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter middle name (optional)"
+              />
             </div>
-            <div class="form-row">
-              <div class="form-group">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name *</label>
+            <input
+              type="text"
+              class="form-input"
+              placeholder="Enter last name"
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
               <label class="form-label">Sex *</label>
               <select class="form-select">
                 <option value="">Select sex</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                  <option value="other">Other</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
                 <option value="prefer-not-to-say">Prefer not to say</option>
-                </select>
-              </div>
-              <div class="form-group">
-              <label class="form-label">Date of Birth *</label>
-              <input type="date" class="form-input">
-              </div>
+              </select>
             </div>
             <div class="form-group">
+              <label class="form-label">Date of Birth *</label>
+              <input type="date" class="form-input" />
+            </div>
+          </div>
+          <div class="form-group">
             <label class="form-label">Civil Status *</label>
             <select class="form-select">
               <option value="">Select civil status</option>
-                <option value="single">Single</option>
-                <option value="married">Married</option>
-                <option value="widowed">Widowed</option>
-                <option value="divorced">Divorced</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
+              <option value="single">Single</option>
+              <option value="married">Married</option>
+              <option value="widowed">Widowed</option>
+              <option value="divorced">Divorced</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
               <label class="form-label">Email Address *</label>
-              <input type="email" class="form-input" placeholder="email@example.com">
-              </div>
-              <div class="form-group">
-              <label class="form-label">Contact Number *</label>
-              <input type="tel" class="form-input" placeholder="09XXXXXXXXX">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-              <label class="form-label">House No./Street *</label>
-              <input type="text" class="form-input" placeholder="Enter house number/street">
-              </div>
-              <div class="form-group">
-              <label class="form-label">Sitio/Purok *</label>
-              <input type="text" class="form-input" placeholder="Enter sitio/purok">
-              </div>
+              <input
+                type="email"
+                class="form-input"
+                placeholder="email@example.com"
+              />
             </div>
             <div class="form-group">
+              <label class="form-label">Contact Number *</label>
+              <input type="tel" class="form-input" placeholder="09XXXXXXXXX" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">House No./Street *</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter house number/street"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Sitio/Purok *</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter sitio/purok"
+              />
+            </div>
+          </div>
+          <div class="form-group">
             <label class="form-label">Barangay</label>
-            <input type="text" class="form-input" value="Malasin" disabled>
+            <input type="text" class="form-input" value="Malasin" disabled />
           </div>
           <div class="form-group">
             <label class="form-label">Account Type *</label>
             <select class="form-select">
               <option value="">Select account type</option>
-                <option value="resident">Resident</option>
-                <option value="admin">Admin</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
+              <option value="resident">Resident</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
               <label class="form-label">Temporary Username *</label>
-              <input type="text" class="form-input" placeholder="Enter username">
-              </div>
-              <div class="form-group">
-              <label class="form-label">Temporary Password *</label>
-              <input type="password" class="form-input" placeholder="Enter password">
-              </div>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Enter username"
+              />
             </div>
+            <div class="form-group">
+              <label class="form-label">Temporary Password *</label>
+              <input
+                type="password"
+                class="form-input"
+                placeholder="Enter password"
+              />
+            </div>
+          </div>
         </div>
         <div class="modal-footer">
-          <button class="btn" style="background: #e5e7eb; color: #374151;" onclick="closeModal('createAccountModal')">Cancel</button>
-          <button class="btn btn-primary" onclick="createAccount()">Create Account</button>
+          <button
+            class="btn"
+            style="background: #e5e7eb; color: #374151"
+            onclick="closeModal('createAccountModal')"
+          >
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="createAccount()">
+            Create Account
+          </button>
         </div>
       </div>
     </div>
@@ -2071,14 +2909,18 @@
           <h2 class="modal-title">Account Details</h2>
           <p class="modal-subtitle">Complete information for this account</p>
         </div>
-        <div class="modal-body" id="viewAccountBody">
-          <!-- Content will be dynamically populated -->
-            </div>
+        <div class="modal-body" id="viewAccountBody"></div>
         <div class="modal-footer">
-          <button class="btn" style="background: #e5e7eb; color: #374151;" onclick="closeModal('viewAccountModal')">Close</button>
-            </div>
-            </div>
-          </div>
+          <button
+            class="btn"
+            style="background: #e5e7eb; color: #374151"
+            onclick="closeModal('viewAccountModal')"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Logout Confirmation Modal -->
     <div class="modal" id="logoutModal">
@@ -2086,12 +2928,18 @@
         <div class="modal-header">
           <h2 class="modal-title">Confirm Logout</h2>
           <p class="modal-subtitle">Are you sure you want to log out?</p>
-            </div>
+        </div>
         <div class="modal-body">
           <p>You will need to log in again to access the admin panel.</p>
         </div>
         <div class="modal-footer">
-          <button class="btn" style="background: #e5e7eb; color: #374151;" onclick="closeModal('logoutModal')">Cancel</button>
+          <button
+            class="btn"
+            style="background: #e5e7eb; color: #374151"
+            onclick="closeModal('logoutModal')"
+          >
+            Cancel
+          </button>
           <button class="btn btn-danger" onclick="logout()">Logout</button>
         </div>
       </div>
@@ -2099,41 +2947,64 @@
 
     <!-- Create Announcement Modal -->
     <div class="modal" id="createAnnouncementModal">
-      <div class="modal-content" style="max-width: 700px;">
+      <div class="modal-content" style="max-width: 700px">
         <div class="modal-header">
           <h2 class="modal-title">Create New Announcement</h2>
-          <p class="modal-subtitle">Fill in the details for the new announcement</p>
+          <p class="modal-subtitle">
+            Fill in the details for the new announcement
+          </p>
         </div>
         <div class="modal-body">
-            <div class="form-group">
+          <div class="form-group">
             <label class="form-label">Title *</label>
-            <input type="text" class="form-input" placeholder="Enter announcement title">
-            </div>
+            <input
+              type="text"
+              class="form-input"
+              placeholder="Enter announcement title"
+            />
+          </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Date *</label>
-              <input type="date" class="form-input">
+              <input type="date" class="form-input" />
             </div>
             <div class="form-group">
               <label class="form-label">Published On</label>
-              <input type="date" class="form-input">
+              <input type="date" class="form-input" />
             </div>
           </div>
           <div class="form-group">
             <label class="form-label">Description *</label>
-            <textarea class="form-textarea" placeholder="Enter announcement description..." rows="6"></textarea>
+            <textarea
+              class="form-textarea"
+              placeholder="Enter announcement description..."
+              rows="6"
+            ></textarea>
           </div>
           <div class="form-group">
             <label class="form-label">Author</label>
-            <input type="text" class="form-input" value="Admin User (Auto-generated)" disabled>
+            <input
+              type="text"
+              class="form-input"
+              value="Admin User (Auto-generated)"
+              disabled
+            />
           </div>
           <div class="form-group">
             <label class="form-label">Image/PDF (Optional)</label>
-            <input type="file" class="form-input" accept="image/*,application/pdf">
-              </div>
+            <input
+              type="file"
+              class="form-input"
+              accept="image/*,application/pdf"
+            />
+          </div>
           <div class="form-group">
             <label class="form-label">Video URL (Optional)</label>
-            <input type="url" class="form-input" placeholder="https://youtube.com/...">
+            <input
+              type="url"
+              class="form-input"
+              placeholder="https://youtube.com/..."
+            />
           </div>
           <div class="form-group">
             <label class="form-label">Status</label>
@@ -2144,8 +3015,16 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button class="btn" style="background: #e5e7eb; color: #374151;" onclick="closeModal('createAnnouncementModal')">Cancel</button>
-          <button class="btn btn-primary" onclick="createAnnouncement()">Create Announcement</button>
+          <button
+            class="btn"
+            style="background: #e5e7eb; color: #374151"
+            onclick="closeModal('createAnnouncementModal')"
+          >
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="createAnnouncement()">
+            Create Announcement
+          </button>
         </div>
       </div>
     </div>
@@ -2155,34 +3034,62 @@
       <div class="modal-content">
         <div class="modal-header">
           <h2 class="modal-title">Add New Document Template</h2>
-          <p class="modal-subtitle">Create a new document type that residents can request</p>
+          <p class="modal-subtitle">
+            Create a new document type that residents can request
+          </p>
         </div>
         <div class="modal-body">
-            <div class="form-group">
+          <div class="form-group">
             <label class="form-label">Document Name *</label>
-            <input type="text" class="form-input" placeholder="e.g., Barangay Clearance">
-            </div>
-              <div class="form-group">
+            <input
+              type="text"
+              class="form-input"
+              placeholder="e.g., Barangay Clearance"
+            />
+          </div>
+          <div class="form-group">
             <label class="form-label">Document ID *</label>
-            <input type="text" class="form-input" placeholder="e.g., DOC-005">
-              </div>
-              <div class="form-group">
+            <input type="text" class="form-input" placeholder="e.g., DOC-005" />
+          </div>
+          <div class="form-group">
             <label class="form-label">Details / Description *</label>
-            <textarea class="form-textarea" placeholder="Brief description of what this document is for..." rows="3"></textarea>
-              </div>
-            <div class="form-group">
+            <textarea
+              class="form-textarea"
+              placeholder="Brief description of what this document is for..."
+              rows="3"
+            ></textarea>
+          </div>
+          <div class="form-group">
             <label class="form-label">Requirements *</label>
-            <textarea class="form-textarea" placeholder="List the requirements separated by commas (e.g., Valid ID, Proof of Residency, 2x2 Photo)" rows="3"></textarea>
-            </div>
-            <div class="form-group">
+            <textarea
+              class="form-textarea"
+              placeholder="List the requirements separated by commas (e.g., Valid ID, Proof of Residency, 2x2 Photo)"
+              rows="3"
+            ></textarea>
+          </div>
+          <div class="form-group">
             <label class="form-label">Application Fields *</label>
-            <textarea class="form-textarea" placeholder="List the fields residents need to fill out separated by commas (e.g., Full Name, Address, Purpose)" rows="3"></textarea>
-            <p style="font-size: 12px; color: #9ca3af; margin-top: 4px;">These fields will be shown in the document request form</p>
-                </div>
+            <textarea
+              class="form-textarea"
+              placeholder="List the fields residents need to fill out separated by commas (e.g., Full Name, Address, Purpose)"
+              rows="3"
+            ></textarea>
+            <p style="font-size: 12px; color: #9ca3af; margin-top: 4px">
+              These fields will be shown in the document request form
+            </p>
+          </div>
         </div>
         <div class="modal-footer">
-          <button class="btn" style="background: #e5e7eb; color: #374151;" onclick="closeModal('createTemplateModal')">Cancel</button>
-          <button class="btn btn-primary" onclick="createTemplate()">Add Template</button>
+          <button
+            class="btn"
+            style="background: #e5e7eb; color: #374151"
+            onclick="closeModal('createTemplateModal')"
+          >
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="createTemplate()">
+            Add Template
+          </button>
         </div>
       </div>
     </div>
@@ -2191,102 +3098,105 @@
       // Page Navigation
       function showPage(pageName) {
         // Hide all pages
-        document.querySelectorAll('.page-content').forEach(page => {
-          page.classList.remove('active');
+        document.querySelectorAll(".page-content").forEach((page) => {
+          page.classList.remove("active");
         });
-        
+
         // Show selected page
-        document.getElementById(pageName + '-page').classList.add('active');
-        
+        document.getElementById(pageName + "-page").classList.add("active");
+
         // Update active nav item
-        document.querySelectorAll('.nav-item').forEach(item => {
-          item.classList.remove('active');
+        document.querySelectorAll(".nav-item").forEach((item) => {
+          item.classList.remove("active");
         });
-        event.target.closest('.nav-item').classList.add('active');
+        event.target.closest(".nav-item").classList.add("active");
       }
 
       // Tab Navigation
       function showTab(section, tabName) {
         // Update tab buttons
-        const tabButtons = event.target.parentElement.querySelectorAll('.tab');
-        tabButtons.forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
-        
+        const tabButtons = event.target.parentElement.querySelectorAll(".tab");
+        tabButtons.forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+
         // Update tab content
         const tabContents = document.querySelectorAll(`[id^="${section}-"]`);
-        tabContents.forEach(content => content.classList.remove('active'));
-        document.getElementById(`${section}-${tabName}`).classList.add('active');
+        tabContents.forEach((content) => content.classList.remove("active"));
+        document
+          .getElementById(`${section}-${tabName}`)
+          .classList.add("active");
       }
 
       // Modal Functions
       function openModal(modalId) {
-        document.getElementById(modalId).classList.add('active');
+        document.getElementById(modalId).classList.add("active");
       }
 
       function closeModal(modalId) {
-        document.getElementById(modalId).classList.remove('active');
+        document.getElementById(modalId).classList.remove("active");
       }
 
       // Toast Notification
       function showToast(message) {
-        const toast = document.getElementById('toast');
-        document.getElementById('toast-message').textContent = message;
-        toast.classList.add('show');
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-message").textContent = message;
+        toast.classList.add("show");
         setTimeout(() => {
-          toast.classList.remove('show');
+          toast.classList.remove("show");
         }, 3000);
       }
 
       // Account Functions
       function viewAccount(name) {
-        const modalBody = document.getElementById('viewAccountBody');
+        const modalBody = document.getElementById("viewAccountBody");
         modalBody.innerHTML = `
           <div style="display: grid; gap: 16px;">
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+            <div style="display: flex; syle=color: #9ca3af;"> Personal Information </div> <hr />
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px;">
               <div>
                 <label class="form-label" style="color: #9ca3af;">Full Name</label>
                 <p style="font-weight: 600;">${name}</p>
-        </div>
+              </div>
               <div>
                 <label class="form-label" style="color: #9ca3af;">Username</label>
                 <p style="font-weight: 600;">jdelacruz</p>
-          </div>
+              </div>
               <div>
                 <label class="form-label" style="color: #9ca3af;">Email Address</label>
                 <p style="font-weight: 600;">juan@email.com</p>
-            </div>
+              </div>
               <div>
                 <label class="form-label" style="color: #9ca3af;">Contact Number</label>
                 <p style="font-weight: 600;">09123456789</p>
-            </div>
+              </div>
               <div>
                 <label class="form-label" style="color: #9ca3af;">Date of Birth</label>
                 <p style="font-weight: 600;">1990-05-15</p>
-          </div>
+              </div>
               <div>
                 <label class="form-label" style="color: #9ca3af;">Gender</label>
                 <p style="font-weight: 600;">Male</p>
-            </div>
+              </div>
               <div>
                 <label class="form-label" style="color: #9ca3af;">Civil Status</label>
                 <p style="font-weight: 600;">Single</p>
-            </div>
+              </div>
               <div>
                 <label class="form-label" style="color: #9ca3af;">Account Type</label>
                 <p style="font-weight: 600;">Resident</p>
-          </div>
+              </div>
               <div style="grid-column: 1 / -1;">
                 <label class="form-label" style="color: #9ca3af;">Complete Address</label>
                 <p style="font-weight: 600;">Sitio 1, Purok 2, Malasin</p>
-          </div>
+              </div>
               <div>
                 <label class="form-label" style="color: #9ca3af;">Date Registered</label>
                 <p style="font-weight: 600;">2024-01-15</p>
-          </div>
+              </div>
               <div>
                 <label class="form-label" style="color: #9ca3af;">Status</label>
                 <span class="badge pending">Pending</span>
-        </div>
+              </div>
             </div>
             <div style="display: flex; gap: 12px; padding-top: 16px;">
               <button class="btn btn-success" style="flex: 1;" onclick="approveAccount('jdelacruz'); closeModal('viewAccountModal');">
@@ -2300,103 +3210,101 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
                 Reject Account
-          </button>
-        </div>
-      </div>
+              </button>
+            </div>
+          </div>
         `;
-        openModal('viewAccountModal');
+        openModal("viewAccountModal");
       }
 
       function approveAccount(username) {
-        showToast('Account approved successfully!');
+        showToast("Account approved successfully!");
       }
 
       function rejectAccount(username) {
-        showToast('Account rejected');
+        showToast("Account rejected");
       }
 
       function deleteAccount(username) {
-        if (confirm('Are you sure you want to delete this account?')) {
-          showToast('Account deleted');
+        if (confirm("Are you sure you want to delete this account?")) {
+          showToast("Account deleted");
         }
       }
 
       function createAccount() {
-        showToast('Account created successfully!');
-        closeModal('createAccountModal');
+        showToast("Account created successfully!");
+        closeModal("createAccountModal");
       }
 
       // Document Functions
       function viewDocumentRequest(requestId) {
-        showToast('Viewing document request: ' + requestId);
+        showToast("Viewing document request: " + requestId);
       }
 
       // Announcement Functions
       function viewAnnouncement(title) {
-        showToast('Viewing announcement: ' + title);
+        showToast("Viewing announcement: " + title);
       }
 
       function publishAnnouncement(id) {
-        showToast('Announcement published successfully!');
+        showToast("Announcement published successfully!");
       }
 
       function deleteAnnouncement(id) {
-        if (confirm('Are you sure you want to delete this announcement?')) {
-          showToast('Announcement deleted');
+        if (confirm("Are you sure you want to delete this announcement?")) {
+          showToast("Announcement deleted");
         }
       }
 
       function createAnnouncement() {
-        showToast('Announcement created successfully!');
-        closeModal('createAnnouncementModal');
+        showToast("Announcement created successfully!");
+        closeModal("createAnnouncementModal");
       }
 
       // Template Functions
       function editTemplate(id) {
-        showToast('Opening template editor for: ' + id);
+        showToast("Opening template editor for: " + id);
       }
 
       function deleteTemplate(id) {
-        if (confirm('Are you sure you want to delete this template?')) {
-          showToast('Template deleted');
+        if (confirm("Are you sure you want to delete this template?")) {
+          showToast("Template deleted");
         }
       }
 
       function createTemplate() {
-        showToast('Template created successfully!');
-        closeModal('createTemplateModal');
+        showToast("Template created successfully!");
+        closeModal("createTemplateModal");
       }
 
       // Forum Functions
       function viewForumPost(postId) {
-        showToast('Viewing forum post: ' + postId);
+        showToast("Viewing forum post: " + postId);
       }
 
       // Activity Log Functions
       function viewLogDetails(logId) {
-        showToast('Viewing log details: ' + logId);
+        showToast("Viewing log details: " + logId);
       }
 
       // Logout Functions
       function confirmLogout() {
-        openModal('logoutModal');
+        openModal("logoutModal");
       }
 
       function logout() {
-        showToast('Logging out...');
+        showToast("Logging out...");
         setTimeout(() => {
-          window.location.href = 'login.html';
+          window.location.href = "login.html";
         }, 1000);
       }
 
       // Close modal when clicking outside
-      window.onclick = function(event) {
-        if (event.target.classList.contains('modal')) {
-          event.target.classList.remove('active');
+      window.onclick = function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.classList.remove("active");
         }
-      }
+      };
     </script>
   </body>
-</html>
-
 </html>

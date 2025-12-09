@@ -61,14 +61,6 @@ document.addEventListener("DOMContentLoaded", function () {
     showMessage("WALA PANG PHP OKAY?", "info");
   });
 
-  // Sign up link handler
-  const signUpLink = document.getElementById("signUpLink");
-  signUpLink.addEventListener("click", function (e) {
-    e.preventDefault();
-    // Ready for PHP integration - redirect to signup page
-    showMessage("WALA PANG PHP OKAY?", "info");
-  });
-
   // Google login handler
   const googleBtn = document.querySelector(".google-btn");
   googleBtn.addEventListener("click", function (e) {

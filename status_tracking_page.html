@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Status & History Tracking - DokyuPortal</title>
+    <link rel="stylesheet" href="LandingPg_style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amethysta&family=Faculty+Glyphic&family=Noto+Sans+JP&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Status Tracking Specific Styles */
+      .status-tracking-container {
+        padding: 40px 30px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .page-title {
+        font-size: 32px;
+        color: #125231;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .page-subtitle {
+        color: #7f8c8d;
+        margin-bottom: 40px;
+        font-size: 16px;
+      }
+
+      /* Latest Status Section */
+      .latest-status-section {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .section-title {
+        font-size: 24px;
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .document-type-badge {
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 30px;
+      }
+
+      /* Progress Stepper */
+      .progress-stepper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        margin: 40px 0;
+        padding: 0 20px;
+      }
+
+      .progress-line {
+        position: absolute;
+        top: 25px;
+        left: 60px;
+        right: 60px;
+        height: 4px;
+        background: #e9ecef;
+        z-index: 0;
+      }
+
+      .progress-line-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+        transition: width 0.5s ease;
+      }
+
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+        flex: 1;
+      }
+
+      .step-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #95a5a6;
+        font-weight: 700;
+        font-size: 20px;
+        margin-bottom: 10px;
+        transition: all 0.3s ease;
+        border: 4px solid white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .step.completed .step-circle {
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+        color: white;
+      }
+
+      .step.active .step-circle {
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+        color: white;
+        animation: pulse 2s infinite;
+      }
+
+      .step.needs-changes .step-circle {
+        background: linear-gradient(135deg, #ff9800 0%, #ffc107 100%);
+        color: white;
+      }
+
+      .step.rejected .step-circle {
+        background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+        color: white;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        50% {
+          box-shadow: 0 2px 20px rgba(18, 82, 49, 0.4);
+        }
+      }
+
+      .step-label {
+        text-align: center;
+        font-size: 12px;
+        color: #7f8c8d;
+        font-weight: 600;
+        max-width: 100px;
+        line-height: 1.3;
+      }
+
+      .step.completed .step-label,
+      .step.active .step-label {
+        color: #125231;
+      }
+
+      .step.needs-changes .step-label {
+        color: #ff9800;
+      }
+
+      .step.rejected .step-label {
+        color: #dc3545;
+      }
+
+      /* Status Description */
+      .status-description {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-left: 4px solid #125231;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+      }
+
+      .status-description h4 {
+        color: #125231;
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+      .status-description p {
+        color: #555;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .status-description.needs-changes {
+        border-left-color: #ff9800;
+        background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+      }
+
+      .status-description.needs-changes h4 {
+        color: #ff9800;
+      }
+
+      .status-description.rejected {
+        border-left-color: #dc3545;
+        background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+      }
+
+      .status-description.rejected h4 {
+        color: #dc3545;
+      }
+
+      /* Documents List Section */
+      .documents-list-section {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .document-card {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .document-card:hover {
+        border-color: #125231;
+        box-shadow: 0 4px 15px rgba(18, 82, 49, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .document-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .document-info {
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .document-title {
+        font-size: 18px;
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .document-meta {
+        display: flex;
+        gap: 20px;
+        color: #7f8c8d;
+        font-size: 14px;
+        flex-wrap: wrap;
+      }
+
+      .document-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .status-badge {
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .status-badge.submitted {
+        background: #e3f2fd;
+        color: #1976d2;
+      }
+      .status-badge.received {
+        background: #f3e5f5;
+        color: #7b1fa2;
+      }
+      .status-badge.in-review {
+        background: #fff3e0;
+        color: #f57c00;
+      }
+      .status-badge.needs-changes {
+        background: #fff3e0;
+        color: #ff9800;
+      }
+      .status-badge.approved {
+        background: #e8f5e9;
+        color: #388e3c;
+      }
+      .status-badge.ready {
+        background: #c8e6c9;
+        color: #2e7d32;
+      }
+      .status-badge.rejected {
+        background: #ffebee;
+        color: #d32f2f;
+      }
+      .status-badge.completed {
+        background: #e0f2f1;
+        color: #00796b;
+      }
+
+      .document-description {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-size: 14px;
+        color: #555;
+        border-left: 3px solid #125231;
+      }
+
+      .document-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(18, 82, 49, 0.3);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: #125231;
+        border: 2px solid #125231;
+      }
+
+      .btn-secondary:hover {
+        background: #125231;
+        color: white;
+      }
+
+      .btn-danger {
+        background: white;
+        color: #dc3545;
+        border: 2px solid #dc3545;
+      }
+
+      .btn-danger:hover {
+        background: #dc3545;
+        color: white;
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .btn:disabled:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      /* Modal Design */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 3000;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(5px);
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: 15px;
+        max-width: 700px;
+        width: 90%;
+        max-height: 85vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: modalSlideIn 0.3s ease;
+      }
+
+      @keyframes modalSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-50px) scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 30px;
+        border-bottom: 2px solid #e9ecef;
+        background: linear-gradient(135deg, #125231 0%, #1a5e3d 100%);
+        color: white;
+        border-radius: 15px 15px 0 0;
+      }
+
+      .modal-header h2 {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0;
+        color: white;
+      }
+
+      .close-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: white;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+      }
+
+      .close-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+      }
+
+      .modal-body {
+        padding: 30px;
+      }
+
+      .detail-group {
+        margin-bottom: 25px;
+      }
+
+      .detail-label {
+        font-size: 13px;
+        color: #7f8c8d;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .detail-value {
+        font-size: 16px;
+        color: #2c3e50;
+        font-weight: 500;
+      }
+
+      .remarks-box {
+        background: #fff3e0;
+        border-left: 4px solid #ff9800;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+      }
+
+      .remarks-box.rejected {
+        background: #ffebee;
+        border-left-color: #dc3545;
+      }
+
+      .file-upload-area {
+        border: 2px dashed #125231;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        background: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .file-upload-area:hover {
+        background: #e9ecef;
+        border-color: #7cb28f;
+      }
+
+      .file-upload-area input[type="file"] {
+        display: none;
+      }
+
+      .file-list {
+        margin-top: 15px;
+      }
+
+      .file-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: white;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        margin-bottom: 8px;
+      }
+
+      .file-item-remove {
+        color: #dc3545;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .notes-textarea {
+        width: 100%;
+        min-height: 100px;
+        padding: 12px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 14px;
+        resize: vertical;
+      }
+
+      .notes-textarea:focus {
+        outline: none;
+        border-color: #125231;
+      }
+
+      .modal-footer {
+        padding: 20px 30px;
+        border-top: 1px solid #e9ecef;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #7f8c8d;
+      }
+
+      .empty-state-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+      }
+
+      .empty-state h3 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+      }
+
+      .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 4000;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .toast {
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+        color: white;
+        padding: 16px 20px;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(18, 82, 49, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 280px;
+        max-width: 400px;
+        animation: toastSlideIn 0.4s ease, fadeOut 0.5s ease 4.5s forwards;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .toast.success {
+        background: linear-gradient(135deg, #125231 0%, #4caf50 100%);
+      }
+
+      .toast.info {
+        background: linear-gradient(135deg, #125231 0%, #7cb28f 100%);
+      }
+
+      .toast.warning {
+        background: linear-gradient(135deg, #ff9800 0%, #ffc107 100%);
+        color: #fff;
+      }
+
+      .toast.error {
+        background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+        color: #fff;
+      }
+
+      .toast-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      .toast-message {
+        flex: 1;
+      }
+
+      .toast-close {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+
+      .toast-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+      }
+
+      /* Animations */
+      @keyframes toastSlideIn {
+        from {
+          opacity: 0;
+          transform: translateX(100%) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+      }
+
+      @keyframes fadeOut {
+        to {
+          opacity: 0;
+          transform: translateX(100%) scale(0.95);
+          pointer-events: none;
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .progress-stepper {
+          overflow-x: auto;
+          justify-content: flex-start;
+          padding-bottom: 20px;
+        }
+
+        .step {
+          min-width: 100px;
+        }
+
+        .progress-line {
+          left: 70px;
+          right: auto;
+          width: calc(100% - 140px);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .status-tracking-container {
+          padding: 20px 15px;
+        }
+
+        .latest-status-section,
+        .documents-list-section {
+          padding: 20px;
+        }
+
+        .page-title {
+          font-size: 24px;
+        }
+
+        .section-title {
+          font-size: 20px;
+        }
+
+        .document-header {
+          flex-direction: column;
+        }
+
+        .document-actions {
+          width: 100%;
+        }
+
+        .btn {
+          flex: 1;
+          justify-content: center;
+        }
+
+        .modal-content {
+          width: 95%;
+        }
+
+        .modal-body {
+          padding: 20px;
+        }
+
+        .step-label {
+          font-size: 10px;
+          max-width: 80px;
+        }
+
+        .step-circle {
+          width: 40px;
+          height: 40px;
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="sidebar">
+        <div class="logo-section">
+          <div class="logo">
+            <img
+              src="LandingPg Assets\Barangay Malasin Logo.png"
+              alt="Brgy. Malasin Logo"
+            />
+          </div>
+          <div class="barangay-name">DOKYUPORTAL</div>
+          <div class="barangay-subtitle">
+            Online Community & Document Request System
+          </div>
+        </div>
+        <nav class="nav-menu">
+          <div class="nav-item" onclick="window.location.href='index.php'">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Home</span>
+          </div>
+          <div
+            class="nav-item"
+            onclick="window.location.href='DocRequestPg.php'"
+          >
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M213.66,66.34l-40-40A8,8,0,0,0,168,24H88A16,16,0,0,0,72,40V56H56A16,16,0,0,0,40,72V216a16,16,0,0,0,16,16H168a16,16,0,0,0,16-16V200h16a16,16,0,0,0,16-16V72A8,8,0,0,0,213.66,66.34ZM168,216H56V72h76.69L168,107.31v84.53c0,.06,0,.11,0,.16s0,.1,0,.16V216Zm32-32H184V104a8,8,0,0,0-2.34-5.66l-40-40A8,8,0,0,0,136,56H88V40h76.69L200,75.31Zm-56-32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,152Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h48A8,8,0,0,1,144,184Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Document Request</span>
+          </div>
+          <div
+            class="nav-item"
+            onclick="window.location.href='announcement_page.html'"
+          >
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Announcements</span>
+          </div>
+          <div
+            class="nav-item"
+            onclick="window.location.href='status_tracking_page.php'"
+          >
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M128,24a8,8,0,0,0-8,8V88a8,8,0,0,0,8,8,32,32,0,1,1-27.72,16,8,8,0,0,0-2.93-10.93l-48.5-28A8,8,0,0,0,37.92,76,104,104,0,1,0,128,24ZM48.09,91.1,83,111.26A48.09,48.09,0,0,0,80,128c0,1.53.08,3,.22,4.52L41.28,143A88.16,88.16,0,0,1,48.09,91.1Zm-2.67,67.31,39-10.44A48.1,48.1,0,0,0,120,175.32v40.31A88.2,88.2,0,0,1,45.42,158.41ZM136,215.63V175.32a48,48,0,0,0,0-94.65V40.36a88,88,0,0,1,0,175.27Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Status & History Tracking</span>
+          </div>
+          <div
+            class="nav-item"
+            onclick="window.location.href='forum_page.html'"
+          >
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M88,104a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,104Zm8,40h64a8,8,0,0,0,0-16H96a8,8,0,0,0,0,16ZM232,56V184a16,16,0,0,1-16,16H155.57l-13.68,23.94a16,16,0,0,1-27.78,0L100.43,200H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V184h65.07a8,8,0,0,1,7,4l16,28,16-28a8,8,0,0,1,7-4H216Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Discussion Forum</span>
+          </div>
+          <div
+            class="nav-item"
+            onclick="window.location.href='profile_page.html'"
+          >
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Profile</span>
+          </div>
+          <div class="nav-item" onclick="logout()">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"
+                ></path>
+              </svg>
+            </span>
+            <span>Logout</span>
+          </div>
+        </nav>
+
+        <div class="sidebar-toggle-container">
+          <button class="sidebar-toggle" onclick="toggleSidebar()">
+            <span class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                fill="currentColor"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"
+                ></path>
+              </svg>
+            </span>
+            <span class="toggle-text">Collapse Sidebar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="header">
+          <h1>STATUS & HISTORY TRACKING</h1>
+          <div class="user-controls">
+            <div class="notification-bell" onclick="toggleNotifications()">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="29"
+                height="24"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"
+                ></path>
+              </svg>
+              <span class="notification-badge" id="notification-badge">3</span>
+            </div>
+
+            <div class="user-profile" onclick="showPage('settings')">
+              <div class="user-avatar">JD</div>
+              <div class="user-details">
+                <div style="font-weight: 600; color: #2c3e50">
+                  Juan Dela Cruz
+                </div>
+                <div style="font-size: 12px; color: #7f8c8d">Resident</div>
+              </div>
+            </div>
+
+            <div class="notification-dropdown" id="notification-dropdown">
+              <div class="notification-header">
+                <h4>Latest Updates</h4>
+                <span class="mark-all-read" onclick="markAllRead()"
+                  >Mark all as read</span
+                >
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Document Ready</strong>
+                  <p>Your Barangay Clearance is ready for pickup</p>
+                  <small>2 minutes ago</small>
+                </div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Community Meeting</strong>
+                  <p>Barangay assembly scheduled for tomorrow</p>
+                  <small>1 hour ago</small>
+                </div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-content">
+                  <strong>Health Program</strong>
+                  <p>Free medical checkup available this week</p>
+                  <small>3 hours ago</small>
+                </div>
+              </div>
+              <div class="notification-footer">
+                <a href="#" onclick="showPage('announcements')"
+                  >View all notifications</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-tracking-container">
+          <h1 class="page-title">Track Your Document Request</h1>
+          <p class="page-subtitle">
+            Monitor the status of your document requests in real-time
+          </p>
+
+          <div class="latest-status-section" id="latestStatusSection">
+            <h2 class="section-title">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm87.63,96H191.48A64.1,64.1,0,0,0,136,64.52V40.37A88.13,88.13,0,0,1,215.63,120ZM120,120H80.68A48.09,48.09,0,0,1,120,80.68Zm0,16v39.32A48.09,48.09,0,0,1,80.68,136Zm16,0h39.32A48.09,48.09,0,0,1,136,175.32Zm0-16V80.68A48.09,48.09,0,0,1,175.32,120ZM120,40.37V64.52A64.1,64.1,0,0,0,64.52,120H40.37A88.13,88.13,0,0,1,120,40.37ZM40.37,136H64.52A64.1,64.1,0,0,0,120,191.48v24.15A88.13,88.13,0,0,1,40.37,136ZM136,215.63V191.48A64.1,64.1,0,0,0,191.48,136h24.15A88.13,88.13,0,0,1,136,215.63Z"
+                ></path>
+              </svg>
+              Latest Document Status
+            </h2>
+            <span class="document-type-badge" id="latestDocType"
+              >Barangay Clearance</span
+            >
+
+            <div class="progress-stepper" id="progressStepper">
+              <div class="progress-line">
+                <div
+                  class="progress-line-fill"
+                  id="progressFill"
+                  style="width: 50%"
+                ></div>
+              </div>
+
+              <div class="step completed">
+                <div class="step-circle">✓</div>
+                <div class="step-label">Submitted</div>
+              </div>
+
+              <div class="step completed">
+                <div class="step-circle">✓</div>
+                <div class="step-label">Received</div>
+              </div>
+
+              <div class="step active">
+                <div class="step-circle">3</div>
+                <div class="step-label">In Review</div>
+              </div>
+
+              <div class="step">
+                <div class="step-circle">4</div>
+                <div class="step-label">Approved</div>
+              </div>
+
+              <div class="step">
+                <div class="step-circle">5</div>
+                <div class="step-label">Ready for Pick Up</div>
+              </div>
+
+              <div class="step">
+                <div class="step-circle">6</div>
+                <div class="step-label">Completed</div>
+              </div>
+            </div>
+
+            <div class="status-description" id="statusDescription">
+              <h4>IN REVIEW</h4>
+              <p>
+                Your application is currently being checked by a Barangay
+                Official for content and eligibility.
+              </p>
+            </div>
+          </div>
+
+          <div class="documents-list-section">
+            <h2 class="section-title">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="#000000"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M80,224a8,8,0,0,1-8,8H56a16,16,0,0,1-16-16V184a8,8,0,0,1,16,0v32H72A8,8,0,0,1,80,224ZM216,88v48a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H120a8,8,0,0,1,0-16h32a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88Zm-56-8h28.69L160,51.31ZM80,24H56A16,16,0,0,0,40,40V64a8,8,0,0,0,16,0V40H80a8,8,0,0,0,0-16ZM208,168a8,8,0,0,0-8,8v40h-8a8,8,0,0,0,0,16h8a16,16,0,0,0,16-16V176A8,8,0,0,0,208,168ZM48,152a8,8,0,0,0,8-8V104a8,8,0,0,0-16,0v40A8,8,0,0,0,48,152Zm104,64H112a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Z"
+                ></path>
+              </svg>
+              My Documents
+            </h2>
+
+            <div id="documentsList">
+              <div class="document-card">
+                <div class="document-header">
+                  <div class="document-info">
+                    <div class="document-title">Barangay Clearance</div>
+                    <div class="document-meta">
+                      <span
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="19"
+                          fill="#000000"
+                          viewBox="0 0 256 256"
+                        >
+                          <path
+                            d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"
+                          ></path>
+                        </svg>
+                        November 15, 2025</span
+                      >
+                      <span
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="19"
+                          fill="#000000"
+                          viewBox="0 0 256 256"
+                        >
+                          <path
+                            d="M224,88H175.4l8.47-46.57a8,8,0,0,0-15.74-2.86l-9,49.43H111.4l8.47-46.57a8,8,0,0,0-15.74-2.86L95.14,88H48a8,8,0,0,0,0,16H92.23L83.5,152H32a8,8,0,0,0,0,16H80.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,80,224a8,8,0,0,0,7.86-6.57l9-49.43H144.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,144,224a8,8,0,0,0,7.86-6.57l9-49.43H208a8,8,0,0,0,0-16H163.77l8.73-48H224a8,8,0,0,0,0-16Zm-76.5,64H99.77l8.73-48h47.73Z"
+                          ></path>
+                        </svg>
+                        BC-2025-001</span
+                      >
+                    </div>
+                  </div>
+                  <span class="status-badge in-review">In Review</span>
+                </div>
+                <div class="document-description">
+                  <strong>IN REVIEW:</strong> Your application is currently
+                  being checked by a Barangay Official for content and
+                  eligibility.
+                </div>
+                <div class="document-actions">
+                  <button
+                    class="btn btn-primary"
+                    onclick="viewDetails('BC-2025-001')"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"
+                      ></path>
+                    </svg>
+                    View Details
+                  </button>
+                  <button
+                    class="btn btn-danger"
+                    onclick="cancelRequest('BC-2025-001')"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"
+                      ></path>
+                    </svg>
+                    Cancel Request
+                  </button>
+                </div>
+              </div>
+
+              <div class="document-card">
+                <div class="document-header">
+                  <div class="document-info">
+                    <div class="document-title">Certificate of Indigency</div>
+                    <div class="document-meta">
+                      <span
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="19"
+                          fill="#000000"
+                          viewBox="0 0 256 256"
+                        >
+                          <path
+                            d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"
+                          ></path>
+                        </svg>
+                        November 15, 2025</span
+                      >
+                      <span
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="19"
+                          fill="#000000"
+                          viewBox="0 0 256 256"
+                        >
+                          <path
+                            d="M224,88H175.4l8.47-46.57a8,8,0,0,0-15.74-2.86l-9,49.43H111.4l8.47-46.57a8,8,0,0,0-15.74-2.86L95.14,88H48a8,8,0,0,0,0,16H92.23L83.5,152H32a8,8,0,0,0,0,16H80.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,80,224a8,8,0,0,0,7.86-6.57l9-49.43H144.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,144,224a8,8,0,0,0,7.86-6.57l9-49.43H208a8,8,0,0,0,0-16H163.77l8.73-48H224a8,8,0,0,0,0-16Zm-76.5,64H99.77l8.73-48h47.73Z"
+                          ></path>
+                        </svg>
+                        BC-2025-001</span
+                      >
+                    </div>
+                  </div>
+                  <span class="status-badge needs-changes">Needs Changes</span>
+                </div>
+                <div class="document-description">
+                  <strong>NEEDS CHANGES:</strong> The Barangay Official has
+                  requested changes to your documents. Please view the comments
+                  below for specific instructions and resubmit the required
+                  files.
+                </div>
+                <div class="document-actions">
+                  <button
+                    class="btn btn-primary"
+                    onclick="viewDetails('CI-2025-042')"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"
+                      ></path>
+                    </svg>
+                    View Details
+                  </button>
+                  <button
+                    class="btn btn-danger"
+                    onclick="cancelRequest('CI-2025-042')"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"
+                      ></path>
+                    </svg>
+                    Cancel Request
+                  </button>
+                </div>
+              </div>
+
+              <div class="document-card">
+                <div class="document-header">
+                  <div class="document-info">
+                    <div class="document-title">Barangay ID</div>
+                    <div class="document-meta">
+                      <span
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="19"
+                          fill="#000000"
+                          viewBox="0 0 256 256"
+                        >
+                          <path
+                            d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"
+                          ></path>
+                        </svg>
+                        November 5, 2025</span
+                      >
+                      <span
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="19"
+                          fill="#000000"
+                          viewBox="0 0 256 256"
+                        >
+                          <path
+                            d="M224,88H175.4l8.47-46.57a8,8,0,0,0-15.74-2.86l-9,49.43H111.4l8.47-46.57a8,8,0,0,0-15.74-2.86L95.14,88H48a8,8,0,0,0,0,16H92.23L83.5,152H32a8,8,0,0,0,0,16H80.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,80,224a8,8,0,0,0,7.86-6.57l9-49.43H144.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,144,224a8,8,0,0,0,7.86-6.57l9-49.43H208a8,8,0,0,0,0-16H163.77l8.73-48H224a8,8,0,0,0,0-16Zm-76.5,64H99.77l8.73-48h47.73Z"
+                          ></path>
+                        </svg>
+                        BID-2025-089</span
+                      >
+                    </div>
+                  </div>
+                  <span class="status-badge ready">Ready for Pick Up</span>
+                </div>
+                <div class="document-description">
+                  <strong>READY FOR PICK UP:</strong> Your document is ready for
+                  collection at the Barangay Office. Please bring a valid ID and
+                  confirmation slip.
+                </div>
+                <div class="document-actions">
+                  <button
+                    class="btn btn-primary"
+                    onclick="viewDetails('BID-2025-089')"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"
+                      ></path>
+                    </svg>
+                    View Details
+                  </button>
+                  <button
+                    class="btn btn-danger"
+                    disabled
+                    onclick="showCancelDisabledMessage()"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"
+                      ></path>
+                    </svg>
+                    Cancel Request
+                  </button>
+                </div>
+              </div>
+
+              <div class="document-card">
+                <div class="document-header">
+                  <div class="document-info">
+                    <div class="document-title">Certificate of Residency</div>
+                    <div class="document-meta">
+                      <span
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="19"
+                          fill="#000000"
+                          viewBox="0 0 256 256"
+                        >
+                          <path
+                            d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"
+                          ></path>
+                        </svg>
+                        October 28, 2025</span
+                      >
+                      <span
+                        ><svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="19"
+                          fill="#000000"
+                          viewBox="0 0 256 256"
+                        >
+                          <path
+                            d="M224,88H175.4l8.47-46.57a8,8,0,0,0-15.74-2.86l-9,49.43H111.4l8.47-46.57a8,8,0,0,0-15.74-2.86L95.14,88H48a8,8,0,0,0,0,16H92.23L83.5,152H32a8,8,0,0,0,0,16H80.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,80,224a8,8,0,0,0,7.86-6.57l9-49.43H144.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,144,224a8,8,0,0,0,7.86-6.57l9-49.43H208a8,8,0,0,0,0-16H163.77l8.73-48H224a8,8,0,0,0,0-16Zm-76.5,64H99.77l8.73-48h47.73Z"
+                          ></path>
+                        </svg>
+                        CR-2025-156</span
+                      >
+                    </div>
+                  </div>
+                  <span class="status-badge completed">Completed</span>
+                </div>
+                <div class="document-description">
+                  <strong>COMPLETED:</strong> This document request has been
+                  successfully claimed.
+                </div>
+                <div class="document-actions">
+                  <button
+                    class="btn btn-primary"
+                    onclick="viewDetails('CR-2025-156')"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"
+                      ></path>
+                    </svg>
+                    View Details
+                  </button>
+                  <button
+                    class="btn btn-danger"
+                    disabled
+                    onclick="showCancelDisabledMessage()"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                      viewBox="0 0 256 256"
+                    >
+                      <path
+                        d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"
+                      ></path>
+                    </svg>
+                    Cancel Request
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <div class="footer-content">
+            <div class="footer-section footer-logo-section">
+              <div class="footer-logo">
+                <img
+                  src="LandingPg Assets\Barangay Malasin Logo.png"
+                  alt="Brgy. Malasin Logo"
+                />
+                <span class="footer-brand-name">DokyuPortal</span>
+              </div>
+              <p class="footer-description">
+                Empowering our community through transparent governance and
+                efficient service delivery.
+              </p>
+            </div>
+
+            <div class="footer-section">
+              <h4 class="footer-title">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="#f4f5f5"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M214.36,166.46l-47.1-21.11-.12-.06a16,16,0,0,0-15.18,1.4,8.12,8.12,0,0,0-.75.56L126.87,168c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06.61.61,0,0,1,0-.12L89.54,41.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,24,88c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,214.36,166.46ZM168,216A128.14,128.14,0,0,1,40,88,40.2,40.2,0,0,1,74.87,48a.61.61,0,0,0,0,.12l21,47L75.2,119.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,6.92,6.92,0,0,0,.74-.57L160.89,160l47,21.06h0s.08,0,.11,0A40.21,40.21,0,0,1,168,216ZM136,64a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H144A8,8,0,0,1,136,64Zm0,40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H144A8,8,0,0,1,136,104Z"
+                  ></path>
+                </svg>
+                Contact Us
+              </h4>
+              <div class="contact-list">
+                <div class="contact-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="#f4f5f5"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M240,208h-8V72a8,8,0,0,0-8-8H184V40a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8V96H32a8,8,0,0,0-8,8V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,112H80a8,8,0,0,0,8-8V48h80V72a8,8,0,0,0,8,8h40V208H152V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40H40Zm96,96H120V176h16ZM112,72a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H120A8,8,0,0,1,112,72Zm0,32a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H120A8,8,0,0,1,112,104Zm56,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,104ZM88,136a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H80A8,8,0,0,1,88,136Zm0,32a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H80A8,8,0,0,1,88,168Zm24-32a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H120A8,8,0,0,1,112,136Zm56,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,168Z"
+                    ></path>
+                  </svg>
+                  <span>Barangay Malasin, Philippines</span>
+                </div>
+                <div class="contact-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="#f4f5f5"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M144.27,45.93a8,8,0,0,1,9.8-5.66,86.22,86.22,0,0,1,61.66,61.66,8,8,0,0,1-5.66,9.8A8.23,8.23,0,0,1,208,112a8,8,0,0,1-7.73-5.94,70.35,70.35,0,0,0-50.33-50.33A8,8,0,0,1,144.27,45.93Zm-2.33,41.8c13.79,3.68,22.65,12.54,26.33,26.33A8,8,0,0,0,176,120a8.23,8.23,0,0,0,2.07-.27,8,8,0,0,0,5.66-9.8c-5.12-19.16-18.5-32.54-37.66-37.66a8,8,0,1,0-4.13,15.46Zm81.94,95.35A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.05-24.35,20.71a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z"
+                    ></path>
+                  </svg>
+                  <span>(02) 8456-7821</span>
+                </div>
+                <div class="contact-item">
+                  <svg
+                    class="contact-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M224,56V168a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0H48l80,56Z"
+                    ></path>
+                  </svg>
+                  <span>
+                    <a
+                      hrf="/cdn-cgi/l/email-protection"
+                      class="__cf_email__"
+                      data-cefemail="cfadaebdaea1a8aeb6e1a2aea3aebca6a18fa8a2aea6a3e1aca0a2"
+                      style="color: rgb(243, 239, 239); text-decoration: none"
+                    >
+                      barangay.malasin@gmail.com
+                    </a></span
+                  >
+                </div>
+                <div class="contact-item">
+                  <svg
+                    class="contact-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    viewBox="0 0 256 256"
+                  >
+                    <path
+                      d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192A88,88,0,1,1,216,128,88.1,88.1,0,0,1,128,216Z"
+                    ></path>
+                    <path
+                      d="M128,72a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V80A8,8,0,0,1,128,72Z"
+                    ></path>
+                    <path
+                      d="M96,128a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,128Z"
+                    ></path>
+                  </svg>
+                  <span>Mon-Fri: 8:00 AM - 5:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-section">
+              <h4 class="footer-title">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="#f4f5f5"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,88v16H40V88Zm0,112H40V120H184v80Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"
+                  ></path>
+                </svg>
+                Pages
+              </h4>
+              <ul class="footer-links">
+                <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li>
+                  <a href="#" onclick="showPage('document-request')"
+                    >Document Request</a
+                  >
+                </li>
+                <li>
+                  <a href="#" onclick="showPage('announcements')"
+                    >Announcements</a
+                  >
+                </li>
+                <li>
+                  <a href="#" onclick="showPage('status-tracking')"
+                    >Status & History</a
+                  >
+                </li>
+                <li>
+                  <a href="#" onclick="showPage('forum')">Discussion Room</a>
+                </li>
+                <li><a href="#" onclick="showPage('settings')">Profile</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-section">
+              <h4 class="footer-title">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="#f4f5f5"
+                  viewBox="0 0 256 256"
+                >
+                  <path
+                    d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM48,128H208v16H48Zm0,32H208v16H48ZM96,56a32,32,0,0,1,64,0V80H96ZM208,96v16H48V96Zm0,112H48V192H208v16Z"
+                  ></path>
+                </svg>
+                Legal
+              </h4>
+              <ul class="footer-links">
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                <li><a href="disclaimer.html">Disclaimer</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p>© 2025 | COPYRIGHT: BARANGAY MALASIN | DOKYUPORTAL</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <div id="detailsModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Document Request Details</h2>
+          <button class="close-btn" onclick="closeDetailsModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <div id="resubmitModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Resubmit Documents</h2>
+          <button class="close-btn" onclick="closeResubmitModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="detail-group">
+            <div class="detail-label">Upload Files (PDF, Images)</div>
+            <div
+              class="file-upload-area"
+              onclick="document.getElementById('fileInput').click()"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="48"
+                height="48"
+                fill="currentColor"
+                viewBox="0 0 256 256"
+                style="margin-bottom: 10px"
+              >
+                <path
+                  d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"
+                ></path>
+              </svg>
+              <p><strong>Click to upload</strong> or drag and drop</p>
+              <p style="font-size: 12px; color: #7f8c8d">
+                PDF, JPG, PNG (Max 5MB)
+              </p>
+              <input
+                type="file"
+                id="fileInput"
+                multiple
+                accept=".pdf,.jpg,.jpeg,.png"
+                onchange="handleFileSelect(event)"
+              />
+            </div>
+            <div class="file-list" id="fileList"></div>
+          </div>
+
+          <div class="detail-group">
+            <div class="detail-label">Notes / Comments (Optional)</div>
+            <textarea
+              class="notes-textarea"
+              id="resubmitNotes"
+              placeholder="Add any additional notes or comments..."
+            ></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeResubmitModal()">
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="submitResubmit()">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              fill="#fafafa"
+              viewBox="0 0 256 256"
+            >
+              <path
+                d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"
+              ></path>
+            </svg>
+            Submit Resubmission
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="confirmCancelModal" class="modal">
+      <div class="modal-content">
+        <div
+          class="modal-header"
+          style="background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%)"
+        >
+          <h2>Confirm Cancellation</h2>
+          <button class="close-btn" onclick="closeConfirmCancelModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size: 16px; color: #2c3e50; line-height: 1.6">
+            Are you sure you want to cancel this request?
+          </p>
+          <div class="detail-group" style="margin-top: 20px">
+            <div class="detail-label">Request ID</div>
+            <div
+              class="detail-value"
+              id="cancelRequestId"
+              style="font-weight: 600"
+            ></div>
+          </div>
+          <p
+            style="
+              color: #dc3545;
+              font-weight: 700;
+              margin-top: 20px;
+              font-size: 16px;
+            "
+          >
+            This action cannot be undone.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeConfirmCancelModal()">
+            No, Keep Request
+          </button>
+          <button
+            class="btn btn-danger"
+            style="background: #dc3545; color: white; border: 2px solid #dc3545"
+            onclick="executeCancel()"
+          >
+            Yes, Cancel Request
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="LandingPg_script.js"></script>
+    <script>
+      // Sample document data (this will be replaced with PHP/database data)
+      const documentsData = {
+        "BC-2025-001": {
+          type: "Barangay Clearance",
+          date: "November 15, 2025",
+          status: "in-review",
+          statusText: "In Review",
+          description:
+            "Your application is currently being checked by a Barangay Official for content and eligibility.",
+          remarks: null,
+          approvedBy: null,
+          attachments: ["id_copy.pdf", "proof_of_residency.jpg"],
+        },
+        "CI-2025-042": {
+          type: "Certificate of Indigency",
+          date: "November 10, 2025",
+          status: "needs-changes",
+          statusText: "Needs Changes",
+          description:
+            "The Barangay Official has requested changes to your documents. Please view the comments below for specific instructions and resubmit the required files.",
+          remarks:
+            "Please provide a clearer copy of your valid ID. The current image is blurry and the text is not readable. Also, please include a recent utility bill as proof of residency.",
+          approvedBy: null,
+          attachments: ["id_old.jpg", "barangay_cert.pdf"],
+        },
+        "BID-2025-089": {
+          type: "Barangay ID",
+          date: "November 5, 2025",
+          status: "ready",
+          statusText: "Ready for Pick Up",
+          description:
+            "Your document is ready for collection at the Barangay Office. Please bring a valid ID and confirmation slip.",
+          remarks: null,
+          approvedBy: "Kagawad Maria Santos",
+          attachments: ["application_form.pdf", "2x2_photo.jpg"],
+        },
+        "CR-2025-156": {
+          type: "Certificate of Residency",
+          date: "October 28, 2025",
+          status: "completed",
+          statusText: "Completed",
+          description: "This document request has been successfully claimed.",
+          remarks: null,
+          approvedBy: "Barangay Captain Juan Reyes",
+          attachments: ["application.pdf", "valid_id.jpg"],
+        },
+      };
+
+      let selectedFiles = [];
+      let currentRequestId = null;
+      let requestIdToCancel = null; // NEW: Variable to hold ID for cancel modal
+
+      // --- NEW: Function to show toast notifications ---
+      function showToast(type = "info", message) {
+        const toastContainer = document.getElementById("toast-container");
+
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`; // 'success', 'info', 'warning', 'error'
+
+        let icon = "ℹ";
+        if (type === "success") icon = "✓";
+        if (type === "warning") icon = "⚠";
+        if (type === "error") icon = "✖";
+
+        toast.innerHTML = `
+          <span class="toast-icon">${icon}</span>
+          <span class="toast-message">${message}</span>
+          <button class="toast-close" onclick="this.parentElement.style.animation = 'fadeOut 0.5s ease forwards'; setTimeout(() => this.parentElement.remove(), 500);">&times;</button>
+        `;
+
+        toastContainer.appendChild(toast);
+
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+          toast.style.animation = "fadeOut 0.5s ease forwards";
+          setTimeout(() => {
+            if (toast) toast.remove();
+          }, 500);
+        }, 5000);
+      }
+
+      // View Details Function
+      function viewDetails(requestId) {
+        const doc = documentsData[requestId];
+        if (!doc) return;
+
+        currentRequestId = requestId;
+
+        let remarksHTML = "";
+        if (doc.remarks) {
+          const remarksClass = doc.status === "rejected" ? "rejected" : "";
+          remarksHTML = `
+                    <div class="detail-group">
+                        <div class="detail-label">Remarks</div>
+                        <div class="remarks-box ${remarksClass}">
+                            <p style="margin: 0; color: #2c3e50;">${doc.remarks}</p>
+                        </div>
+                    </div>
+                `;
+        }
+
+        let approvedByHTML = "";
+        if (doc.approvedBy) {
+          approvedByHTML = `
+                    <div class="detail-group">
+                        <div class="detail-label">Approved By</div>
+                        <div class="detail-value">${doc.approvedBy}</div>
+                    </div>
+                `;
+        }
+
+        let attachmentsHTML = "";
+        if (doc.attachments && doc.attachments.length > 0) {
+          attachmentsHTML = `
+                    <div class="detail-group">
+                        <div class="detail-label">Attachments</div>
+                        <div class="file-list">
+                            ${doc.attachments
+                              .map(
+                                (file) => `
+                                <div class="file-item">
+                                    <span>📎 ${file}</span>
+                                    <span style="color: #125231; cursor: pointer; font-weight: 600;">Download</span>
+                                </div>
+                            `
+                              )
+                              .join("")}
+                        </div>
+                    </div>
+                `;
+        }
+
+        const modalBody = document.getElementById("modalBody");
+        modalBody.innerHTML = `
+                <div class="detail-group">
+                    <div class="detail-label">Document Type</div>
+                    <div class="detail-value">${doc.type}</div>
+                </div>
+
+                <div class="detail-group">
+                    <div class="detail-label">Request ID</div>
+                    <div class="detail-value">${requestId}</div>
+                </div>
+
+                <div class="detail-group">
+                    <div class="detail-label">Date Requested</div>
+                    <div class="detail-value">${doc.date}</div>
+                </div>
+
+                <div class="detail-group">
+                    <div class="detail-label">Current Status</div>
+                    <span class="status-badge ${doc.status}">${
+          doc.statusText
+        }</span>
+                </div>
+
+                <div class="detail-group">
+                    <div class="detail-label">Status Description</div>
+                    <div class="detail-value">${doc.description}</div>
+                </div>
+
+                ${remarksHTML}
+                ${approvedByHTML}
+                ${attachmentsHTML}
+
+                <div class="modal-footer" style="padding-top: 20px; border-top: 1px solid #e9ecef; margin-top: 20px;">
+                    ${
+                      doc.status === "completed" || doc.status === "ready"
+                        ? `
+                        <button class="btn btn-primary" onclick="downloadReceipt('${requestId}')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"></path>
+                            </svg>
+                            Download Receipt
+                        </button>
+                    `
+                        : ""
+                    }
+                    
+                    ${
+                      doc.status === "needs-changes"
+                        ? `
+                        <button class="btn btn-primary" onclick="openResubmitModal('${requestId}')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M224,48V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48Z"></path>
+                            </svg>
+                            Resubmit Documents
+                        </button>
+                    `
+                        : ""
+                    }
+                    
+                    ${
+                      doc.status !== "completed" &&
+                      doc.status !== "ready" &&
+                      doc.status !== "approved"
+                        ? `
+                        <button class="btn btn-danger" onclick="confirmCancel('${requestId}')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path>
+                            </svg>
+                            Cancel Request
+                        </button>
+                    `
+                        : `
+                        <button class="btn btn-danger" disabled onclick="showCancelDisabledMessage()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path>
+                            </svg>
+                            Cancel Request
+                        </button>
+                    `
+                    }
+                </div>
+            `;
+
+        document.getElementById("detailsModal").classList.add("active");
+      }
+
+      // Close Details Modal
+      function closeDetailsModal() {
+        document.getElementById("detailsModal").classList.remove("active");
+        currentRequestId = null;
+      }
+
+      // Open Resubmit Modal
+      function openResubmitModal(requestId) {
+        currentRequestId = requestId;
+        closeDetailsModal();
+        selectedFiles = [];
+        document.getElementById("fileList").innerHTML = "";
+        document.getElementById("resubmitNotes").value = "";
+        document.getElementById("resubmitModal").classList.add("active");
+      }
+
+      // Close Resubmit Modal
+      function closeResubmitModal() {
+        document.getElementById("resubmitModal").classList.remove("active");
+        selectedFiles = [];
+        document.getElementById("fileList").innerHTML = "";
+        document.getElementById("resubmitNotes").value = "";
+      }
+
+      // Handle File Selection
+      function handleFileSelect(event) {
+        const files = Array.from(event.target.files);
+
+        files.forEach((file) => {
+          // Check file size (5MB limit)
+          if (file.size > 5 * 1024 * 1024) {
+            showToast(
+              "warning",
+              `File "${file.name}" is too large. Maximum size is 5MB.`
+            );
+            return;
+          }
+
+          // Check file type
+          const allowedTypes = [
+            "application/pdf",
+            "image/jpeg",
+            "image/jpg",
+            "image/png",
+          ];
+          if (!allowedTypes.includes(file.type)) {
+            showToast(
+              "warning",
+              `File "${file.name}" is not a supported format.`
+            );
+            return;
+          }
+
+          selectedFiles.push(file);
+        });
+
+        displayFileList();
+        event.target.value = ""; // Reset input
+      }
+
+      // Display File List
+      function displayFileList() {
+        const fileList = document.getElementById("fileList");
+        fileList.innerHTML = selectedFiles
+          .map(
+            (file, index) => `
+                <div class="file-item">
+                    <span>📎 ${file.name} (${formatFileSize(file.size)})</span>
+                    <span class="file-item-remove" onclick="removeFile(${index})">Remove</span>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      // Remove File
+      function removeFile(index) {
+        selectedFiles.splice(index, 1);
+        displayFileList();
+      }
+
+      // Format File Size
+      function formatFileSize(bytes) {
+        if (bytes === 0) return "0 Bytes";
+        const k = 1024;
+        const sizes = ["Bytes", "KB", "MB"];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return (
+          Math.round((bytes / Math.pow(k, i)) * 100) / 100 + " " + sizes[i]
+        );
+      }
+
+      // Submit Resubmission
+      function submitResubmit() {
+        if (selectedFiles.length === 0) {
+          showToast("warning", "Please upload at least one file.");
+          return;
+        }
+
+        const notes = document.getElementById("resubmitNotes").value;
+        closeResubmitModal();
+        showToast(
+          "success",
+          `Resubmission for ${currentRequestId} successful!`
+        );
+        // In production, send files to server
+      }
+
+      // Download Receipt
+      function downloadReceipt(requestId) {
+        showToast("info", `Downloading receipt for ${requestId}...`);
+        // In production, this would trigger an actual download
+      }
+
+      // --- MODIFIED: Cancel Request function ---
+      function cancelRequest(requestId) {
+        const doc = documentsData[requestId];
+
+        // Check if cancellation is allowed
+        if (
+          doc.status === "approved" ||
+          doc.status === "ready" ||
+          doc.status === "completed"
+        ) {
+          showCancelDisabledMessage();
+          return;
+        }
+
+        confirmCancel(requestId); // This now opens the custom modal
+      }
+
+      // --- MODIFIED: Opens the custom modal instead of default confirm ---
+      function confirmCancel(requestId) {
+        requestIdToCancel = requestId; // Store the ID
+        document.getElementById("cancelRequestId").textContent = requestId; // Set ID in modal
+        document.getElementById("confirmCancelModal").classList.add("active"); // Open modal
+      }
+
+      // --- NEW: Function to close the cancel modal ---
+      function closeConfirmCancelModal() {
+        document
+          .getElementById("confirmCancelModal")
+          .classList.remove("active");
+        requestIdToCancel = null;
+      }
+
+      // --- NEW: Function called by the "Yes" button in the cancel modal ---
+      function executeCancel() {
+        if (!requestIdToCancel) return;
+
+        // In production, send cancellation request to server here
+        console.log(`Request ${requestIdToCancel} has been cancelled.`);
+
+        closeConfirmCancelModal();
+        showToast(
+          "success",
+          `Request ${requestIdToCancel} has been cancelled.`
+        );
+
+        // Optionally, find the card and remove it from the UI
+        // Example: document.querySelector(`[data-request-id="${requestIdToCancel}"]`).remove();
+        // For this demo, we just show the toast.
+
+        requestIdToCancel = null;
+      }
+
+      // --- MODIFIED: Show custom toast instead of default alert ---
+      function showCancelDisabledMessage() {
+        showToast(
+          "warning",
+          "You can't cancel a request that is already approved or completed."
+        );
+      }
+
+      // Click outside modal to close
+      window.onclick = function (event) {
+        const detailsModal = document.getElementById("detailsModal");
+        const resubmitModal = document.getElementById("resubmitModal");
+        const cancelModal = document.getElementById("confirmCancelModal"); // NEW
+
+        if (event.target === detailsModal) {
+          closeDetailsModal();
+        }
+        if (event.target === resubmitModal) {
+          closeResubmitModal();
+        }
+        if (event.target === cancelModal) {
+          // NEW
+          closeConfirmCancelModal();
+        }
+      };
+
+      // Initialize page
+      document.addEventListener("DOMContentLoaded", function () {
+        // Show example toasts
+        showToast("success", "Welcome to your Document Request!");
+        showToast("info", "Your Barangay Clearance is still in review.");
+      });
+    </script>
+  </body>
+</html>
